@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Rubii小助手ᗜ×ᗜ
 // @namespace    local.choyi.rubii.helper
-// @version      5.0.1
+// @version      5.0.2
 // @author       Choyi
 // @description  Rubii 多账号管理与每日静默签到、角色总览与选模型一键SayHi、按作者与角色三层整理、网页当前页快藏、官方收藏夹管理与历史存档整理。作者 Choyi，禁止二传二改，仅限交流学习使用。
 // @updateURL    https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js
@@ -23,7 +23,7 @@
 // @noframes
 // ==/UserScript==
 // 作者：Choyi | 禁止二传二改，仅限交流学习使用
-(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV501';const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V501__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'5.0.1';const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';const UPDATE_CHECK_KEY='rbh_cloud_update_check_v1';const UPDATE_CHECK_INTERVAL_MS=30*60*1000;const DEFAULT_RUBII_MODELS=[{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-plus',baseModel:'rubii-plus',name:'布丁',baseName:'布丁',label:'',price:1.0,fixPrice:2.0,per1k:0.1,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-pro',baseModel:'rubii-pro',name:'马卡龙',baseName:'马卡龙',label:'',price:2.0,fixPrice:4.0,per1k:0.2,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultra',baseModel:'rubii-ultra',name:'芭菲',baseName:'芭菲',label:'',price:3.0,fixPrice:6.0,per1k:0.3,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultimate',baseModel:'rubii-ultimate',name:'舒芙蕾',baseName:'舒芙蕾',label:'',price:5.0,fixPrice:10.0,per1k:0.5,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},];const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v5.0.1',date:'2026-12-17',items:['修复多段记忆区偶发重复折叠栏问题，隔离折叠栏样式防角色美化卡串扰','模型选择支持按路线合并「标准/思考」胶囊切换，精简弹窗冗余提示并优化 Edge 滚动条',],},{version:'v5.0.0',date:'2026-12-17',items:['修复同角色开新对话记忆未清空问题，模型选择分组展示实时状态并新增非会员锁定','月亮悬浮球支持贴边磁吸与自由摆放，编辑账号可查看已存密码，移除测试版横幅',],},{version:'v4.0.9',date:'2026-12-15',items:['通用指令支持跨时刻一键同步，对话页支持区分「未同步」并一键同步',],},{version:'v4.0.8',date:'2026-12-15',items:['月亮小面板支持拖动，短指令支持编辑删除，新增红色「一键已读」',],},{version:'v4.0.7',date:'2026-12-14',items:['新增聊天页人设状态胶囊，优化记忆归档与差异对比',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();}catch(_){}
+(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV502';const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V502__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'5.0.2';const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';const UPDATE_CHECK_KEY='rbh_cloud_update_check_v1';const UPDATE_CHECK_INTERVAL_MS=30*60*1000;const DEFAULT_RUBII_MODELS=[{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-plus',baseModel:'rubii-plus',name:'布丁',baseName:'布丁',label:'',price:1.0,fixPrice:2.0,per1k:0.1,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-pro',baseModel:'rubii-pro',name:'马卡龙',baseName:'马卡龙',label:'',price:2.0,fixPrice:4.0,per1k:0.2,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultra',baseModel:'rubii-ultra',name:'芭菲',baseName:'芭菲',label:'',price:3.0,fixPrice:6.0,per1k:0.3,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultimate',baseModel:'rubii-ultimate',name:'舒芙蕾',baseName:'舒芙蕾',label:'',price:5.0,fixPrice:10.0,per1k:0.5,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},];const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v5.0.2',date:'2026-12-18',items:['新增「模型监控」页面与首页快捷入口，支持整组/单版本星标关注、后台巡检与顶部三色呼吸提醒横幅（恢复支持一键切回）','星云状态升级流畅/拥堵/中断三态呼吸灯并支持主悬浮球接管；模型列表全量按家族分卡、左对齐排版，外层多版本改用纯色状态胶囊展示',],},{version:'v5.0.1',date:'2026-12-17',items:['修复多段记忆区重复折叠栏并隔离折叠栏样式，模型选择合并「标准/思考」切换',],},{version:'v5.0.0',date:'2026-12-17',items:['修复开新对话记忆未清空问题，月亮悬浮球支持自由摆放与贴边磁吸，新增非会员锁定',],},{version:'v4.0.9',date:'2026-12-15',items:['通用指令支持跨时刻一键同步，对话页支持区分并同步未同步人设',],},{version:'v4.0.8',date:'2026-12-15',items:['月亮小面板支持拖动，短指令支持编辑删除，新增「一键已读」',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();}catch(_){}
 return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,(c)=>{const r=(Math.random()*16)|0;const v=c==='x'?r:((r&0x3)|0x8);return v.toString(16);});}
 const SVG_ICONS={back:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',close:'<svg class="rbh-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',resize:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',user:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',users:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',scan:'<svg class="rbh-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',radar:'<svg class="rbh-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>',heart:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',heartFill:'<svg class="rbh-svg" viewBox="0 0 24 24"><path fill="currentColor" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',star:'<svg class="rbh-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',starFill:'<svg class="rbh-svg" viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',folder:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',archive:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>',send:'<svg class="rbh-svg" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',spark:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>',refresh:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',link:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',trash:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>',plus:'<svg class="rbh-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',eye:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>',eyeOff:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',edit:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',switchAcc:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>',bolt:'<svg class="rbh-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',copy:'<svg class="rbh-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',download:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',lock:'<svg class="rbh-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',globe:'<svg class="rbh-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',chevRight:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>',chevDown:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>',arrowRight:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',check:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',pin:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6a1 1 0 0 1 1-1h.5V3h-9v2H8a1 1 0 0 1 1 1z"/></svg>',pinFill:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M12 17v5"/><path fill="currentColor" d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6a1 1 0 0 1 1-1h.5V3h-9v2H8a1 1 0 0 1 1 1z"/></svg>',clock:'<svg class="rbh-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',fileText:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',fold:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',checkSq:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',pause:'<svg class="rbh-svg" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',play:'<svg class="rbh-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>',starBadge:'<svg class="rbh-svg rbh-star-emblem" viewBox="0 0 28 28"><g class="rbh-sc-outer"><circle cx="14" cy="14" r="11.2" stroke-width="0.9" stroke-dasharray="3.2 2.4" opacity="0.72"/><circle cx="14" cy="2.8" r="1.1" fill="#ffffff" stroke="currentColor" stroke-width="0.65"/><circle cx="25.2" cy="14" r="0.85" fill="currentColor" stroke="none" opacity="0.72"/><circle cx="14" cy="25.2" r="1.1" fill="#ffffff" stroke="currentColor" stroke-width="0.65"/><circle cx="2.8" cy="14" r="0.85" fill="currentColor" stroke="none" opacity="0.72"/></g><g class="rbh-sc-inner"><rect x="8.4" y="8.4" width="11.2" height="11.2" rx="0.6" stroke-width="0.8" opacity="0.48"/><circle cx="14" cy="14" r="7.6" stroke-width="0.7" stroke-dasharray="1.8 2.2" opacity="0.54"/></g><g class="rbh-sc-core"><polygon points="14,4.8 16.1,11.9 23.2,14 16.1,16.1 14,23.2 11.9,16.1 4.8,14 11.9,11.9" stroke-width="1.15" fill="#ffffff" fill-opacity="0.78"/><circle cx="14" cy="14" r="1.7" fill="#ffffff" stroke="currentColor" stroke-width="0.7"/></g><path class="rbh-sc-spark1" d="M22.8,3.4 L23.55,5.25 L25.4,6 L23.55,6.75 L22.8,8.6 L22.05,6.75 L20.2,6 L22.05,5.25 Z" fill="#ffffff" stroke="currentColor" stroke-width="0.55"/><path class="rbh-sc-spark2" d="M5.2,19.6 L5.85,21.15 L7.4,21.8 L5.85,22.45 L5.2,24 L4.55,22.45 L3,21.8 L4.55,21.15 Z" fill="#ffffff" stroke="currentColor" stroke-width="0.55"/></svg>',miniStar:'<svg class="rbh-svg" viewBox="0 0 20 20"><path d="M10 1.4 L11.85 8.15 L18.6 10 L11.85 11.85 L10 18.6 L8.15 11.85 L1.4 10 L8.15 8.15 Z" fill="#ffffff" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><circle cx="10" cy="10" r="1.35" fill="#ffffff" stroke="none"/></svg>',miniMoon:'<svg class="rbh-svg" viewBox="0 0 20 20"><path d="M13.6 3.2 A7.1 7.1 0 1 0 16.8 13.6 A5.5 5.5 0 1 1 13.6 3.2 Z" fill="#ffffff" fill-opacity="0.92" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>',book:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',exportTray:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',mask:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M3 7c0-1.5 4-3 9-3s9 1.5 9 3v4c0 5-4 9-9 9s-9-4-9-9V7z"/><path d="M8 11c.8-.8 2.2-.8 3 0"/><path d="M13 11c.8-.8 2.2-.8 3 0"/><path d="M9.5 15.5c1.2 1 3.8 1 5 0"/></svg>',cloudSync:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',privateCloud:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 0 1 2.5 8.24"/><rect x="13" y="15" width="7" height="5" rx="1"/><path d="M15 15v-1.5a1.5 1.5 0 0 1 3 0V15"/></svg>',expandTa:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',broom:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M20 3l-8 8"/><path d="M9.5 9.5l5 5"/><path d="M10 10L4.5 14.5a1.5 1.5 0 0 0-.2 2.2l3 3a1.5 1.5 0 0 0 2.2-.2L14 14"/><path d="M7.2 16.8l2-2"/></svg>',moonBadge:'<svg class="rbh-svg rbh-star-emblem" viewBox="0 0 28 28"><g class="rbh-sc-outer"><circle cx="14" cy="14" r="11.2" stroke-width="0.9" stroke-dasharray="3.2 2.4" opacity="0.72"/><circle cx="14" cy="2.8" r="1.1" fill="#ffffff" stroke="currentColor" stroke-width="0.65"/><circle cx="25.2" cy="14" r="0.85" fill="currentColor" stroke="none" opacity="0.72"/><circle cx="14" cy="25.2" r="1.1" fill="#ffffff" stroke="currentColor" stroke-width="0.65"/><circle cx="2.8" cy="14" r="0.85" fill="currentColor" stroke="none" opacity="0.72"/></g><g class="rbh-sc-inner"><rect x="8.4" y="8.4" width="11.2" height="11.2" rx="0.6" stroke-width="0.8" opacity="0.46"/><circle cx="14" cy="14" r="7.6" stroke-width="0.7" stroke-dasharray="1.8 2.2" opacity="0.52"/></g><g class="rbh-sc-core"><path d="M16.4 8.2 A6.2 6.2 0 1 0 19.4 17.5 A4.9 4.9 0 1 1 16.4 8.2 Z" stroke-width="1.15" fill="#ffffff" fill-opacity="0.86" stroke-linejoin="round"/></g><path class="rbh-sc-spark1" d="M22.8,3.4 L23.55,5.25 L25.4,6 L23.55,6.75 L22.8,8.6 L22.05,6.75 L20.2,6 L22.05,5.25 Z" fill="#ffffff" stroke="currentColor" stroke-width="0.55"/><path class="rbh-sc-spark2" d="M5.2,19.6 L5.85,21.15 L7.4,21.8 L5.85,22.45 L5.2,24 L4.55,22.45 L3,21.8 L4.55,21.15 Z" fill="#ffffff" stroke="currentColor" stroke-width="0.55"/></svg>',};const ico=(name)=>SVG_ICONS[name]||'';const DIAG_LOG_KEY='rbh_diag_logs_v1';const DIAG_LOG_MAX=80;let diagLogs=[];let pageBridgeStatus='pending';function sanitizeDiagText(text){return String(text==null?'':text).replace(/Bearer\s+[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+/gi,'Bearer [MASKED]').replace(/eyJ[A-Za-z0-9\-_]{10,}\.[A-Za-z0-9\-_]{10,}\.[A-Za-z0-9\-_]{5,}/g,'[JWT_MASKED]').replace(/("(?:password|pwd|refresh_token)"\s*:\s*")([^"]*)(")/gi,'$1[MASKED]$3');}
 function loadDiagLogs(){try{const raw=W.localStorage.getItem(DIAG_LOG_KEY);const parsed=raw?JSON.parse(raw):[];if(Array.isArray(parsed))diagLogs=parsed.slice(-DIAG_LOG_MAX);}catch(_){diagLogs=[];}
@@ -1088,12 +1088,41 @@ const filteredEntries=[...charGroupMap.values()].sort((a,b)=>{if(Boolean(a.char.
 function getModelSeriesRank(seriesName){const idx=MODEL_SERIES_PRIORITY.indexOf(String(seriesName||'').trim());return idx>=0?idx:MODEL_SERIES_PRIORITY.length;}
 function getCurrentUserVipStatus(){if(!state.currentUser||!state.currentUser.id)return'unknown';return getAccountVipBadgesFromObj(state.currentUser).length>0?'vip':'free';}
 function isKnownNonVipUser(){return getCurrentUserVipStatus()==='free';}
-function getModelUptimeInfo(m){const code=(m&&Number.isFinite(Number(m.uptime)))?Number(m.uptime):0;if(code>=2)return{code:2,cls:'is-down',text:'异常',rank:2};if(code===1)return{code:1,cls:'is-busy',text:'波动',rank:1};return{code:0,cls:'is-ok',text:'流畅',rank:0};}
+function getModelUptimeInfo(m){const code=(m&&Number.isFinite(Number(m.uptime)))?Number(m.uptime):0;if(code>=2)return{code:2,kind:'broken',cls:'is-down',text:'中断',rank:2};if(code===1)return{code:1,kind:'warn',cls:'is-busy',text:'拥堵',rank:1};return{code:0,kind:'ok',cls:'is-ok',text:'流畅',rank:0};}
+function mmStatusKindToCls(kind){if(kind==='broken')return'is-down';if(kind==='warn')return'is-busy';return'is-ok';}
+function mmStatusKindToText(kind){if(kind==='broken')return'中断';if(kind==='warn')return'拥堵';return'流畅';}
 function formatModelUptimeDotHtml(m,withText=false){if(!m)return'';const st=getModelUptimeInfo(m);if(withText){return`<span class="rbh-mstat ${st.cls}"><i class="rbh-mdot ${st.cls}"></i>${st.text}</span>`;}
 return`<i class="rbh-mdot ${st.cls}" title="当前状态：${st.text}"></i>`;}
+function formatModelShortBaseName(rawName){const base=String(rawName||'').replace(/<[^>]+>|\{[^}]+\}|\(非流式\)/g,'').trim();if(!base)return'模型';return base.replace(/^双子座\s*4(?:\.0)?\s*/i,'4').replace(/^高级双子座\s*/i,'高双').replace(/^超快速双子座\s*/i,'超快双').replace(/^快速双子座\s*/i,'快双').replace(/^超级小克\s*/i,'超克').replace(/^高级小克\s*/i,'高克').replace(/^快速小克\s*/i,'快克').replace(/^DeepSeek\s*/i,'DS ').trim()||base;}
+function getModelFamilyAndTuple(m,origIdx=0){const rawSeries=String((m&&m.series)||'').trim();const low=`${rawSeries} ${(m&&m.baseName)||''} ${(m&&m.name)||''} ${(m&&m.model)||''}`.toLowerCase();const rtRank=getModelRouteSortRank(m);const verMatch=low.match(/(\d+)(?:\.(\d+))?/);const verNum=verMatch?(Number(verMatch[1])*100+Number(verMatch[2]||0)):0;if(/双子座|二哈|gemini/.test(low)){if(/flash|快速|超快|lite/.test(low)){let fRank=4;if(/3\.8/.test(low))fRank=0;else if(/3\.7/.test(low))fRank=1;else if(/3\.6/.test(low))fRank=2;else if(/3\.0/.test(low))fRank=3;else if(/lite/.test(low))fRank=5;return{famKey:'gemini-flash',famLabel:'快速双子座',famOrder:1,tuple:[1,fRank,-verNum,rtRank,origIdx]};}
+let pRank=6;if(/4(?:\.0)?\s*argon|\b4a\b|gemini-4-argon/.test(low))pRank=0;else if(/4(?:\.0)?\s*carbon|\b4c\b|gemini-4-carbon/.test(low))pRank=1;else if(/4(?:\.0)?\s*neon|\b4n\b|gemini-4-neon/.test(low))pRank=2;else if(/4(?:\.0)?\s*hydrogen|\b4h\b|gemini-4-hydrogen/.test(low))pRank=3;else if(/3\.1/.test(low))pRank=4;else if(/2\.5/.test(low))pRank=5;return{famKey:'gemini-pro',famLabel:'高级双子座',famOrder:0,tuple:[0,pRank,-verNum,rtRank,origIdx]};}
+if(/小克|超克|高克|快克|claude|opus|sonnet|haiku/.test(low)){const subRank=/超级|超克|opus/.test(low)?0:(/高级|高克|sonnet/.test(low)?1:2);return{famKey:'claude',famLabel:'超级小克 / 高级小克',famOrder:2,tuple:[2,subRank,-verNum,rtRank,origIdx]};}
+if((m&&m.isRubii)||rawSeries.toLowerCase()==='rubii'||/布丁|马卡龙|芭菲|舒芙蕾|pudding|macaron|parfait|souffle|rubii-(?:plus|pro|ultra|ultimate)/.test(low)){let rRank=4;if(/布丁|pudding|rubii-plus/.test(low))rRank=0;else if(/马卡龙|macaron|rubii-pro/.test(low))rRank=1;else if(/芭菲|parfait|rubii-ultra/.test(low))rRank=2;else if(/舒芙蕾|souffle|rubii-ultimate/.test(low))rRank=3;return{famKey:'rubii',famLabel:'Rubii 自有',famOrder:3,tuple:[3,rRank,-verNum,rtRank,origIdx]};}
+if(/gpt|openai|\bo[134](?:\b|-)|chatgpt/.test(low)){return{famKey:'gpt',famLabel:'GPT',famOrder:4,tuple:[4,0,-verNum,rtRank,origIdx]};}
+if(/deepseek|\bds\b/.test(low)){return{famKey:'deepseek',famLabel:'DeepSeek',famOrder:5,tuple:[5,0,-verNum,rtRank,origIdx]};}
+if(/qwen|千问|通义/.test(low)){return{famKey:'qwen',famLabel:'Qwen / 千问',famOrder:6,tuple:[6,0,-verNum,rtRank,origIdx]};}
+if(/豆包|大豆背包|doubao/.test(low)){const dSub=/pro/.test(low)?0:1;return{famKey:'doubao',famLabel:'豆包',famOrder:7,tuple:[7,dSub,-verNum,rtRank,origIdx]};}
+if(/glm|智谱/.test(low)){return{famKey:'glm',famLabel:'GLM / 智谱',famOrder:8,tuple:[8,0,-verNum,rtRank,origIdx]};}
+if(/grok/.test(low)){return{famKey:'grok',famLabel:'Grok',famOrder:9,tuple:[9,0,-verNum,rtRank,origIdx]};}
+if(/kimi|moonshot/.test(low)){return{famKey:'kimi',famLabel:'Kimi',famOrder:10,tuple:[10,0,-verNum,rtRank,origIdx]};}
+if(/minimax|abab/.test(low)){return{famKey:'minimax',famLabel:'MiniMax',famOrder:11,tuple:[11,0,-verNum,rtRank,origIdx]};}
+if(/llama/.test(low)){return{famKey:'llama',famLabel:'Llama',famOrder:12,tuple:[12,0,-verNum,rtRank,origIdx]};}
+if(/mistral|mixtral/.test(low)){return{famKey:'mistral',famLabel:'Mistral',famOrder:13,tuple:[13,0,-verNum,rtRank,origIdx]};}
+if(/\bmuse\b/.test(low)){return{famKey:'muse',famLabel:'Muse',famOrder:14,tuple:[14,0,-verNum,rtRank,origIdx]};}
+const cleanSeries=rawSeries||'其他模型';const dynOrder=cleanSeries==='其他模型'?99:20;return{famKey:`series:${cleanSeries}`,famLabel:cleanSeries,famOrder:dynOrder,tuple:[dynOrder,0,-verNum,rtRank,origIdx],};}
+function mmCompareTuples(ta,tb){const len=Math.max(ta.length,tb.length);for(let i=0;i<len;i++){const d=(ta[i]??0)-(tb[i]??0);if(d!==0)return d;}
+return 0;}
+function mmGetRouteStatusKind(route){if(!route||!Array.isArray(route.variants)||!route.variants.length)return'ok';const kinds=route.variants.map((v)=>getModelUptimeInfo(v).kind);if(kinds.every((k)=>k==='broken'))return'broken';if(kinds.some((k)=>k==='broken'||k==='warn'))return'warn';return'ok';}
+function mmGetGroupSummary(routes){const total=routes.length;if(!total)return{kind:'ok',label:'流畅',okCount:0,warnCount:0,brokenCount:0,total:0};let okCount=0;let warnCount=0;let brokenCount=0;routes.forEach((rt)=>{const k=rt.statusKind;if(k==='broken')brokenCount++;else if(k==='warn')warnCount++;else okCount++;});if(brokenCount===total)return{kind:'broken',label:'中断',okCount,warnCount,brokenCount,total};if(brokenCount>0)return{kind:'warn',label:`${okCount}/${total}畅`,okCount,warnCount,brokenCount,total};if(warnCount>0)return{kind:'warn',label:'拥堵',okCount,warnCount,brokenCount,total};return{kind:'ok',label:'流畅',okCount,warnCount,brokenCount,total};}
+function buildModelMonitorTree(rawModels=state.models,opts={}){const curSel=String(opts.selectedModel||(typeof qtState!=='undefined'?qtState.model:'')||'').trim();const famMap=new Map();(rawModels||[]).forEach((m,origIdx)=>{if(!m||!m.model)return;const info=getModelFamilyAndTuple(m,origIdx);if(!famMap.has(info.famKey)){famMap.set(info.famKey,{famKey:info.famKey,famLabel:info.famLabel,famOrder:info.famOrder,firstIdx:origIdx,groupMap:new Map(),groups:[],okGroupCount:0,totalGroupCount:0,allBroken:false,});}
+const fam=famMap.get(info.famKey);const bName=String(m.baseName||m.name||m.model).trim();const groupId=`${info.famKey}::${bName}`;if(!fam.groupMap.has(groupId)){fam.groupMap.set(groupId,{groupId,famKey:info.famKey,famLabel:info.famLabel,baseName:bName,shortName:formatModelShortBaseName(bName),tuple:info.tuple,origIdx,variants:[],routeMap:new Map(),routes:[],});}
+const grp=fam.groupMap.get(groupId);if(mmCompareTuples(info.tuple,grp.tuple)<0)grp.tuple=info.tuple;grp.variants.push(m);const chanKey=getModelRouteChannelKey(m);const routeKey=`${groupId}::${chanKey}`;if(!grp.routeMap.has(routeKey)){grp.routeMap.set(routeKey,{routeKey,groupId,famKey:info.famKey,baseName:bName,shortName:grp.shortName,origIdx,variants:[],std:null,think:null,});}
+const rtObj=grp.routeMap.get(routeKey);rtObj.variants.push(m);if(m.thinking){if(!rtObj.think)rtObj.think=m;}else{if(!rtObj.std)rtObj.std=m;}
+});const families=[];for(const fam of famMap.values()){const groups=[...fam.groupMap.values()].map((grp)=>{const routes=[...grp.routeMap.values()].map((rtObj)=>{const rep=rtObj.std||rtObj.think||rtObj.variants[0];const rtTag=getModelRouteTag(rep);const prices=rtObj.variants.map((v)=>Number(v.fixPrice||v.price||0)).filter((p)=>p>0);rtObj.rep=rep;rtObj.routeTag=rtTag;rtObj.routeLabel=rtTag||'正价';rtObj.statusKind=mmGetRouteStatusKind(rtObj);rtObj.allVip=rtObj.variants.every((v)=>Boolean(v.isPlus));rtObj.hasNonVip=rtObj.variants.some((v)=>!v.isPlus);rtObj.hasActive=Boolean(curSel&&rtObj.variants.some((v)=>v.model===curSel));rtObj.minPrice=prices.length?Math.min(...prices):0;rtObj.maxPrice=prices.length?Math.max(...prices):0;return rtObj;});routes.sort((a,b)=>{const pa=getModelRouteSortRank(a.rep);const pb=getModelRouteSortRank(b.rep);if(pa!==pb)return pa-pb;if(a.minPrice!==b.minPrice)return a.minPrice-b.minPrice;return a.origIdx-b.origIdx;});grp.routes=routes;grp.allRouteKeys=routes.map((r)=>r.routeKey);const allPrices=grp.variants.map((v)=>Number(v.fixPrice||v.price||0)).filter((p)=>p>0);grp.minPrice=allPrices.length?Math.min(...allPrices):0;grp.maxPrice=allPrices.length?Math.max(...allPrices):0;grp.summary=mmGetGroupSummary(routes);grp.allVip=grp.variants.every((v)=>Boolean(v.isPlus));grp.hasNonVip=grp.variants.some((v)=>!v.isPlus);grp.hasActive=Boolean(curSel&&grp.variants.some((v)=>v.model===curSel));return grp;});groups.sort((a,b)=>mmCompareTuples(a.tuple,b.tuple));if(!groups.length)continue;fam.groups=groups;fam.totalGroupCount=groups.length;fam.okGroupCount=groups.filter((g)=>g.summary.kind==='ok').length;fam.allBroken=groups.every((g)=>g.summary.kind==='broken');fam.hasActive=groups.some((g)=>g.hasActive);const fPrices=groups.flatMap((g)=>[g.minPrice,g.maxPrice]).filter((p)=>p>0);fam.minPrice=fPrices.length?Math.min(...fPrices):0;fam.maxPrice=fPrices.length?Math.max(...fPrices):0;fam.allVip=groups.every((g)=>g.allVip);families.push(fam);}
+families.sort((a,b)=>(a.famOrder-b.famOrder)||(a.firstIdx-b.firstIdx));return families;}
 function getModelRouteTag(m){if(!m)return'';if(m.nonStreaming||m.label==='非流式'||/-whole$/i.test(String(m.model||'')))return'非流式';if(m.label==='特价'||m.offer==='sale'||/-nx$/i.test(String(m.model||'')))return'特价';if(m.label==='官方'||m.offer==='official')return'直连';return m.label||'';}
 function getModelRouteChannelKey(m){if(!m)return'';const bm=String(m.baseModel||'').trim();if(bm)return bm;return`${String(m.baseName||m.name||m.model).trim()}::${getModelRouteTag(m)}`;}
-function getModelRouteSortRank(m){const rt=getModelRouteTag(m);if(rt==='特价')return 0;if(!rt)return 1;if(rt==='直连')return 1;if(rt==='非流式')return 3;return 2;}
+function getModelRouteSortRank(m){const rt=getModelRouteTag(m);if(rt==='特价')return 0;if(!rt)return 1;if(rt==='直连')return 2;if(rt==='非流式')return 3;return 4;}
 function getModelObjById(modelId){const id=String(modelId||'').trim();if(!id)return null;return state.models.find((m)=>m.model===id)||DEFAULT_RUBII_MODELS.find((m)=>m.model===id)||null;}
 function getGroupedModelsList(rawModels=state.models){const map=new Map();for(const m of(rawModels||[])){if(!m||!m.model)continue;const sName=String(m.series||'其他模型').trim()||'其他模型';if(!map.has(sName)){map.set(sName,{seriesName:sName,rank:getModelSeriesRank(sName),isOther:getModelSeriesRank(sName)>=MODEL_SERIES_PRIORITY.length,low:Number(m.seriesLow||0),high:Number(m.seriesHigh||0),models:[],});}
 const g=map.get(sName);g.models.push(m);const fp=Number(m.fixPrice||m.price||0);if(fp>0){if(!g.low||fp<g.low)g.low=fp;if(!g.high||fp>g.high)g.high=fp;}
@@ -1108,10 +1137,12 @@ function formatBudgetK(num){const n=Number(num)||0;if(n<=0)return'0';return`${Ma
 function snapBudgetToTier(val){const n=Number(val);if(!Number.isFinite(n)||n<=0)return QT_BUDGET_TIERS[0];let best=QT_BUDGET_TIERS[0];let diff=Math.abs(n-best);for(const t of QT_BUDGET_TIERS){const d=Math.abs(n-t);if(d<diff){diff=d;best=t;}
 }
 return best;}
-async function loadModelsList(force=false){if(state.modelsLoading)return;if(state.modelsLoaded&&!force)return;state.modelsLoading=true;renderAll();try{const live=await apiGetModels();if(live.length){const grouped=getGroupedModelsList(live);const flat=[];grouped.forEach((g)=>g.models.forEach((m)=>flat.push(m)));state.models=flat;state.modelsLoaded=true;state.modelsFetchedAt=Date.now();const isPudding=(m)=>/布丁|pudding/i.test(`${m.name} ${m.model}`)||m.model==='rubii-plus';const pudding=state.models.find(isPudding);if(!state.selectedModel||!state.models.some((m)=>m.model===state.selectedModel)){state.selectedModel=pudding?pudding.model:state.models[0].model;}
-if(typeof onModelsLoadedSyncQuickTool==='function')onModelsLoadedSyncQuickTool();}
-}catch(_){}finally{state.modelsLoading=false;renderAll();}
+async function loadModelsList(force=false,opts={}){if(state.modelsLoading)return false;if(state.modelsLoaded&&!force)return true;const silentRender=Boolean(opts&&opts.silentRender);const fromPoll=Boolean(opts&&opts.fromPoll);state.modelsLoading=true;if(!silentRender){if(state.view==='models'&&typeof syncModelsMonitorLoadingBtn==='function')syncModelsMonitorLoadingBtn();else if(state.view!=='models')renderAll();}
+let ok=false;try{const live=await apiGetModels();if(live.length){const grouped=getGroupedModelsList(live);const flat=[];grouped.forEach((g)=>g.models.forEach((m)=>flat.push(m)));state.models=flat;state.modelsLoaded=true;state.modelsFetchedAt=Date.now();const isPudding=(m)=>/布丁|pudding/i.test(`${m.name} ${m.model}`)||m.model==='rubii-plus';const pudding=state.models.find(isPudding);if(!state.selectedModel||!state.models.some((m)=>m.model===state.selectedModel)){state.selectedModel=pudding?pudding.model:state.models[0].model;}
+if(typeof onModelsLoadedSyncQuickTool==='function')onModelsLoadedSyncQuickTool();if(typeof mmEvaluateModelsUpdate==='function')mmEvaluateModelsUpdate({fromPoll});ok=true;}
+}catch(_){}finally{state.modelsLoading=false;if(typeof mmRefreshVisibleSurfaces==='function'){mmRefreshVisibleSurfaces(!silentRender);}else if(!silentRender){renderAll();}
 }
+return ok;}
 function getSelectedModelObj(){return state.models.find((m)=>m.model===state.selectedModel)||DEFAULT_RUBII_MODELS[0];}
 async function sendSayHiToMoments(momentList,skipConfirm=false,opts={}){if(state.sayHiRunning)return;const targets=(momentList||[]).filter((m)=>m&&m.id&&m.status!=='deleted');if(!targets.length){showToast('请先勾选至少 1 个有效时刻','warn');return;}
 const autoLike=opts.autoLike!==undefined?Boolean(opts.autoLike):Boolean(state.sayHiAutoLike);const needLikeCount=autoLike?targets.filter((m)=>!m.isLiked).length:0;const modelObj=getSelectedModelObj();const queryText=String(state.sayHiMessage||'hi').trim()||'hi';const minSec=Math.max(1.2,Number(state.sayHiDelayMin)||1.5);const maxSec=Math.max(minSec,Number(state.sayHiDelayMax)||2.5);if(!skipConfirm){const likeNote=autoLike?(needLikeCount>0?`\n· 同时收藏：已开启（将自动收藏其中 ${needLikeCount} 个未藏时刻，不入收藏夹、不关注角色）`:'\n· 同时收藏：已开启（所选时刻均已收藏，将自动跳过）'):'\n· 同时收藏：未开启（仅打招呼，不改收藏状态）';const confirmMsg=targets.length===1?`确认用模型「${modelObj.name}」向「${targets[0].charName} · ${targets[0].title}」发送：\n\n「${queryText}」${likeNote}`:`即将用模型「${modelObj.name}」向已勾选的 ${targets.length} 个时刻逐条发送：\n\n「${queryText.slice(0,100)}」${likeNote}\n\n每条将等待完整回复结束，再随机间隔 ${minSec}~${maxSec} 秒发下一条，随时可停止，确认开始吗？`;if(!W.confirm(confirmMsg))return;}
@@ -4047,6 +4078,238 @@ const STYLE_CSS=`
     .rbh-mz-moon-ico { width: 22px; height: 22px; display: inline-flex; align-items: center; justify-content: center; color: #6E94C4; flex: 0 0 22px; }
     .rbh-mz-moon-ico .rbh-svg { width: 22px; height: 22px; }
 
+    /* ── 主悬浮球/侧边条挂载的星云状态呼吸灯（全局提示互斥模式） ── */
+    @keyframes rbh-main-neb-drift        { 0%,100%{transform:translate3d(0,0,0)} 50%{transform:translate3d(0,-2.5px,0)} }
+    @keyframes rbh-main-neb-drift-center { 0%,100%{transform:translate3d(-50%,0,0)} 50%{transform:translate3d(-50%,-2.5px,0)} }
+    @keyframes rbh-main-neb-star-dim     { 0%,100%{opacity:.42;transform:scale(.90)} 50%{opacity:.72;transform:scale(1.04)} }
+    @keyframes rbh-main-neb-star-boost   { 0%,100%{opacity:.72;transform:scale(.90);filter:drop-shadow(0 0 3px rgba(154,208,255,.72))} 50%{opacity:1;transform:scale(1.18);filter:drop-shadow(0 0 7px rgba(182,224,255,.98)) drop-shadow(0 0 12px rgba(114,178,250,.78))} }
+    @keyframes rbh-main-neb-star-red     { 0%,100%{opacity:.68;transform:scale(.88);filter:drop-shadow(0 0 4px rgba(255,96,122,.85))} 50%{opacity:1;transform:scale(1.24);filter:drop-shadow(0 0 8px rgba(255,112,138,1)) drop-shadow(0 0 15px rgba(232,48,78,.88))} }
+    @keyframes rbh-mm-dot-pulse          { 0%,100%{transform:scale(.88);opacity:.78} 50%{transform:scale(1.26);opacity:1} }
+
+    .rbh-main-nebula {
+      position: absolute; z-index: 2; overflow: visible; isolation: isolate;
+      max-width: 138px; padding: 0 2px; border: 0; border-radius: 0;
+      background: transparent; box-shadow: none;
+      display: inline-flex; align-items: center; gap: 3px;
+      color: rgba(238, 246, 255, 0.90);
+      font-size: 9px; font-weight: 500; letter-spacing: 0.25px; line-height: 1.25;
+      text-shadow: 0 0 8px rgba(202, 226, 255, 0.80), 0 0 16px rgba(146, 192, 248, 0.50), 0 1px 2.5px rgba(8, 14, 28, 0.88);
+      white-space: nowrap; pointer-events: none; cursor: pointer;
+      opacity: 0; filter: blur(3.5px);
+      transition: opacity 5s cubic-bezier(0.22, 0.61, 0.36, 1), filter 5s cubic-bezier(0.22, 0.61, 0.36, 1);
+    }
+    .rbh-main-nebula::before {
+      content: ''; position: absolute; inset: -11px -16px; border-radius: 50%;
+      pointer-events: none; z-index: -1;
+      background: radial-gradient(ellipse 68% 58% at 50% 50%, rgba(214, 232, 255, 0.42) 0%, rgba(168, 204, 248, 0.22) 38%, rgba(142, 184, 240, 0.07) 64%, rgba(142, 184, 240, 0) 84%);
+      filter: blur(7px);
+    }
+    .rbh-main-nebula.is-fast { transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.85s cubic-bezier(0.22, 1, 0.36, 1); }
+    .rbh-main-nebula.is-vis { opacity: 0.86; filter: blur(0px); pointer-events: auto; animation: rbh-main-neb-drift 4.2s ease-in-out infinite; }
+    .rbh-main-nebula.is-vis:hover { opacity: 1; }
+    .rbh-main-nebula[hidden] { display: none !important; }
+    .rbh-main-nebula[data-pos="bottom"] { top: calc(100% + 4px); right: 14px; left: auto; bottom: auto; }
+    .rbh-main-nebula[data-pos="top"]    { bottom: calc(100% + 4px); right: 14px; left: auto; top: auto; }
+    #rbh-fab.is-ball .rbh-main-nebula[data-pos="bottom"] { right: -1px; }
+    #rbh-fab.is-ball .rbh-main-nebula[data-pos="top"]    { right: -1px; }
+    #rbh-fab.is-left-bar .rbh-main-nebula[data-pos="bottom"],
+    #rbh-fab.is-dock-left .rbh-main-nebula[data-pos="bottom"] { left: 14px; right: auto; top: calc(100% + 4px); bottom: auto; }
+    #rbh-fab.is-left-bar .rbh-main-nebula[data-pos="top"],
+    #rbh-fab.is-dock-left .rbh-main-nebula[data-pos="top"]    { left: 14px; right: auto; bottom: calc(100% + 4px); top: auto; }
+    #rbh-fab.is-ball.is-dock-left .rbh-main-nebula[data-pos="bottom"],
+    #rbh-fab.is-ball.is-dock-left .rbh-main-nebula[data-pos="top"] { left: -1px; }
+    #rbh-fab.is-ball.is-dock-center .rbh-main-nebula[data-pos="bottom"] { left: 50%; right: auto; top: calc(100% + 4px); bottom: auto; transform: translate3d(-50%, 0, 0); }
+    #rbh-fab.is-ball.is-dock-center .rbh-main-nebula[data-pos="top"]    { left: 50%; right: auto; bottom: calc(100% + 4px); top: auto; transform: translate3d(-50%, 0, 0); }
+    #rbh-fab.is-ball.is-dock-center .rbh-main-nebula.is-vis { animation-name: rbh-main-neb-drift-center; }
+    .rbh-main-nebula .rbh-qt-cap-star { width: 9px; height: 9px; flex: 0 0 9px; display: inline-flex; align-items: center; justify-content: center; overflow: visible; }
+    .rbh-main-nebula .rbh-qt-cap-star svg { width: 9px; height: 9px; display: block; overflow: visible; fill: none; stroke: rgba(214, 228, 246, 0.72); stroke-width: 1.25; stroke-linejoin: round; animation: rbh-main-neb-star-dim 3.2s ease-in-out infinite; }
+    .rbh-main-nebula.is-boost { color: rgba(242, 249, 255, 0.96); text-shadow: 0 0 9px rgba(182, 220, 255, 0.90), 0 0 18px rgba(122, 182, 252, 0.58), 0 1px 2.5px rgba(8, 14, 28, 0.90); }
+    .rbh-main-nebula.is-boost::before { background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(202, 230, 255, 0.50) 0%, rgba(142, 196, 255, 0.26) 40%, rgba(110, 174, 248, 0.09) 66%, rgba(110, 174, 248, 0) 86%); }
+    .rbh-main-nebula.is-boost .rbh-qt-cap-star svg { fill: #DCF0FF; stroke: rgba(255, 255, 255, 0.90); stroke-width: 0.45; animation: rbh-main-neb-star-boost 2.6s ease-in-out infinite; }
+    .rbh-main-nebula.is-warn { color: #FFECC8; text-shadow: 0 0 9px rgba(248, 196, 108, 0.90), 0 0 16px rgba(238, 172, 72, 0.52), 0 1px 2.5px rgba(28, 16, 6, 0.88); }
+    .rbh-main-nebula.is-warn::before { background: radial-gradient(ellipse 68% 58% at 50% 50%, rgba(255, 222, 152, 0.48) 0%, rgba(244, 188, 96, 0.24) 40%, rgba(244, 188, 96, 0.06) 66%, rgba(244, 188, 96, 0) 85%); }
+    .rbh-main-nebula.is-warn .rbh-qt-cap-star svg { fill: #FFE09E; stroke: rgba(255, 244, 214, 0.92); stroke-width: 0.45; animation: rbh-main-neb-star-boost 2.1s ease-in-out infinite; }
+    .rbh-main-nebula.is-broken { color: #FFD6DE; text-shadow: 0 0 10px rgba(255, 92, 118, 0.95), 0 0 20px rgba(232, 52, 82, 0.65), 0 1px 2.5px rgba(32, 6, 12, 0.92); }
+    .rbh-main-nebula.is-broken::before { background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255, 170, 186, 0.54) 0%, rgba(236, 92, 118, 0.30) 40%, rgba(224, 62, 92, 0.10) 66%, rgba(224, 62, 92, 0) 86%); }
+    .rbh-main-nebula.is-broken .rbh-qt-cap-star svg { fill: #FF8FA3; stroke: rgba(255, 232, 236, 0.94); stroke-width: 0.45; animation: rbh-main-neb-star-red 1.65s ease-in-out infinite; }
+    .rbh-main-nebula .rbh-qt-cap-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    /* ── 首页「模型监控」清爽细条 + 模型监控页面奶白磨砂大卡 ── */
+    .rbh-home-mm-bar {
+      width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 12px; border-radius: 14px; background: var(--bg-card);
+      border: 1px solid rgba(255, 255, 255, 0.95); box-shadow: var(--shadow-card);
+      text-align: left; cursor: pointer; transition: all .18s ease;
+    }
+    .rbh-home-mm-bar:hover { background: var(--bg-card-hover); transform: translateY(-1.5px); }
+    .rbh-home-mm-left { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
+    .rbh-home-mm-title { font-size: 12.5px; font-weight: 800; color: var(--oreo-title); }
+    .rbh-home-mm-right { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .rbh-mm-tile-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: 0 0 8px;
+      background: #6495CF; box-shadow: 0 0 5px rgba(100, 149, 207, 0.45);
+    }
+    .rbh-mm-tile-dot.is-warn { background: #E6A43C; box-shadow: 0 0 7px rgba(230, 164, 60, 0.62); }
+    .rbh-mm-tile-dot.is-broken { background: #E04B65; box-shadow: 0 0 8px rgba(224, 75, 101, 0.72); animation: rbh-mm-dot-pulse 1.5s ease-in-out infinite; }
+    .rbh-home-mm-pill {
+      padding: 1.5px 8px; border-radius: 999px; font-size: 10px; font-weight: 750;
+      background: #EDF3FA; color: #5277A5; white-space: nowrap;
+    }
+    .rbh-home-mm-pill.is-warn { background: #FFF5E2; color: #A66816; }
+    .rbh-home-mm-pill.is-broken { background: #FDECEF; color: #C23C56; }
+
+    .rbh-mm-ctrl-card {
+      display: flex; flex-direction: column; gap: 7px; padding: 10px 11px; border-radius: 16px;
+      background: rgba(255, 255, 255, 0.88); border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 4px 14px rgba(105, 130, 160, 0.08);
+    }
+    .rbh-mm-sw-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; }
+    .rbh-mm-sw-box {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      padding: 7px 9px; border-radius: 12px; background: rgba(246, 250, 255, 0.88);
+      border: 1px solid rgba(210, 224, 240, 0.86); min-width: 0;
+    }
+    .rbh-mm-sw-box.is-disabled { opacity: 0.66; }
+    .rbh-mm-sw-lbl { font-size: 11px; font-weight: 800; color: var(--oreo-title); line-height: 1.25; }
+    .rbh-mm-sw-sub { font-size: 9.2px; color: #7C8FA6; line-height: 1.2; margin-top: 1px; }
+    .rbh-mm-poll-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+      font-size: 10.5px; font-weight: 700; color: #5A6B80;
+    }
+    .rbh-mm-poll-seg {
+      display: inline-flex; align-items: center; gap: 2px; padding: 2px;
+      border-radius: 999px; background: #EAF1FA; border: 1px solid rgba(196, 214, 236, 0.88);
+    }
+    .rbh-mm-poll-btn {
+      border: 0; border-radius: 999px; padding: 2px 9px; font-size: 10px; font-weight: 750;
+      background: transparent; color: #5D7491; cursor: pointer; font-family: inherit; transition: all .14s;
+    }
+    .rbh-mm-poll-btn.active { background: #ffffff; color: #2F5C91; font-weight: 850; box-shadow: 0 1px 4px rgba(74, 113, 163, 0.22); }
+    .rbh-mm-route-bar {
+      display: inline-flex; align-items: center; gap: 2px; padding: 2.5px; border-radius: 999px;
+      background: #EAF1FA; border: 1px solid rgba(196, 214, 236, 0.85); align-self: flex-start; flex-wrap: wrap;
+    }
+    .rbh-mm-route-btn {
+      border: 0; border-radius: 999px; padding: 2.5px 9px; font-size: 10px; font-weight: 750;
+      background: transparent; color: #587292; cursor: pointer; font-family: inherit; transition: all .14s;
+    }
+    .rbh-mm-route-btn.active { background: #ffffff; color: #2F5C91; font-weight: 850; box-shadow: 0 1px 4px rgba(74, 113, 163, 0.20); }
+    .rbh-mm-tab-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+    .rbh-mm-tab-btn {
+      height: 28px; padding: 0 6px; border-radius: 999px; font-size: 10.5px; font-weight: 800;
+      border: 1px solid rgba(206, 220, 238, 0.92); background: #ffffff; color: #526C8B;
+      cursor: pointer; font-family: inherit; transition: all .15s; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .rbh-mm-tab-btn.active { background: var(--salt-grad); border-color: transparent; color: #ffffff; box-shadow: var(--shadow-pill); }
+
+    /* 模型监控主列表：奶白磨砂五大家族大卡（显式 flex:0 0 auto 防压扁） */
+    .rbh-mm-list-wrap { display: flex; flex-direction: column; gap: 8px; padding: 2px 1px 10px; }
+    .rbh-mm-fam {
+      flex: 0 0 auto; box-sizing: border-box;
+      border-radius: 16px; background: rgba(255, 255, 255, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 4px 14px rgba(105, 130, 160, 0.08);
+      overflow: hidden; transition: border-color .16s ease, box-shadow .16s ease;
+    }
+    .rbh-mm-fam.is-open { border-color: rgba(154, 184, 220, 0.92); box-shadow: 0 6px 18px rgba(105, 130, 160, 0.13); }
+    .rbh-mm-fam-head {
+      flex: 0 0 auto; box-sizing: border-box; width: 100%; border: 0; background: transparent;
+      padding: 10px 12px; text-align: left; cursor: pointer; user-select: none;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; font-family: inherit;
+    }
+    .rbh-mm-fam-head:hover { background: rgba(244, 248, 253, 0.72); }
+    .rbh-mm-fam-left { display: inline-flex; align-items: center; gap: 6px; min-width: 0; flex: 1; }
+    .rbh-mm-fam-chev { font-size: 11px; color: #6E94C4; flex: 0 0 11px; text-align: center; }
+    .rbh-mm-fam-title { font-size: 12.5px; font-weight: 800; color: #3E3431; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .rbh-mm-fam-meta { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+    .rbh-mm-fam-pill { padding: 1.5px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 750; background: rgba(235, 243, 252, 0.94); color: #4A709E; white-space: nowrap; }
+    .rbh-mm-fam-pill.is-broken { background: #FDE9ED; color: #C23C56; }
+    .rbh-mm-fam-cnt { font-size: 10px; font-weight: 700; color: #7C8FA6; white-space: nowrap; }
+    .rbh-mm-fam-body { flex: 0 0 auto; padding: 0 9px 9px; display: flex; flex-direction: column; gap: 6px; }
+
+    /* 型号主卡（严格左对齐圆点 + 右侧 N版本胶囊 & 星标） */
+    .rbh-mm-grp {
+      flex: 0 0 auto; box-sizing: border-box; background: #ffffff;
+      border: 1px solid rgba(214, 226, 240, 0.90); border-radius: 12px; overflow: hidden;
+      box-shadow: 0 2px 7px rgba(105, 130, 160, 0.05);
+    }
+    .rbh-mm-grp.is-broken { background: rgba(254, 247, 249, 0.96); border-color: rgba(235, 194, 202, 0.92); }
+    .rbh-mm-grp.is-warn { background: rgba(255, 252, 245, 0.96); border-color: rgba(238, 212, 166, 0.90); }
+    .rbh-mm-grp.is-cur { border-color: #7EA5D5; box-shadow: 0 2px 9px rgba(110, 152, 204, 0.16); }
+    .rbh-mm-ghead {
+      flex: 0 0 auto; box-sizing: border-box; width: 100%; padding: 8px 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      cursor: pointer; user-select: none; transition: background .14s;
+    }
+    .rbh-mm-ghead:hover { background: rgba(244, 248, 253, 0.72); }
+    .rbh-mm-gleft { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+    .rbh-mm-gtop { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+    .rbh-mm-gsub { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; padding-left: 13.5px; font-size: 10px; color: #758496; }
+    .rbh-mm-gname { font-size: 12px; font-weight: 850; color: #3E3431; }
+    .rbh-mm-gright { display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+    .rbh-mm-ver-btn {
+      padding: 2px 8px; border-radius: 999px; font-size: 10px; font-weight: 750;
+      border: 1px solid #C6D8EC; background: #F2F7FD; color: #4A709E; white-space: nowrap;
+      display: inline-flex; align-items: center; gap: 3px;
+    }
+    .rbh-mm-star-btn {
+      width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent;
+      color: #9FB2C8; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+      transition: transform .14s, color .14s, background .14s; flex: 0 0 24px; padding: 0;
+    }
+    .rbh-mm-star-btn:hover { background: rgba(235, 243, 252, 0.9); color: #E2A236; transform: scale(1.08); }
+    .rbh-mm-star-btn.is-watched { color: #E6A43C; }
+    .rbh-mm-star-btn .rbh-svg { width: 15px; height: 15px; }
+    .rbh-mm-st-dot {
+      display: inline-block; width: 7.5px; height: 7.5px; border-radius: 50%; flex: 0 0 7.5px;
+      background: #6495CF; box-shadow: 0 0 4px rgba(100, 149, 207, 0.40);
+    }
+    .rbh-mm-st-dot.is-warn { background: #E6A43C; box-shadow: 0 0 6px rgba(230, 164, 60, 0.56); }
+    .rbh-mm-st-dot.is-broken { background: #E04B65; box-shadow: 0 0 7px rgba(224, 75, 101, 0.68); animation: rbh-mm-dot-pulse 1.5s ease-in-out infinite; }
+    .rbh-mm-st-pill {
+      display: inline-flex; align-items: center; padding: 1px 6.5px; border-radius: 999px;
+      font-size: 9.5px; font-weight: 800; white-space: nowrap; flex: 0 0 auto;
+      background: #EDF4FC; color: #406A9C;
+    }
+    .rbh-mm-st-pill.is-warn { background: #FFF5E2; color: #A66816; }
+    .rbh-mm-st-pill.is-broken { background: #FDECEF; color: #C23C56; }
+    .rbh-mm-watch-tag { font-size: 9.8px; font-weight: 800; color: #B87918; }
+    .rbh-mm-rpill {
+      display: inline-flex; align-items: center; padding: 1px 7px; border-radius: 999px;
+      font-size: 9.4px; font-weight: 800; line-height: 1.35; background: #E8F2FC; color: #366296;
+      border: 1px solid #BDD6F2; white-space: nowrap;
+    }
+    .rbh-mm-rpill.is-warn { background: #FFF4DF; color: #A66512; border-color: #F0CE93; }
+    .rbh-mm-rpill.is-broken { background: #FDECEF; color: #BD364F; border-color: #F0B6C2; }
+    .rbh-mm-rpill.is-cur { box-shadow: 0 0 0 1.5px #6E98CC; }
+    .rbh-mm-sublist {
+      flex: 0 0 auto; padding: 6px 8px 8px 14px; display: flex; flex-direction: column; gap: 5px;
+      border-top: 1px dashed rgba(204, 218, 236, 0.85); background: #F6FAFF;
+    }
+    .rbh-mm-rrow-card {
+      flex: 0 0 auto; box-sizing: border-box; padding: 6.5px 9px; border-radius: 10px;
+      background: #ffffff; border: 1px solid rgba(208, 222, 239, 0.90);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .rbh-mm-rrow-card.is-broken { background: #FFF8F9; border-color: rgba(236, 198, 206, 0.92); }
+    .rbh-mm-rrow-card.is-cur { border-color: #7EA5D5; background: #F2F8FF; }
+    .rbh-mm-seg {
+      display: inline-flex; align-items: center; gap: 2px; padding: 1.5px;
+      border-radius: 999px; background: #EAF1FA; border: 1px solid rgba(192, 211, 235, 0.88);
+    }
+    .rbh-mm-seg-btn {
+      border: 0; border-radius: 999px; padding: 1.5px 8px; font-size: 9.5px; font-weight: 750;
+      background: transparent; color: #5D7491; cursor: pointer; font-family: inherit;
+    }
+    .rbh-mm-seg-btn.active { background: #ffffff; color: #2F5C91; font-weight: 850; box-shadow: 0 1px 3px rgba(74, 113, 163, 0.20); }
+    .rbh-mm-sw-pick {
+      padding: 2px 8px; border-radius: 999px; font-size: 9.8px; font-weight: 800;
+      border: 1px solid #C2D6EE; background: #F5F9FE; color: #466E9E; cursor: pointer;
+      white-space: nowrap; font-family: inherit;
+    }
+    .rbh-mm-sw-pick:hover { background: #E3EFFC; }
+    .rbh-mm-sw-pick.is-cur { background: var(--salt-grad); color: #ffffff; border-color: transparent; }
+
   `;function ensurePortal(){let portal=document.getElementById('rbh-pv-portal');if(portal)return portal;portal=document.createElement('div');portal.id='rbh-pv-portal';portal.style.cssText='all:initial;position:fixed;inset:0;z-index:2147483647;pointer-events:none;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Microsoft YaHei",sans-serif;';const st=document.createElement('style');st.textContent=`
       #rbh-pv-portal * { box-sizing: border-box; font-family: inherit; }
       #rbh-pv-portal .rbh-svg {
@@ -4550,19 +4813,115 @@ const STYLE_CSS=`
       #rbh-pv-portal .rbh-mbadge.is-think { background: #E9F3FC; color: #3D6FA6; border: 1px solid #C2DAF2; }
       #rbh-pv-portal .rbh-mbadge.is-boost { background: #EEF2FD; color: #4A5FB3; border: 1px solid #C8D4F5; }
       #rbh-pv-portal .rbh-mbadge.is-vip { background: #FDF3E1; color: #A6732C; border: 1px solid #EED5A3; }
-      #rbh-pv-portal .rbh-mdot {
-        display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px;
+      @keyframes rbh-p-dot-pulse { 0%, 100% { transform: scale(.88); opacity: .78; } 50% { transform: scale(1.26); opacity: 1; } }
+      @keyframes rbh-mm-red-glow {
+        0%, 100% { box-shadow: 0 8px 22px rgba(196,68,90,.22), 0 0 10px rgba(236,106,128,.24), inset 0 1px 0 rgba(255,255,255,.74); }
+        50%      { box-shadow: 0 8px 24px rgba(196,68,90,.32), 0 0 18px rgba(236,94,118,.48), inset 0 1px 0 rgba(255,255,255,.88); }
       }
-      #rbh-pv-portal .rbh-mdot.is-ok { background: #37B26C; box-shadow: 0 0 5px rgba(55,178,108,0.45); }
-      #rbh-pv-portal .rbh-mdot.is-busy { background: #E5A22E; box-shadow: 0 0 5px rgba(229,162,46,0.45); }
-      #rbh-pv-portal .rbh-mdot.is-down { background: #DF5566; box-shadow: 0 0 5px rgba(223,85,102,0.45); }
+      @keyframes rbh-mm-gold-glow {
+        0%, 100% { box-shadow: 0 8px 22px rgba(198,138,48,.18), 0 0 9px rgba(238,178,84,.20), inset 0 1px 0 rgba(255,255,255,.78); }
+        50%      { box-shadow: 0 8px 24px rgba(198,138,48,.26), 0 0 16px rgba(238,178,84,.40), inset 0 1px 0 rgba(255,255,255,.90); }
+      }
+      @keyframes rbh-mm-star-red {
+        0%, 100% { filter: drop-shadow(0 0 2.5px rgba(255,240,242,.92)) drop-shadow(0 0 5px rgba(232,74,102,.52)); }
+        50%      { filter: drop-shadow(0 0 4.5px rgba(255,240,242,1))   drop-shadow(0 0 10px rgba(232,74,102,.92)); }
+      }
+
+      /* ── 全站顶部模型状态磨砂呼吸提醒横幅（红/黄/海盐蓝三态 + 展开胶囊） ── */
+      #rbh-pv-portal .rbh-mm-bubble {
+        position: fixed; top: max(14px, env(safe-area-inset-top, 14px)); left: 50%; z-index: 2147483647;
+        transform: translateX(-50%) translateY(-10px) scale(0.97);
+        max-width: min(410px, calc(100vw - 24px));
+        display: inline-flex; flex-direction: column; align-items: center; gap: 5px; text-align: center;
+        padding: 6.5px 14px 6.5px 11px; border-radius: 999px;
+        background: linear-gradient(135deg, rgba(226,237,250,.80), rgba(250,248,245,.84));
+        backdrop-filter: blur(20px) saturate(155%); -webkit-backdrop-filter: blur(20px) saturate(155%);
+        border: 1px solid rgba(255,255,255,.86);
+        box-shadow: 0 6px 20px rgba(72,94,122,.16), inset 0 1px 0 rgba(255,255,255,.82);
+        color: #35567E; font-size: 11px; font-weight: 750; opacity: 0; pointer-events: none;
+        transition: opacity .82s cubic-bezier(.4,0,.2,1), transform .82s cubic-bezier(.4,0,.2,1), top .28s ease;
+      }
+      #rbh-pv-portal .rbh-mm-bubble.show {
+        opacity: 1; pointer-events: auto; transform: translateX(-50%) translateY(0) scale(1);
+        transition: opacity .72s cubic-bezier(.16,1,.3,1), transform .72s cubic-bezier(.16,1,.3,1), top .28s ease;
+      }
+      #rbh-pv-portal .rbh-mm-bubble.is-expanded { padding: 8px 15px; border-radius: 20px; }
+      #rbh-pv-portal .rbh-mm-bubble.is-broken {
+        background: linear-gradient(135deg, rgba(253,228,232,.84), rgba(255,240,242,.86));
+        border-color: rgba(232,134,148,.74); color: #B42E42; animation: rbh-mm-red-glow 2.8s ease-in-out infinite;
+      }
+      #rbh-pv-portal .rbh-mm-bubble.is-warn {
+        background: linear-gradient(135deg, rgba(254,242,220,.85), rgba(255,250,238,.88));
+        border-color: rgba(232,186,114,.74); color: #9A5F16; animation: rbh-mm-gold-glow 2.8s ease-in-out infinite;
+      }
+      #rbh-pv-portal .rbh-mm-btop {
+        display: inline-flex; align-items: center; justify-content: center; gap: 7px; max-width: 100%;
+      }
+      #rbh-pv-portal .rbh-mm-bstar {
+        width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%;
+        display: inline-flex; align-items: center; justify-content: center;
+        color: #5C8BC2; background: radial-gradient(circle, rgba(164,202,244,.34), transparent 72%);
+      }
+      #rbh-pv-portal .rbh-mm-bstar svg { width: 15px; height: 15px; }
+      #rbh-pv-portal .rbh-mm-bubble.is-warn .rbh-mm-bstar {
+        color: #C98626; background: radial-gradient(circle, rgba(244,194,106,.38), transparent 72%);
+      }
+      #rbh-pv-portal .rbh-mm-bubble.is-broken .rbh-mm-bstar {
+        color: #D13D56; background: radial-gradient(circle, rgba(244,132,152,.38), transparent 72%);
+        animation: rbh-mm-star-red 2.6s ease-in-out infinite;
+      }
+      #rbh-pv-portal .rbh-mm-btitle {
+        min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; line-height: 1.35;
+      }
+      #rbh-pv-portal .rbh-mm-bact {
+        border: 0; border-radius: 999px; padding: 3px 10px; font-size: 10px; font-weight: 800;
+        color: #ffffff; cursor: pointer; flex: 0 0 auto; white-space: nowrap; touch-action: manipulation;
+        background: linear-gradient(135deg, #95B7DF, #7EA5D5);
+        box-shadow: 0 2px 8px rgba(126,165,213,.32); transition: filter .14s;
+      }
+      #rbh-pv-portal .rbh-mm-bact:hover { filter: brightness(1.06); }
+      #rbh-pv-portal .rbh-mm-bubble.is-warn .rbh-mm-bact {
+        background: linear-gradient(135deg, rgba(228,168,82,.94), rgba(208,144,56,.96));
+        box-shadow: 0 2px 8px rgba(208,144,56,.32);
+      }
+      #rbh-pv-portal .rbh-mm-bubble.is-broken .rbh-mm-bact {
+        background: linear-gradient(135deg, rgba(226,118,136,.94), rgba(206,92,112,.96));
+        box-shadow: 0 2px 8px rgba(206,92,112,.34);
+      }
+      #rbh-pv-portal .rbh-mm-bclose {
+        border: 0; background: transparent; color: currentColor; opacity: 0.65;
+        width: 18px; height: 18px; border-radius: 50%; padding: 0; cursor: pointer;
+        font-size: 15px; line-height: 1; display: inline-flex; align-items: center; justify-content: center; flex: 0 0 18px;
+      }
+      #rbh-pv-portal .rbh-mm-bclose:hover { opacity: 1; background: rgba(0,0,0,.06); }
+      #rbh-pv-portal .rbh-mm-bchips {
+        display: flex; align-items: center; justify-content: center; gap: 4.5px; flex-wrap: wrap; max-width: 100%;
+      }
+      #rbh-pv-portal .rbh-mm-bchip {
+        display: inline-flex; align-items: center; gap: 4px; padding: 1.5px 7px; border-radius: 999px;
+        font-size: 9.8px; font-weight: 750; background: rgba(255,255,255,.74); color: #3E5D84;
+        border: 1px solid rgba(200,218,238,.80); white-space: nowrap;
+      }
+      #rbh-pv-portal .rbh-mm-bchip.is-warn { background: rgba(255,248,234,.88); color: #9A5F16; border-color: rgba(238,200,136,.82); }
+      #rbh-pv-portal .rbh-mm-bchip.is-broken { background: rgba(255,240,243,.88); color: #B42E42; border-color: rgba(236,176,188,.82); }
+      #rbh-pv-portal .rbh-mm-bchip i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #6495CF; }
+      #rbh-pv-portal .rbh-mm-bchip.is-warn i { background: #E6A43C; }
+      #rbh-pv-portal .rbh-mm-bchip.is-broken i { background: #E04B65; }
+
+      /* ── 三色统一状态圆点与奶白分组模型选择器（纯块级防压扁 + 严格左对齐） ── */
+      #rbh-pv-portal .rbh-mdot {
+        display: inline-block; width: 7.5px; height: 7.5px; border-radius: 50%; flex: 0 0 7.5px;
+      }
+      #rbh-pv-portal .rbh-mdot.is-ok { background: #6495CF; box-shadow: 0 0 4px rgba(100,149,207,0.40); }
+      #rbh-pv-portal .rbh-mdot.is-busy { background: #E6A43C; box-shadow: 0 0 6px rgba(230,164,60,0.56); }
+      #rbh-pv-portal .rbh-mdot.is-down { background: #E04B65; box-shadow: 0 0 7px rgba(224,75,101,0.68); animation: rbh-p-dot-pulse 1.5s ease-in-out infinite; }
       #rbh-pv-portal .rbh-mstat {
-        display: inline-flex; align-items: center; gap: 3.5px; padding: 1px 6px; border-radius: 999px;
+        display: inline-flex; align-items: center; gap: 3.5px; padding: 1px 6.5px; border-radius: 999px;
         font-size: 9.5px; font-weight: 800; white-space: nowrap; flex: 0 0 auto;
       }
-      #rbh-pv-portal .rbh-mstat.is-ok { background: #E9F7EF; color: #2D7D50; }
-      #rbh-pv-portal .rbh-mstat.is-busy { background: #FFF5E2; color: #B27018; }
-      #rbh-pv-portal .rbh-mstat.is-down { background: #FDECEF; color: #BF4256; }
+      #rbh-pv-portal .rbh-mstat.is-ok { background: #EDF4FC; color: #3E6899; }
+      #rbh-pv-portal .rbh-mstat.is-busy { background: #FFF5E2; color: #A66816; }
+      #rbh-pv-portal .rbh-mstat.is-down { background: #FDECEF; color: #C23C56; }
       #rbh-pv-portal .rbh-mpick-filters {
         display: flex; align-items: center; gap: 5px; flex-wrap: wrap; flex-shrink: 0;
       }
@@ -4576,9 +4935,9 @@ const STYLE_CSS=`
         box-shadow: 0 2px 7px rgba(126,165,213,0.32);
       }
       #rbh-pv-portal .rbh-mpick-scroll {
-        flex: 1 1 auto; min-height: 160px; max-height: 58vh; max-height: 58dvh;
+        display: block; flex: 1 1 auto; min-height: 160px; max-height: 58vh; max-height: 58dvh;
         overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
-        display: flex; flex-direction: column; gap: 7px; padding-right: 2px;
+        padding-right: 3px;
         scrollbar-width: thin; scrollbar-color: rgba(132,169,214,0.45) transparent;
       }
       #rbh-pv-portal .rbh-mpick-scroll::-webkit-scrollbar { width: 4px; height: 4px; }
@@ -4586,42 +4945,50 @@ const STYLE_CSS=`
       #rbh-pv-portal .rbh-mpick-scroll::-webkit-scrollbar-thumb { background: rgba(132,169,214,0.45); border-radius: 99px; }
       #rbh-pv-portal .rbh-mpick-scroll::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
       #rbh-pv-portal .rbh-mpick-divider {
-        display: flex; align-items: center; gap: 8px; margin: 2px 0;
+        display: flex; align-items: center; gap: 8px; margin: 6px 0 4px;
         font-size: 10px; font-weight: 800; color: #7C8FA6;
       }
       #rbh-pv-portal .rbh-mpick-divider::before, #rbh-pv-portal .rbh-mpick-divider::after {
         content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, rgba(186,208,234,0.85), transparent);
       }
       #rbh-pv-portal .rbh-mpick-grp {
-        border-radius: 13px; background: rgba(255,255,255,0.90);
-        border: 1px solid rgba(196,214,236,0.88); overflow: hidden; flex: 0 0 auto;
+        display: block; box-sizing: border-box; margin-top: 7px;
+        border-radius: 15px; background: rgba(255,255,255,0.90);
+        border: 1px solid rgba(212,224,240,0.92);
+        box-shadow: 0 3px 12px rgba(105,130,160,0.08);
+        transition: border-color .16s ease, box-shadow .16s ease;
       }
-      #rbh-pv-portal .rbh-mpick-grp.has-active { border-color: #84A9D6; }
+      #rbh-pv-portal .rbh-mpick-grp:first-child { margin-top: 0; }
+      #rbh-pv-portal .rbh-mpick-grp.is-open { border-color: rgba(154,184,220,0.92); background: rgba(252,253,255,0.96); box-shadow: 0 5px 16px rgba(105,130,160,0.12); }
+      #rbh-pv-portal .rbh-mpick-grp.has-active { border-color: #7EA5D5; }
       #rbh-pv-portal .rbh-mpick-ghead {
-        width: 100%; border: 0; background: linear-gradient(135deg, rgba(238,245,253,0.92), rgba(249,251,254,0.92));
-        padding: 8px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+        box-sizing: border-box; width: 100%; border: 0; background: transparent; border-radius: 14px;
+        padding: 9px 11px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
         cursor: pointer; touch-action: manipulation; text-align: left; font-family: inherit;
       }
-      #rbh-pv-portal .rbh-mpick-ghead:hover { background: #E8F2FC; }
-      #rbh-pv-portal .rbh-mpick-gtitle { font-size: 12px; font-weight: 850; color: #36567D; display: inline-flex; align-items: center; gap: 6px; }
-      #rbh-pv-portal .rbh-mpick-gmeta { font-size: 10.5px; font-weight: 700; color: #6B829E; display: inline-flex; align-items: center; gap: 6px; flex: 0 0 auto; }
+      #rbh-pv-portal .rbh-mpick-ghead:hover { background: rgba(244,248,253,0.75); }
+      #rbh-pv-portal .rbh-mpick-gtitle { font-size: 12px; font-weight: 850; color: #3E3431; display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
+      #rbh-pv-portal .rbh-mpick-gmeta { font-size: 10px; font-weight: 700; color: #7C8FA6; display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+      #rbh-pv-portal .rbh-mpick-fpill { padding: 1.5px 7px; border-radius: 999px; font-size: 9.5px; font-weight: 750; background: rgba(235,243,252,0.95); color: #4A709E; white-space: nowrap; }
+      #rbh-pv-portal .rbh-mpick-fpill.is-broken { background: #FDE9ED; color: #C23C56; }
       #rbh-pv-portal .rbh-mpick-glist {
-        display: flex; flex-direction: column; gap: 5px; padding: 7px 8px 8px;
-        border-top: 1px dashed rgba(202,218,236,0.82); background: rgba(248,251,255,0.65);
+        display: block; padding: 0 8px 8px;
       }
       #rbh-pv-portal .rbh-mpick-item {
-        width: 100%; border: 1px solid rgba(208,222,239,0.9); background: #ffffff;
+        box-sizing: border-box; width: 100%; margin-top: 5px;
+        border: 1px solid rgba(208,222,239,0.92); background: #ffffff;
         border-radius: 11px; padding: 7.5px 10px; cursor: pointer; touch-action: manipulation;
         display: flex; align-items: center; justify-content: space-between; gap: 8px;
         text-align: left; font-family: inherit; transition: all .14s;
       }
+      #rbh-pv-portal .rbh-mpick-item:first-child, #rbh-pv-portal .rbh-mpick-sub:first-child { margin-top: 0; }
       #rbh-pv-portal .rbh-mpick-item:hover { border-color: #84A9D6; background: #F5FAFF; }
       #rbh-pv-portal .rbh-mpick-item.is-selected {
         border-color: #6E98CC; background: linear-gradient(135deg, #E8F2FD, #F4F9FF);
         box-shadow: 0 2px 8px rgba(110,152,204,0.18);
       }
       #rbh-pv-portal .rbh-mpick-item.is-down:not(.is-selected) {
-        background: rgba(254,248,249,0.92); border-color: rgba(235,204,210,0.85);
+        background: rgba(254,248,249,0.94); border-color: rgba(235,204,210,0.88);
       }
       #rbh-pv-portal .rbh-mpick-item.is-locked,
       #rbh-pv-portal .rbh-mpick-sub.is-locked > .rbh-mpick-subhead,
@@ -4633,42 +5000,56 @@ const STYLE_CSS=`
       }
       #rbh-pv-portal .rbh-mpick-item.is-locked:hover { background: #F0F3F7; border-color: #D0DAE6; }
       #rbh-pv-portal .rbh-mpick-sub {
-        border-radius: 11px; background: #ffffff; border: 1px solid rgba(206,220,238,0.92);
-        overflow: hidden; transition: border-color .14s;
+        display: block; box-sizing: border-box; margin-top: 5px;
+        border-radius: 11px; background: #ffffff; border: 1px solid rgba(208,222,239,0.92);
+        transition: border-color .14s;
       }
       #rbh-pv-portal .rbh-mpick-sub.has-active { border-color: #7EA5D5; }
       #rbh-pv-portal .rbh-mpick-sub.is-all-down:not(.has-active) {
-        background: rgba(254,248,249,0.95); border-color: rgba(235,204,210,0.85);
+        background: rgba(254,248,249,0.95); border-color: rgba(235,204,210,0.88);
       }
       #rbh-pv-portal .rbh-mpick-subhead {
-        width: 100%; border: 0; background: transparent; padding: 7.5px 10px;
-        display: flex; flex-direction: column; gap: 5px;
+        box-sizing: border-box; width: 100%; border: 0; background: transparent; border-radius: 10px;
+        padding: 7.5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
         cursor: pointer; touch-action: manipulation; text-align: left; font-family: inherit;
       }
-      #rbh-pv-portal .rbh-mpick-subhead:hover { background: rgba(240,247,255,0.72); }
-      #rbh-pv-portal .rbh-mpick-subtop {
-        display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%;
+      #rbh-pv-portal .rbh-mpick-subhead:hover { background: rgba(244,248,253,0.75); }
+      #rbh-pv-portal .rbh-mpick-subleft { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+      #rbh-pv-portal .rbh-mpick-subtop { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-width: 0; }
+      #rbh-pv-portal .rbh-mpick-subright { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+      #rbh-pv-portal .rbh-mpick-ver-pill {
+        padding: 2px 7.5px; border-radius: 999px; font-size: 9.8px; font-weight: 750;
+        border: 1px solid #C6D8EC; background: #F2F7FD; color: #4A709E; white-space: nowrap;
+        display: inline-flex; align-items: center; gap: 2.5px;
       }
+      #rbh-pv-portal .rbh-mpick-star-btn {
+        width: 24px; height: 24px; border: 0; border-radius: 50%; background: transparent;
+        color: #9FB2C8; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+        transition: transform .14s, color .14s, background .14s; flex: 0 0 24px; padding: 0; touch-action: manipulation;
+      }
+      #rbh-pv-portal .rbh-mpick-star-btn:hover { background: rgba(235,243,252,0.92); color: #E2A236; transform: scale(1.08); }
+      #rbh-pv-portal .rbh-mpick-star-btn.is-watched { color: #E6A43C; }
+      #rbh-pv-portal .rbh-mpick-star-btn .rbh-svg { width: 14.5px; height: 14.5px; }
       #rbh-pv-portal .rbh-mpick-rrow {
-        display: flex; align-items: center; gap: 4.5px; flex-wrap: wrap; padding-left: 13px;
+        display: flex; align-items: center; gap: 4.5px; flex-wrap: wrap; padding-left: 13.5px;
       }
       #rbh-pv-portal .rbh-mpick-rpill {
-        display: inline-flex; align-items: center; gap: 3.5px; padding: 1.5px 7px; border-radius: 999px;
-        font-size: 9.8px; font-weight: 750; background: #F3F7FC; color: #4A6482;
-        border: 1px solid rgba(204,219,238,0.82); white-space: nowrap;
+        display: inline-flex; align-items: center; padding: 1.5px 7.5px; border-radius: 999px;
+        font-size: 9.6px; font-weight: 800; line-height: 1.35; background: #E8F2FC; color: #366296;
+        border: 1px solid #BDD6F2; white-space: nowrap;
       }
-      #rbh-pv-portal .rbh-mpick-rpill.is-ok { background: #F1FAF5; color: #2D734C; border-color: #C7E8D4; }
-      #rbh-pv-portal .rbh-mpick-rpill.is-busy { background: #FFF8EB; color: #A66816; border-color: #F2D7A8; }
-      #rbh-pv-portal .rbh-mpick-rpill.is-down { background: #FEF2F4; color: #B84255; border-color: #F0C4CC; }
-      #rbh-pv-portal .rbh-mpick-rpill.is-cur { box-shadow: 0 0 0 1.5px #7EA5D5; font-weight: 850; }
+      #rbh-pv-portal .rbh-mpick-rpill.is-ok { background: #E8F2FC; color: #366296; border-color: #BDD6F2; }
+      #rbh-pv-portal .rbh-mpick-rpill.is-busy { background: #FFF4DF; color: #A66512; border-color: #F0CE93; }
+      #rbh-pv-portal .rbh-mpick-rpill.is-down { background: #FDECEF; color: #BD364F; border-color: #F0B6C2; }
+      #rbh-pv-portal .rbh-mpick-rpill.is-cur { box-shadow: 0 0 0 1.5px #6E98CC; font-weight: 850; }
       #rbh-pv-portal .rbh-mpick-sublist {
-        display: flex; flex-direction: column; gap: 4.5px; padding: 6px 8px 7px 14px;
-        border-top: 1px dashed rgba(204,218,236,0.85); background: rgba(246,250,255,0.72);
+        display: block; box-sizing: border-box; border-radius: 0 0 10px 10px;
+        padding: 6px 8px 8px 14px; border-top: 1px dashed rgba(204,218,236,0.85); background: #F6FAFF;
       }
       #rbh-pv-portal .rbh-mpick-seg {
         display: inline-flex; align-items: center; gap: 2px; padding: 2px;
         border-radius: 999px; background: #EAF1FA; border: 1px solid rgba(192,211,235,0.88);
-        align-self: flex-start; margin-left: 12px;
+        align-self: flex-start; margin-left: 13.5px;
       }
       #rbh-pv-portal .rbh-mpick-seg-btn {
         border: 0; border-radius: 999px; padding: 2px 9px; font-size: 10px; font-weight: 750;
@@ -5012,12 +5393,12 @@ function showPortalToast(text,tone='info',opts=null){const portal=ensurePortal()
 portal.appendChild(t);syncPortalToastOffset(portal);requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));let remainMs=duration;let startedAt=Date.now();const dismissNow=()=>{clearTimeout(portalToastTimer);clearTimeout(portalToastRemoveTimer);t.classList.remove('show');portalToastRemoveTimer=setTimeout(()=>{try{t.remove();}catch(_){}},520);};const armTimer=()=>{clearTimeout(portalToastTimer);startedAt=Date.now();portalToastTimer=setTimeout(dismissNow,Math.max(250,remainMs));};armTimer();if(hasAction){t.addEventListener('mouseenter',()=>{remainMs=Math.max(400,remainMs-(Date.now()-startedAt));clearTimeout(portalToastTimer);t.classList.add('is-paused');});t.addEventListener('mouseleave',()=>{t.classList.remove('is-paused');armTimer();});t.querySelector('[data-pt-close]')?.addEventListener('click',(e)=>{e.stopPropagation();dismissNow();});t.querySelector('[data-pt-act]')?.addEventListener('click',(e)=>{e.stopPropagation();dismissNow();try{o.onAction();}catch(_){}
 });}
 }
-let roundBubbleTimer=0;let roundBubbleRemoveTimer=0;let roundBubbleReqSeq=0;let lastCheckedChatKey='';let lastShownBubbleVisitKey='';let lastShownBubbleRounds=-1;let chatRouteDebounceTimer=0;const bridgeSessionMetaMap=new Map();function hideRoundReminderBubble(){clearTimeout(roundBubbleTimer);clearTimeout(roundBubbleRemoveTimer);const portal=document.getElementById('rbh-pv-portal');if(!portal)return;portal.querySelectorAll('.rbh-round-bubble').forEach((b)=>{b.classList.add('is-hiding');b.classList.remove('show');setTimeout(()=>{try{b.remove();}catch(_){}},520);});syncPortalToastOffset(portal);}
+let roundBubbleTimer=0;let roundBubbleRemoveTimer=0;let roundBubbleReqSeq=0;let lastCheckedChatKey='';let lastShownBubbleVisitKey='';let lastShownBubbleRounds=-1;let chatRouteDebounceTimer=0;const bridgeSessionMetaMap=new Map();function hideRoundReminderBubble(){clearTimeout(roundBubbleTimer);clearTimeout(roundBubbleRemoveTimer);const portal=document.getElementById('rbh-pv-portal');if(!portal)return;portal.querySelectorAll('.rbh-round-bubble').forEach((b)=>{b.classList.add('is-hiding');b.classList.remove('show');setTimeout(()=>{try{b.remove();}catch(_){}},520);});syncPortalToastOffset(portal);if(typeof syncModelAlertBubbleTopOffset==='function')syncModelAlertBubbleTopOffset();}
 function showRoundReminderBubble(charName,rounds,visitKey=''){const rNum=Number(rounds)||0;if(visitKey&&visitKey===lastShownBubbleVisitKey&&rNum===lastShownBubbleRounds)return;if(visitKey){lastShownBubbleVisitKey=visitKey;lastShownBubbleRounds=rNum;}
 const portal=ensurePortal();clearTimeout(roundBubbleTimer);clearTimeout(roundBubbleRemoveTimer);portal.querySelectorAll('.rbh-round-bubble').forEach((n)=>n.remove());const b=document.createElement('div');b.className='rbh-round-bubble';b.innerHTML=`
       <span class="rbh-rb-star" aria-hidden="true">${ico('starBadge')}</span>
       <span class="rbh-rb-txt">当前对话 <b style="color:#4E76A8;">${rNum}</b> 轮</span>
-    `;portal.appendChild(b);syncPortalToastOffset(portal);const scheduleHide=(ms)=>{clearTimeout(roundBubbleTimer);clearTimeout(roundBubbleRemoveTimer);roundBubbleTimer=setTimeout(()=>{b.classList.add('is-hiding');b.classList.remove('show');syncPortalToastOffset(portal);roundBubbleRemoveTimer=setTimeout(()=>b.remove(),800);},ms);};b.addEventListener('pointerenter',(e)=>{if(e.pointerType!=='mouse')return;clearTimeout(roundBubbleTimer);clearTimeout(roundBubbleRemoveTimer);});b.addEventListener('pointerleave',(e)=>{if(e.pointerType!=='mouse')return;scheduleHide(2800);});requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));scheduleHide(5200);}
+    `;portal.appendChild(b);syncPortalToastOffset(portal);if(typeof syncModelAlertBubbleTopOffset==='function')setTimeout(()=>syncModelAlertBubbleTopOffset(),40);const scheduleHide=(ms)=>{clearTimeout(roundBubbleTimer);clearTimeout(roundBubbleRemoveTimer);roundBubbleTimer=setTimeout(()=>{b.classList.add('is-hiding');b.classList.remove('show');syncPortalToastOffset(portal);if(typeof syncModelAlertBubbleTopOffset==='function')syncModelAlertBubbleTopOffset();roundBubbleRemoveTimer=setTimeout(()=>b.remove(),800);},ms);};b.addEventListener('pointerenter',(e)=>{if(e.pointerType!=='mouse')return;clearTimeout(roundBubbleTimer);clearTimeout(roundBubbleRemoveTimer);});b.addEventListener('pointerleave',(e)=>{if(e.pointerType!=='mouse')return;scheduleHide(2800);});requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));scheduleHide(5200);}
 function getActiveChatContext(){const mChat=location.pathname.match(/\/chat\/([^/?#]*?)__([a-f0-9]{16,36})/i);if(!mChat)return null;const slugName=(()=>{try{return decodeURIComponent(mChat[1]||'');}catch(_){return mChat[1]||'';}})();const momentId=mChat[2];const sessionId=new URLSearchParams(location.search).get('sessionId')||'';const hitSess=(sessionId?state.sessions.find((s)=>s.sessionId===sessionId):null)||state.sessions.find((s)=>s.momentId===momentId)||null;const mObj=state.momentsMap.get(momentId)||null;const characterId=(hitSess&&hitSess.characterId)||(mObj&&mObj.characterId)||'';const characterName=(hitSess&&hitSess.characterName)||(mObj&&mObj.charName)||slugName||'当前角色';return{momentId,sessionId,slugName,characterId,characterName,visitKey:`${momentId}|${sessionId}`};}
 function applyActiveSessionMetaToCache(ctx,meta){if(!ctx||!meta)return null;const rounds=Number(meta.rounds!=null?meta.rounds:(meta.roundCount||0))||0;const resolvedSid=String(meta.sessionId||ctx.sessionId||'').trim();const latestTs=Number(meta.lastResponseTs||0)||parseDateTimestamp(meta.lastAt||meta.lastResponseAt||'');let targetSess=resolvedSid?state.sessions.find((s)=>s.sessionId===resolvedSid):null;if(!targetSess&&ctx.momentId&&!ctx.sessionId){const sameMoment=state.sessions.filter((s)=>s.momentId===ctx.momentId).sort((a,b)=>(b.lastResponseTs||0)-(a.lastResponseTs||0));if(sameMoment.length)targetSess=sameMoment[0];}
 const mObj=state.momentsMap.get(ctx.momentId)||null;const cObj=(mObj&&mObj.characterId)?state.charsMap.get(mObj.characterId):null;const displayName=(targetSess&&targetSess.characterName)||(mObj&&mObj.charName)||ctx.slugName||'当前角色';if(targetSess){targetSess.roundCount=rounds;if(latestTs&&latestTs>=(targetSess.lastResponseTs||0)){targetSess.lastResponseTs=latestTs;targetSess.lastResponseAt=String(meta.lastAt||meta.lastResponseAt||targetSess.lastResponseAt||'');}
@@ -5108,73 +5489,85 @@ scheduleSaveCache();mask.remove();showToast(`已加入「${colTitle}」`,'ok');r
       </div>
     `;portal.appendChild(mask);renderList();mask.addEventListener('click',(e)=>{if(e.target===mask)mask.remove();});mask.querySelectorAll('[data-close]').forEach((b)=>{b.onclick=()=>mask.remove();});mask.querySelector('#pc-search').oninput=(e)=>{filterKw=e.target.value;renderList();};mask.querySelector('#pc-new').onclick=async()=>{const nid=await createCollectionQuick();if(nid){mask.remove();openQuickAddToCollectionModal(targetOrMoments,targetType,displayName);}
 };}
-function openGroupedModelPickerModal(opts={}){const{selectedModel='',title='选择模型',onPick=()=>{},}=opts;closeActiveSearchDropdown();const portal=ensurePortal();portal.querySelectorAll('.rbh-mask.mpick-mask').forEach((m)=>m.remove());const mask=document.createElement('div');mask.className='rbh-mask mpick-mask';let searchKw='';let filterTag='all';const curSel=String(selectedModel||'');const expandedSeries=new Set();const expandedSubgroups=new Set();const routeModeChoice=new Map();let userTouchedSeries=false;const initDefaultExpanded=()=>{if(userTouchedSeries)return;expandedSeries.clear();const nonVip=isKnownNonVipUser();const curObj=getModelObjById(curSel);if(nonVip){const groups=getGroupedModelsList(state.models);const firstFreeGrp=groups.find((g)=>g.models.some((m)=>!m.isPlus));if(firstFreeGrp)expandedSeries.add(firstFreeGrp.seriesName);else expandedSeries.add('Rubii');if(curObj&&curObj.series&&!curObj.isPlus)expandedSeries.add(curObj.series);}else{expandedSeries.add('高级双子座');if(curObj&&curObj.series)expandedSeries.add(curObj.series);}
-if(curObj&&curObj.series&&curObj.baseName){expandedSubgroups.add(`${curObj.series}::${curObj.baseName}`);}
-};initDefaultExpanded();const resolveActiveRouteModel=(route)=>{if(route.std&&route.think){let chosen=routeModeChoice.get(route.key);if(!chosen){if(route.think.model===curSel)chosen='think';else if(route.std.model===curSel)chosen='std';else if(getModelUptimeInfo(route.std).rank>getModelUptimeInfo(route.think).rank)chosen='think';else chosen='std';routeModeChoice.set(route.key,chosen);}
+function openGroupedModelPickerModal(opts={}){const{selectedModel='',title='选择模型',onPick=()=>{},}=opts;closeActiveSearchDropdown();const portal=ensurePortal();portal.querySelectorAll('.rbh-mask.mpick-mask').forEach((m)=>m.remove());const mask=document.createElement('div');mask.className='rbh-mask mpick-mask';let searchKw='';let filterTag='all';const curSel=String(selectedModel||'');const expandedFams=new Set(['gemini-pro']);const expandedSubgroups=new Set();const routeModeChoice=new Map();let userTouchedFam=false;let isComposingSearch=false;const initDefaultExpanded=()=>{if(userTouchedFam)return;expandedFams.clear();const nonVip=isKnownNonVipUser();const curObj=getModelObjById(curSel);if(nonVip){expandedFams.add('rubii');if(curObj&&!curObj.isPlus){const cf=getModelFamilyAndTuple(curObj,0);expandedFams.add(cf.famKey);}
+}else{expandedFams.add('gemini-pro');if(curObj){const cf=getModelFamilyAndTuple(curObj,0);expandedFams.add(cf.famKey);}
+}
+if(curObj){const cf=getModelFamilyAndTuple(curObj,0);const bName=String(curObj.baseName||curObj.name||curObj.model).trim();expandedSubgroups.add(`${cf.famKey}::${bName}`);}
+};initDefaultExpanded();const resolveActiveRouteModel=(route)=>{if(route.std&&route.think){let chosen=routeModeChoice.get(route.routeKey);if(!chosen){if(route.think.model===curSel)chosen='think';else if(route.std.model===curSel)chosen='std';else chosen='std';routeModeChoice.set(route.routeKey,chosen);}
 return chosen==='think'?route.think:route.std;}
-return route.std||route.think||route.variants[0];};const renderRouteCardHtml=(route,nonVip,insideSubgroup=false)=>{const m=resolveActiveRouteModel(route);const isDual=Boolean(route.std&&route.think);const isSel=m.model===curSel;const st=getModelUptimeInfo(m);const isLocked=Boolean(nonVip&&m.isPlus);const rt=getModelRouteTag(m);const mainLabel=insideSubgroup?(rt||'正价'):(m.baseName||m.name);const badgeParts=[];if(!insideSubgroup){if(rt==='特价')badgeParts.push('<span class="rbh-mbadge is-sale">特价</span>');else if(rt==='直连')badgeParts.push('<span class="rbh-mbadge is-official">直连</span>');else if(rt==='非流式')badgeParts.push('<span class="rbh-mbadge is-nonstream">非流式</span>');else if(rt)badgeParts.push(`<span class="rbh-mbadge">${escHtml(rt)}</span>`);}
+return route.std||route.think||route.variants[0];};const renderRouteCardHtml=(route,nonVip,insideSubgroup=false)=>{const m=resolveActiveRouteModel(route);const isDual=Boolean(route.std&&route.think);const isSel=m.model===curSel;const st=getModelUptimeInfo(m);const isLocked=Boolean(nonVip&&m.isPlus);const rt=route.routeTag;const mainLabel=insideSubgroup?(rt||'正价'):(m.baseName||m.name);const isWatched=typeof mmIsRouteWatched==='function'?mmIsRouteWatched(route.groupId,route.routeKey):false;const badgeParts=[];if(!insideSubgroup){if(rt==='特价')badgeParts.push('<span class="rbh-mbadge is-sale">特价</span>');else if(rt==='直连')badgeParts.push('<span class="rbh-mbadge is-official">直连</span>');else if(rt==='非流式')badgeParts.push('<span class="rbh-mbadge is-nonstream">非流式</span>');else if(rt)badgeParts.push(`<span class="rbh-mbadge">${escHtml(rt)}</span>`);}
 if(!isDual&&m.thinking)badgeParts.push('<span class="rbh-mbadge is-think">思考</span>');if(m.requiresMemoryBoost)badgeParts.push('<span class="rbh-mbadge is-boost">需增强</span>');if(nonVip&&m.isPlus)badgeParts.push('<span class="rbh-mbadge is-vip">会员</span>');const priceLine=[m.fixPrice?`单次 ${m.fixPrice} 💎`:(m.price?`参考 ${m.price} 💎`:''),m.per1k?`${m.per1k} 💎/1K`:'',m.isPlus?(isLocked?'仅限会员':'会员可用'):'',].filter(Boolean).join(' · ');let segHtml='';if(isDual){const stdOn=m.model===route.std.model;const thinkOn=m.model===route.think.model;segHtml=`
           <div class="rbh-mpick-seg" role="group" aria-label="切换标准或思考模式">
-            <button type="button" class="rbh-mpick-seg-btn ${stdOn?'active':''}" data-mp-mode-key="${escHtml(route.key)}" data-mp-mode-val="std">标准</button>
-            <button type="button" class="rbh-mpick-seg-btn ${thinkOn?'active':''}" data-mp-mode-key="${escHtml(route.key)}" data-mp-mode-val="think">思考</button>
+            <button type="button" class="rbh-mpick-seg-btn ${stdOn?'active':''}" data-mp-mode-key="${escHtml(route.routeKey)}" data-mp-mode-val="std">标准</button>
+            <button type="button" class="rbh-mpick-seg-btn ${thinkOn?'active':''}" data-mp-mode-key="${escHtml(route.routeKey)}" data-mp-mode-val="think">思考</button>
           </div>
         `;}
 return`
         <div class="rbh-mpick-item ${isSel?'is-selected':''} ${st.code===2?'is-down':''} ${isLocked?'is-locked':''}" role="button" tabindex="0" data-mp-pick="${escHtml(m.model)}" ${isLocked?'data-mp-locked="1"':''}>
           <div style="flex:1;min-width:0;display:flex;flex-direction:column;gap:4px;">
-            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
               ${formatModelUptimeDotHtml(m,false)}
               <span style="font-size:12px;font-weight:800;color:#3E3431;">${escHtml(mainLabel)}</span>
               ${badgeParts.join('')}
+              ${insideSubgroup?`<span class="rbh-mstat ${st.cls}">${st.text}</span>`:''}
             </div>
             ${segHtml}
-            <div style="font-size:10px;color:#6E7B8C;padding-left:12px;">${escHtml(priceLine||m.model)}</div>
+            <div style="font-size:10px;color:#6E7B8C;padding-left:13.5px;">${escHtml(priceLine||m.model)}</div>
           </div>
-          ${isSel?'<span class="rbh-mpick-check">已选 ✓</span>':(isLocked?'<span class="rbh-mpick-lock-lbl">会员锁定</span>':'<span class="rbh-mpick-pick-lbl">选择</span>')}
+          <div style="display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;">
+            ${isSel?'<span class="rbh-mpick-check">已选 ✓</span>':(isLocked?'<span class="rbh-mpick-lock-lbl">会员锁定</span>':'<span class="rbh-mpick-pick-lbl">选择</span>')}
+            <button type="button" class="rbh-mpick-star-btn ${isWatched?'is-watched':''}" data-mp-rwatch="${escHtml(route.routeKey)}" data-mp-gid="${escHtml(route.groupId)}" title="${isWatched?'取消关注此版本':'关注此版本状态变动'}" aria-label="关注模型状态">
+              ${isWatched?ico('starFill'):ico('star')}
+            </button>
+          </div>
         </div>
-      `;};const renderList=()=>{const scrollEl=mask.querySelector('#mpick-scroll');const footEl=mask.querySelector('#mpick-foot-stat');if(!scrollEl)return;const prevScrollTop=scrollEl.scrollTop;const nonVip=isKnownNonVipUser();const terms=String(searchKw||'').trim().toLowerCase().split(/[\s,，、]+/).filter(Boolean);const isFiltering=Boolean(terms.length||filterTag!=='all');const rawGroups=getGroupedModelsList(state.models);const matchedGroups=[];let totalModels=0;for(const g of rawGroups){const filtered=g.models.filter((m)=>{const rt=getModelRouteTag(m);if(filterTag==='sale'&&rt!=='特价')return false;if(filterTag==='official'&&rt!=='直连')return false;if(filterTag==='nonstream'&&rt!=='非流式')return false;if(!terms.length)return true;const st=getModelUptimeInfo(m);const hay=`${g.seriesName} ${m.name} ${m.baseName} ${m.model} ${rt||'正价'} ${rt==='直连'?'官方':''} ${st.text} ${m.thinking?'思考':'标准'} ${m.requiresMemoryBoost?'增强':''} ${m.isPlus?'会员':'免费 非会员'} ${m.description||''}`.toLowerCase();return terms.every((t)=>hay.includes(t));});if(!filtered.length)continue;const subMap=new Map();filtered.forEach((m,origIdx)=>{const bName=String(m.baseName||m.name||m.model).trim();const sKey=`${g.seriesName}::${bName}`;if(!subMap.has(sKey)){subMap.set(sKey,{key:sKey,baseName:bName,origIdx,variants:[],routeMap:new Map()});}
-const sub=subMap.get(sKey);sub.variants.push(m);const rChan=getModelRouteChannelKey(m);const rKey=`${sKey}::${rChan}`;if(!sub.routeMap.has(rKey)){sub.routeMap.set(rKey,{key:rKey,origIdx,variants:[],std:null,think:null});}
-const rtObj=sub.routeMap.get(rKey);rtObj.variants.push(m);if(m.thinking){if(!rtObj.think)rtObj.think=m;}else{if(!rtObj.std)rtObj.std=m;}
-});const subgroups=[...subMap.values()].map((sub)=>{const routes=[...sub.routeMap.values()].map((rtObj)=>{const rep=rtObj.std||rtObj.think||rtObj.variants[0];rtObj.rep=rep;rtObj.routeTag=getModelRouteTag(rep);rtObj.bestUptimeRank=Math.min(...rtObj.variants.map((v)=>getModelUptimeInfo(v).rank));rtObj.allDown=rtObj.variants.every((v)=>getModelUptimeInfo(v).code===2);rtObj.allVip=rtObj.variants.every((v)=>Boolean(v.isPlus));rtObj.hasNonVip=rtObj.variants.some((v)=>!v.isPlus);rtObj.hasActive=rtObj.variants.some((v)=>v.model===curSel);const rPrices=rtObj.variants.map((v)=>Number(v.fixPrice||v.price||0)).filter((p)=>p>0);rtObj.minPrice=rPrices.length?Math.min(...rPrices):0;return rtObj;});routes.sort((a,b)=>{if(nonVip&&a.hasNonVip!==b.hasNonVip)return a.hasNonVip?-1:1;if(a.bestUptimeRank!==b.bestUptimeRank)return a.bestUptimeRank-b.bestUptimeRank;const pa=getModelRouteSortRank(a.rep);const pb=getModelRouteSortRank(b.rep);if(pa!==pb)return pa-pb;return a.minPrice-b.minPrice;});sub.routes=routes;const prices=sub.variants.map((v)=>Number(v.fixPrice||v.price||0)).filter((p)=>p>0);sub.minPrice=prices.length?Math.min(...prices):0;sub.maxPrice=prices.length?Math.max(...prices):0;sub.bestUptimeRank=Math.min(...routes.map((r)=>r.bestUptimeRank));sub.allDown=routes.every((r)=>r.allDown);sub.allVip=sub.variants.every((v)=>Boolean(v.isPlus));sub.hasNonVip=sub.variants.some((v)=>!v.isPlus);sub.hasActive=sub.variants.some((v)=>v.model===curSel);return sub;});subgroups.sort((a,b)=>{if(nonVip&&a.hasNonVip!==b.hasNonVip)return a.hasNonVip?-1:1;if(a.allDown!==b.allDown)return a.allDown?1:-1;if(a.bestUptimeRank!==b.bestUptimeRank)return a.bestUptimeRank-b.bestUptimeRank;return a.origIdx-b.origIdx;});const hasNonVip=filtered.some((m)=>!m.isPlus);const allVip=filtered.every((m)=>Boolean(m.isPlus));const allDown=filtered.every((m)=>getModelUptimeInfo(m).code===2);const gPrices=filtered.map((m)=>Number(m.fixPrice||m.price||0)).filter((p)=>p>0);matchedGroups.push({...g,low:gPrices.length?Math.min(...gPrices):g.low,high:gPrices.length?Math.max(...gPrices):g.high,models:filtered,subgroups,hasNonVip,allVip,allDown,});totalModels+=filtered.length;}
-matchedGroups.sort((a,b)=>{if(nonVip&&a.hasNonVip!==b.hasNonVip)return a.hasNonVip?-1:1;if(a.allDown!==b.allDown)return a.allDown?1:-1;return a.rank-b.rank;});if(footEl){footEl.textContent=state.modelsLoading?'正在同步最新状态...':`共 ${matchedGroups.length} 大类 · ${totalModels} 项`;}
-if(!matchedGroups.length){scrollEl.innerHTML=`<div style="text-align:center;padding:28px 12px;font-size:11.5px;color:#8E8784;">${state.modelsLoading?'正在加载模型列表...':'没有匹配的模型，换个关键词或筛选条件试试'}</div>`;return;}
-const parts=[];let otherDividerShown=false;let vipDividerShown=false;for(const g of matchedGroups){if(nonVip&&g.allVip&&!vipDividerShown){vipDividerShown=true;parts.push('<div class="rbh-mpick-divider"><span>会员专属系列</span></div>');}else if(!nonVip&&g.isOther&&!otherDividerShown){otherDividerShown=true;parts.push('<div class="rbh-mpick-divider"><span>其他系列</span></div>');}
-const hasActive=g.models.some((m)=>m.model===curSel);const isOpen=isFiltering||expandedSeries.has(g.seriesName);const isGrpLocked=Boolean(nonVip&&g.allVip);const priceRange=g.low&&g.high?(g.low===g.high?`${g.low} 💎`:`${g.low}–${g.high} 💎`):'';parts.push(`
-          <div class="rbh-mpick-grp ${hasActive?'has-active':''} ${isGrpLocked?'is-locked':''}">
-            <button type="button" class="rbh-mpick-ghead" data-mp-toggle="${escHtml(g.seriesName)}">
+      `;};const renderList=()=>{const scrollEl=mask.querySelector('#mpick-scroll');const footEl=mask.querySelector('#mpick-foot-stat');if(!scrollEl)return;const prevScrollTop=scrollEl.scrollTop;const nonVip=isKnownNonVipUser();const terms=String(searchKw||'').trim().toLowerCase().split(/[\s,，、]+/).filter(Boolean);const isFiltering=Boolean(terms.length||filterTag!=='all');const rawFamilies=buildModelMonitorTree(state.models,{selectedModel:curSel});const matchedFams=[];let totalGroups=0;for(const fam of rawFamilies){const keptGroups=[];for(const grp of fam.groups){const grpWatched=typeof mmIsGroupWatched==='function'&&mmIsGroupWatched(grp.groupId);const keptRoutes=grp.routes.filter((rt)=>{if(filterTag==='watched'){if(!grpWatched&&!(typeof mmIsRouteWatched==='function'&&mmIsRouteWatched(grp.groupId,rt.routeKey)))return false;}else if(filterTag==='sale'&&rt.routeTag!=='特价')return false;else if(filterTag==='official'&&rt.routeTag!=='直连')return false;else if(filterTag==='nonstream'&&rt.routeTag!=='非流式')return false;if(!terms.length)return true;const hay=`${fam.famLabel} ${grp.baseName} ${grp.shortName} ${rt.routeLabel} ${mmStatusKindToText(rt.statusKind)} ${rt.variants.map((v)=>`${v.name} ${v.model} ${v.thinking?'思考':'标准'} ${v.isPlus?'会员':'免费 非会员'}`).join(' ')}`.toLowerCase();return terms.every((t)=>hay.includes(t));});if(!keptRoutes.length)continue;keptGroups.push({...grp,routes:keptRoutes,summary:mmGetGroupSummary(keptRoutes)});}
+if(!keptGroups.length)continue;const okGrpN=keptGroups.filter((g)=>g.summary.kind==='ok').length;const allBroken=keptGroups.every((g)=>g.summary.kind==='broken');const allVip=keptGroups.every((g)=>g.allVip);const fPrices=keptGroups.flatMap((g)=>[g.minPrice,g.maxPrice]).filter((p)=>p>0);matchedFams.push({...fam,groups:keptGroups,okGroupCount:okGrpN,totalGroupCount:keptGroups.length,allBroken,allVip,minPrice:fPrices.length?Math.min(...fPrices):0,maxPrice:fPrices.length?Math.max(...fPrices):0,hasActive:keptGroups.some((g)=>g.hasActive),});totalGroups+=keptGroups.length;}
+if(footEl){footEl.textContent=state.modelsLoading?'正在同步最新状态...':`共 ${matchedFams.length} 家族 · ${totalGroups} 组`;}
+if(!matchedFams.length){scrollEl.innerHTML=`<div style="text-align:center;padding:28px 12px;font-size:11.5px;color:#8E8784;">${state.modelsLoading?'正在加载模型列表...':(filterTag==='watched'?'暂无重点关注模型，点击右侧 ☆ 即可关注':'没有匹配的模型，换个关键词或筛选条件试试')}</div>`;return;}
+const parts=[];for(const fam of matchedFams){const isOpen=isFiltering||expandedFams.has(fam.famKey);const isGrpLocked=Boolean(nonVip&&fam.allVip);const statusPillText=fam.allBroken?'全中断':(fam.okGroupCount===fam.totalGroupCount?'全部流畅':`${fam.okGroupCount}/${fam.totalGroupCount} 流畅`);parts.push(`
+          <div class="rbh-mpick-grp ${isOpen?'is-open':''} ${fam.hasActive?'has-active':''} ${isGrpLocked?'is-locked':''}">
+            <button type="button" class="rbh-mpick-ghead" data-mp-toggle="${escHtml(fam.famKey)}">
               <span class="rbh-mpick-gtitle">
-                <span>${isOpen?'▾':'▸'}</span>
-                <span>${escHtml(g.seriesName)}</span>
-                ${hasActive?'<span class="rbh-mbadge is-official" style="font-size:9px;">当前</span>':''}
+                <span style="color:#6E94C4;width:11px;display:inline-block;text-align:center;">${isOpen?'▾':'▸'}</span>
+                <span>${escHtml(fam.famLabel)}</span>
+                ${fam.hasActive?'<span class="rbh-mbadge is-official" style="font-size:9px;">当前</span>':''}
                 ${isGrpLocked?'<span class="rbh-mbadge is-vip" style="font-size:9px;">会员专属</span>':''}
-                ${g.allDown?'<i class="rbh-mdot is-down" title="该系列当前全异常"></i>':''}
               </span>
               <span class="rbh-mpick-gmeta">
-                ${priceRange?`<span style="color:#4E76A8;font-weight:800;">${escHtml(priceRange)}</span>`:''}
-                <span>${g.subgroups.length} 款</span>
+                <span class="rbh-mpick-fpill ${fam.allBroken?'is-broken':''}">${escHtml(statusPillText)}</span>
+                <span>${fam.totalGroupCount} 组</span>
               </span>
             </button>
             ${isOpen?`
               <div class="rbh-mpick-glist">
-                ${g.subgroups.map((sub)=>{if(sub.routes.length===1){return renderRouteCardHtml(sub.routes[0],nonVip,false);}
-const subOpen=isFiltering||expandedSubgroups.has(sub.key);const subLocked=Boolean(nonVip&&sub.allVip);const subPrice=sub.minPrice&&sub.maxPrice?(sub.minPrice===sub.maxPrice?`${sub.minPrice} 💎`:`${sub.minPrice}–${sub.maxPrice} 💎`):'';const routePreviewHtml=sub.routes.map((rtObj)=>{const stCls=rtObj.bestUptimeRank>=2?'is-down':(rtObj.bestUptimeRank===1?'is-busy':'is-ok');const vrt=rtObj.routeTag||'正价';return`<span class="rbh-mpick-rpill ${stCls} ${rtObj.hasActive?'is-cur':''}"><i class="rbh-mdot ${stCls}"></i>${escHtml(vrt)}</span>`;}).join('');return`
-                    <div class="rbh-mpick-sub ${sub.hasActive?'has-active':''} ${sub.allDown?'is-all-down':''} ${subLocked?'is-locked':''}">
-                      <button type="button" class="rbh-mpick-subhead" data-mp-sub-toggle="${escHtml(sub.key)}">
-                        <div class="rbh-mpick-subtop">
-                          <span style="display:inline-flex;align-items:center;gap:5px;min-width:0;flex-wrap:wrap;">
-                            <span style="color:#5B7EA8;font-size:11px;width:9px;display:inline-block;">${subOpen?'▾':'▸'}</span>
-                            <span style="font-size:12px;font-weight:850;color:#3E3431;">${escHtml(sub.baseName)}</span>
-                            <span class="rbh-mbadge" style="font-size:9px;">${sub.routes.length} 版本</span>
-                            ${sub.hasActive?'<span class="rbh-mbadge is-official" style="font-size:9px;">当前</span>':''}
+                ${fam.groups.map((grp)=>{if(grp.routes.length===1){return renderRouteCardHtml(grp.routes[0],nonVip,false);}
+const subOpen=isFiltering||expandedSubgroups.has(grp.groupId);const subLocked=Boolean(nonVip&&grp.allVip);const subPrice=grp.minPrice&&grp.maxPrice?(grp.minPrice===grp.maxPrice?`${grp.minPrice} 💎`:`${grp.minPrice}–${grp.maxPrice} 💎`):'';const sumCls=mmStatusKindToCls(grp.summary.kind);const grpWatched=typeof mmIsGroupWatched==='function'&&mmIsGroupWatched(grp.groupId);const routePreviewHtml=grp.routes.map((rtObj)=>{const stCls=mmStatusKindToCls(rtObj.statusKind);return`<span class="rbh-mpick-rpill ${stCls} ${rtObj.hasActive?'is-cur':''}" title="${escHtml(rtObj.routeLabel)}：${escHtml(mmStatusKindToText(rtObj.statusKind))}">${escHtml(rtObj.routeLabel)}</span>`;}).join('');return`
+                    <div class="rbh-mpick-sub ${grp.hasActive?'has-active':''} ${grp.summary.kind==='broken'?'is-all-down':''} ${subLocked?'is-locked':''}">
+                      <div class="rbh-mpick-subhead" role="button" tabindex="0" data-mp-sub-toggle="${escHtml(grp.groupId)}">
+                        <div class="rbh-mpick-subleft">
+                          <div class="rbh-mpick-subtop">
+                            <i class="rbh-mdot ${sumCls}" title="综合状态：${escHtml(grp.summary.label)}"></i>
+                            <span style="font-size:12px;font-weight:850;color:#3E3431;">${escHtml(grp.baseName)}</span>
+                            <span class="rbh-mstat ${sumCls}">${escHtml(grp.summary.label)}</span>
+                            ${grp.hasActive?'<span class="rbh-mbadge is-official" style="font-size:9px;">当前</span>':''}
                             ${subLocked?'<span class="rbh-mbadge is-vip" style="font-size:9px;">会员</span>':''}
-                          </span>
-                          ${subPrice?`<span style="font-size:10.5px;font-weight:800;color:#4E76A8;white-space:nowrap;flex:0 0 auto;">${escHtml(subPrice)}</span>`:''}
+                          </div>
+                          <div class="rbh-mpick-rrow">
+                            ${routePreviewHtml}
+                            ${subPrice?`<span style="font-size:9.8px;font-weight:750;color:#6B829E;margin-left:2px;">${escHtml(subPrice)}</span>`:''}
+                          </div>
                         </div>
-                        <div class="rbh-mpick-rrow">${routePreviewHtml}</div>
-                      </button>
+                        <div class="rbh-mpick-subright">
+                          <span class="rbh-mpick-ver-pill">${grp.routes.length}版本 ${subOpen?'▾':'▸'}</span>
+                          <button type="button" class="rbh-mpick-star-btn ${grpWatched?'is-watched':''}" data-mp-gwatch="${escHtml(grp.groupId)}" title="${grpWatched?'取消整组关注':'整组关注该模型全部版本'}" aria-label="整组关注">
+                            ${grpWatched?ico('starFill'):ico('star')}
+                          </button>
+                        </div>
+                      </div>
                       ${subOpen?`
                         <div class="rbh-mpick-sublist">
-                          ${sub.routes.map((rtObj)=>renderRouteCardHtml(rtObj,nonVip,true)).join('')}
+                          ${grp.routes.map((rtObj)=>renderRouteCardHtml(rtObj,nonVip,true)).join('')}
                         </div>
                       `:''}
                     </div>
@@ -5192,9 +5585,10 @@ scrollEl.innerHTML=parts.join('');scrollEl.scrollTop=prevScrollTop;};mask.innerH
             <button type="button" class="rbh-d-close" data-mp-close aria-label="关闭">${ico('close')}</button>
           </div>
         </div>
-        <input type="search" class="rbh-d-input" id="mpick-search" autocomplete="off" spellcheck="false" placeholder="搜模型名 / 系列 / 特价 / 正价 / 直连 / 非流式..." style="height:32px;flex-shrink:0;">
+        <input type="search" class="rbh-d-input" id="mpick-search" autocomplete="off" spellcheck="false" placeholder="搜简称 / 原名 / 状态（如 4Argon / 超克 / 直连 / 中断）..." style="height:32px;flex-shrink:0;">
         <div class="rbh-mpick-filters">
           <button type="button" class="rbh-mpick-fbtn active" data-mp-filter="all">全部</button>
+          <button type="button" class="rbh-mpick-fbtn" data-mp-filter="watched">重点关注</button>
           <button type="button" class="rbh-mpick-fbtn" data-mp-filter="sale">特价</button>
           <button type="button" class="rbh-mpick-fbtn" data-mp-filter="official">直连</button>
           <button type="button" class="rbh-mpick-fbtn" data-mp-filter="nonstream">非流式</button>
@@ -5205,23 +5599,27 @@ scrollEl.innerHTML=parts.join('');scrollEl.scrollTop=prevScrollTop;};mask.innerH
             <span id="mpick-foot-stat" style="font-size:10.5px;color:#6E7B8C;font-weight:700;"></span>
             <span class="rbh-mpick-legend">
               <span><i class="rbh-mdot is-ok"></i>流畅</span>
-              <span><i class="rbh-mdot is-busy"></i>波动</span>
-              <span><i class="rbh-mdot is-down"></i>异常</span>
+              <span><i class="rbh-mdot is-busy"></i>拥堵</span>
+              <span><i class="rbh-mdot is-down"></i>中断</span>
             </span>
           </div>
           <button type="button" class="rbh-d-btn" data-mp-close>关闭</button>
         </div>
       </div>
-    `;portal.appendChild(mask);const searchEl=mask.querySelector('#mpick-search');const refBtn=mask.querySelector('#mpick-ref');searchEl.addEventListener('input',()=>{searchKw=searchEl.value;renderList();});searchEl.addEventListener('keydown',(e)=>{e.stopPropagation();if(e.key==='Escape')mask.remove();});refBtn.onclick=async()=>{refBtn.disabled=true;await loadModelsList(true);if(mask.isConnected){refBtn.disabled=false;renderList();}
+    `;portal.appendChild(mask);const searchEl=mask.querySelector('#mpick-search');const refBtn=mask.querySelector('#mpick-ref');searchEl.addEventListener('compositionstart',()=>{isComposingSearch=true;});searchEl.addEventListener('compositionend',()=>{isComposingSearch=false;searchKw=searchEl.value;renderList();});searchEl.addEventListener('input',()=>{if(!isComposingSearch){searchKw=searchEl.value;renderList();}});searchEl.addEventListener('keydown',(e)=>{e.stopPropagation();if(e.key==='Escape')mask.remove();});refBtn.onclick=async()=>{refBtn.disabled=true;await loadModelsList(true,{silentRender:true});if(mask.isConnected){refBtn.disabled=false;renderList();}
 };mask.addEventListener('click',(e)=>{if(e.target===mask)mask.remove();});mask.querySelector('.rbh-dialog').addEventListener('click',(e)=>{e.stopPropagation();if(e.target.closest('[data-mp-close]')){mask.remove();return;}
+const gwBtn=e.target.closest('[data-mp-gwatch]');if(gwBtn){if(typeof mmToggleWatchGroup==='function'){mmToggleWatchGroup(gwBtn.dataset.mpGwatch);renderList();}
+return;}
+const rwBtn=e.target.closest('[data-mp-rwatch]');if(rwBtn){if(typeof mmToggleWatchRoute==='function'){mmToggleWatchRoute(rwBtn.dataset.mpGid,rwBtn.dataset.mpRwatch);renderList();}
+return;}
 const segBtn=e.target.closest('[data-mp-mode-key]');if(segBtn){const rk=segBtn.dataset.mpModeKey;const mv=segBtn.dataset.mpModeVal;if(rk&&(mv==='std'||mv==='think')){routeModeChoice.set(rk,mv);renderList();}
 return;}
 const fBtn=e.target.closest('[data-mp-filter]');if(fBtn){filterTag=fBtn.dataset.mpFilter||'all';mask.querySelectorAll('[data-mp-filter]').forEach((b)=>b.classList.toggle('active',b===fBtn));renderList();return;}
 const stBtn=e.target.closest('[data-mp-sub-toggle]');if(stBtn){const sk=stBtn.dataset.mpSubToggle;if(expandedSubgroups.has(sk))expandedSubgroups.delete(sk);else expandedSubgroups.add(sk);renderList();return;}
-const tBtn=e.target.closest('[data-mp-toggle]');if(tBtn){userTouchedSeries=true;const sn=tBtn.dataset.mpToggle;if(expandedSeries.has(sn))expandedSeries.delete(sn);else expandedSeries.add(sn);renderList();return;}
+const tBtn=e.target.closest('[data-mp-toggle]');if(tBtn){userTouchedFam=true;const fk=tBtn.dataset.mpToggle;if(expandedFams.has(fk))expandedFams.delete(fk);else expandedFams.add(fk);renderList();return;}
 const pBtn=e.target.closest('[data-mp-pick]');if(pBtn){if(pBtn.dataset.mpLocked==='1'){showPortalToast('当前为非会员账号，该模型仅限会员使用','warn');return;}
 const pickedId=pBtn.dataset.mpPick;const pickedObj=getModelObjById(pickedId)||{model:pickedId,name:pickedId,baseName:pickedId};mask.remove();onPick(pickedObj);}
-});renderList();const isModelsStale=!state.modelsLoaded||(Date.now()-Number(state.modelsFetchedAt||0))>20000;if(isModelsStale&&!state.modelsLoading){void loadModelsList(true).then(()=>{if(mask.isConnected){initDefaultExpanded();renderList();}
+});renderList();const isModelsStale=!state.modelsLoaded||(Date.now()-Number(state.modelsFetchedAt||0))>20000;if(isModelsStale&&!state.modelsLoading){void loadModelsList(true,{silentRender:true}).then(()=>{if(mask.isConnected){initDefaultExpanded();renderList();}
 });}
 if(!state.currentUser){void syncCurrentUserSnapshot(true).then(()=>{if(mask.isConnected){initDefaultExpanded();renderList();}
 });}
@@ -5656,7 +6054,7 @@ closeTermPopover();const portal=ensurePortal();const popEl=document.createElemen
 const rect=anchorEl.getBoundingClientRect();const vw=W.innerWidth||375;const vh=W.innerHeight||667;const pw=popEl.offsetWidth||Math.min(286,vw-20);const ph=popEl.offsetHeight||86;const left=Math.max(10,Math.min(rect.left+rect.width/2-pw/2,vw-pw-10));const spaceAbove=rect.top-10;const spaceBelow=vh-rect.bottom-10;popEl.style.left=`${Math.round(left)}px`;if(spaceAbove>=ph+6||spaceAbove>spaceBelow){popEl.style.top='auto';popEl.style.bottom=`${Math.round(vh-rect.top+6)}px`;}else{popEl.style.top=`${Math.round(rect.bottom+6)}px`;popEl.style.bottom='auto';}
 };popEl.querySelector('[data-tp-close]').onclick=(e)=>{e.stopPropagation();closeTermPopover();};const onOutside=(e)=>{const path=typeof e.composedPath==='function'?e.composedPath():[];if(path.includes(popEl)||path.includes(anchorEl)||popEl.contains(e.target)||anchorEl.contains(e.target))return;closeTermPopover();};const onKey=(e)=>{if(e.key==='Escape')closeTermPopover();};setTimeout(()=>{document.addEventListener('pointerdown',onOutside,true);document.addEventListener('keydown',onKey,true);W.addEventListener('scroll',positionPop,true);W.addEventListener('resize',positionPop);},0);activeTermPop={popEl,anchorEl,termKey,cleanup:()=>{document.removeEventListener('pointerdown',onOutside,true);document.removeEventListener('keydown',onKey,true);W.removeEventListener('scroll',positionPop,true);W.removeEventListener('resize',positionPop);},};positionPop();}
 function bindTermTriggers(root){if(!root)return;root.querySelectorAll('[data-term-tip]').forEach((el)=>{if(el.__termBound)return;el.__termBound=true;el.addEventListener('click',(e)=>{e.preventDefault();e.stopPropagation();showTermPopover(el,el.dataset.termTip);});});}
-function openGuideModal(){const guides={memory:{title:'记忆区与归档工具说明',cards:[{title:'双模式自由切换（三处实时联动）',body:'「归档工具」（默认）绝不往人设或聊天注入任何指令，适合自带原生记忆区的卡；「记忆区」支持每轮自动生成与分级滚动归纳。首页磁贴、主面板记忆区页、聊天页星月小面板三处实时同步。',},{title:'Rubii 专属即时写回与随发随清',body:'因 Rubii 仅允许编辑最后一轮消息，本轮 AI 回复完成后脚本会立即静默把分级记忆池写回该条回复，同时在星月挂件旁弹出倒计时微调气泡。若走请求层附带指令，回复结束后也会立即清除用户消息末尾指令。',},{title:'精准隐藏/折叠与一键写入人设',body:'支持穿透 Rubii 气泡隔离容器仅隐藏或折叠【记忆区】，保留正文与状态栏；一键写入无缝对接人设库完整/拼接双模式，自动按最大编号顺延。',},],},home:{title:'主页使用说明',cards:[{title:'数据概览与账号入口',body:'顶部左侧展示当前账号的关注作者、关注角色与喜欢时刻统计；右侧可随时进入账号管理查看余额、签到或切号。',},{title:'核心工作区',body:'「一键SayHi」支持按作者/未聊选模型批量打招呼；「角色总览」集中管理收藏时刻、按作者、按角色与隐藏时刻；「当前页收藏」与「收藏夹整理」覆盖发现页快藏与批量归夹。',},{title:'对话提醒与窗口操作',body:'「对话整理」右侧滑块控制进入聊天页时是否在顶部弹出当前对话轮数提醒。顶栏缩放按钮可在标准 / 紧凑 / 大屏三档间切换，点 × 收起不影响后台任务运行。',},],},accounts:{title:'账号管理说明',cards:[{title:'多账号本地隔离与隐私保护',body:'各账号数据按当前账号独立隔离，切号不串数据。密码仅保存在脚本本地安全库，仅在登录与静默签到时定向发给 Rubii 官方接口，导出备份绝不含任何密码或令牌。',},{title:'静默签到与账单速览',body:'单号未签到时显示「签到」，签完自动切换为「刷新」。点击「账单速览」可手动查看今日与昨日各模型消耗明细（按本地 00:00 统计，彻底告别自动弹窗打扰）。',},{title:'即时扣费提醒',body:'顶部开关控制当前登录账号的即时扣费飘字：开启后每轮对话结算完成，会在侧边悬浮条旁轻柔飘出扣除的 Ruby 数值。',},],},roles:{title:'角色总览说明',cards:[{title:'精准同步与状态校验',body:'「扫描全部角色」与「更新状态」只校验真正属于你的角色，跳过未关注路人角色；取消收藏或删除对话后点「更新状态」即可同步扣减。',},{title:'六大分区与视图切换',body:'「收藏时刻」与「收藏未聊」严格只看点过红心的公开时刻；「按角色」独立分区可展开角色名下全部时刻（含未收藏与隐藏）；「按作者」里的 UID 虚线框点击即可复制。',},{title:'快捷收藏与单条打招呼',body:'角色用 + 关注 / 蓝对号，时刻用红心收藏与金星入夹，点「Hi」可快捷静默发送消息。',warn:'提示：取消关注角色、取消红心收藏及发送消息均会直接同步修改 Rubii 账号数据。',},],},sayhi:{title:'一键SayHi使用说明',cards:[{title:'置顶追更与新作品提醒',body:'支持作者置顶且跨账号共享；每次打开会自动优先拉取全部置顶作者最新页（关注总作者不足 5 位时拉全部）。发现新作品自动排最前并在头像标「NEW」，展开或返回主页后自动清空。',},{title:'安全串行发送机制',body:'批量打招呼会严格等待当前角色完整回复结束，再按自定义随机间隔（默认 1.5~2.5 秒）发下一条，遇官方限流自动停止护号。',warn:'提示：拉取作者最新页全程纯只读；点击发送打招呼会按所选模型消耗对应 Ruby 点数。',},],},page:{title:'当前页收藏说明',cards:[{title:'同页累加与批次清空',body:'同一网页下滑加载的新批次会自动累加去重保留；点搜索框右侧「清空」后，后续下滑将只加载下一批新内容。作者主页支持直连读取全部公开作品。',},{title:'状态核对与批量操作',body:'支持「核对收藏状态」、只看未收藏、按作者分组查看（附 UID 与标签），按钮含义与官方一致：+ 关注角色、爱心收藏时刻、星星加入收藏夹。',warn:'提示：批量收藏、批量关注与批量入夹会逐条间隔同步至你的 Rubii 账号。',},],},collections:{title:'收藏夹整理说明',cards:[{title:'按作者 / 按角色与标签归夹',body:'「按作者整理」按作者 UID 分组，支持一键以作者名建夹并批量去重归入；「按角色/标签整理」支持多关键词、#标签 与 -#排除标签 筛选，也可粘贴时刻链接或 ID 定位勾选。',},{title:'未在收藏夹排查与夹内管理',body:'「未在收藏夹」并发排查所有喜欢但未入夹的公开时刻（自动跳过已删与隐藏时刻）；「管理收藏夹」支持私密/公开新建、只看空夹与双向搜索高亮。',warn:'提示：新建、删除收藏夹与移出条目会同步操作官方分组，但绝不会取消你原本的喜欢或角色关注。',},],},personas:{title:'人设库使用说明',cards:[{title:'完整 / 拼接双模式无损互切',body:'新建与首次扫入默认「完整人设」（单框自由编辑，不强拆）；在编辑弹窗「设定」旁可随时切换「拼接人设」（Part 1/2/3 三段管理 + 全局默认分隔联动），双向切换不丢字。',},{title:'人设暂存处归类 & 四态按钮同步',body:'新建或复制的副本先进入「人设暂存处」，搜索选定角色→时刻后即刻归入对应分组（仅本地）；需要时点「写入并应用」推上平台，已同步卡片直接「切换并应用」，改动后显示「更新并应用 / 同步更新」。',},{title:'通用指令库、人设储存库与三层倒拆',body:'通用指令库与人设储存库均跨账号共享；点击标题旁「?」可随时查看说明。拼接人设刷新同步采用三层容错倒拆，若网页改动通用指令会弹出「仅看差异 / 完整原文」对比确认。',warn:'提示：写入/更新/切换平台人设及「同步删除平台槽位」会直接修改 Rubii 账号数据。',},],},archives:{title:'对话整理说明',cards:[{title:'实时定位当前对话',body:'在任意聊天页打开对话整理，三个视图（全部 / 按角色 / 按时刻）均会自动将当前对话置顶标「当前在聊」并刷新精确轮数，支持按最近在聊 / 最久未聊 / 总轮数最多排序。',},{title:'阅读预览与纯净导出',body:'每条对话支持左右气泡阅读预览（含开场白过滤）、划词或点选多段折叠/隐藏、新标签页放大实时同步，以及原版 / 纯净版 TXT 导出。',warn:'提示：「改名」与「删除」会直接同步修改或永久删除 Rubii 官方历史会话，请谨慎操作。',},],},};const renderGuideInner=()=>{const info=guides[state.view]||guides.home;const warnState=evaluateStorageWarning();const u=warnState.usage;const cardsHtml=(info.cards||[]).map((c)=>`
+function openGuideModal(){const guides={models:{title:'模型监控使用说明',cards:[{title:'红 / 黄 / 蓝三色状态体系',body:'海盐蓝 = 流畅、暖金 = 拥堵、绯红（脉冲呼吸）= 中断。主面板、选模型弹窗、顶部提醒横幅与聊天页星云呼吸灯全端统一语义。',},{title:'整组关注与单版本关注',body:'点亮型号卡片右侧星标即可「整组关注」该型号全部版本（特价 / 直连 / 非流式）；展开后也可单独点亮某个版本。整组关注下取消单个版本会自动拆组，绝不重复告警。',},{title:'顶部呼吸横幅与三态星云灯',body:'顶部提醒横幅全站生效，仅针对星标关注的模型状态变动弹出；恢复流畅时聊天页支持「一键切回」。聊天页悬浮球下方星云呼吸灯流畅时缓慢浮现并休眠，拥堵（暖金）/中断（绯红）自动常亮提醒；关闭小月亮且开启「全局提示」时由主悬浮球接管。',},],},memory:{title:'记忆区与归档工具说明',cards:[{title:'双模式自由切换（三处实时联动）',body:'「归档工具」（默认）绝不往人设或聊天注入任何指令，适合自带原生记忆区的卡；「记忆区」支持每轮自动生成与分级滚动归纳。首页磁贴、主面板记忆区页、聊天页星月小面板三处实时同步。',},{title:'Rubii 专属即时写回与随发随清',body:'因 Rubii 仅允许编辑最后一轮消息，本轮 AI 回复完成后脚本会立即静默把分级记忆池写回该条回复，同时在星月挂件旁弹出倒计时微调气泡。若走请求层附带指令，回复结束后也会立即清除用户消息末尾指令。',},{title:'精准隐藏/折叠与一键写入人设',body:'支持穿透 Rubii 气泡隔离容器仅隐藏或折叠【记忆区】，保留正文与状态栏；一键写入无缝对接人设库完整/拼接双模式，自动按最大编号顺延。',},],},home:{title:'主页使用说明',cards:[{title:'数据概览与账号入口',body:'顶部左侧展示当前账号的关注作者、关注角色与喜欢时刻统计；右侧可随时进入账号管理查看余额、签到或切号。',},{title:'核心工作区',body:'「一键SayHi」支持按作者/未聊选模型批量打招呼；「角色总览」集中管理收藏时刻、按作者、按角色与隐藏时刻；「当前页收藏」与「收藏夹整理」覆盖发现页快藏与批量归夹。',},{title:'对话提醒与窗口操作',body:'「对话整理」右侧滑块控制进入聊天页时是否在顶部弹出当前对话轮数提醒。顶栏缩放按钮可在标准 / 紧凑 / 大屏三档间切换，点 × 收起不影响后台任务运行。',},],},accounts:{title:'账号管理说明',cards:[{title:'多账号本地隔离与隐私保护',body:'各账号数据按当前账号独立隔离，切号不串数据。密码仅保存在脚本本地安全库，仅在登录与静默签到时定向发给 Rubii 官方接口，导出备份绝不含任何密码或令牌。',},{title:'静默签到与账单速览',body:'单号未签到时显示「签到」，签完自动切换为「刷新」。点击「账单速览」可手动查看今日与昨日各模型消耗明细（按本地 00:00 统计，彻底告别自动弹窗打扰）。',},{title:'即时扣费提醒',body:'顶部开关控制当前登录账号的即时扣费飘字：开启后每轮对话结算完成，会在侧边悬浮条旁轻柔飘出扣除的 Ruby 数值。',},],},roles:{title:'角色总览说明',cards:[{title:'精准同步与状态校验',body:'「扫描全部角色」与「更新状态」只校验真正属于你的角色，跳过未关注路人角色；取消收藏或删除对话后点「更新状态」即可同步扣减。',},{title:'六大分区与视图切换',body:'「收藏时刻」与「收藏未聊」严格只看点过红心的公开时刻；「按角色」独立分区可展开角色名下全部时刻（含未收藏与隐藏）；「按作者」里的 UID 虚线框点击即可复制。',},{title:'快捷收藏与单条打招呼',body:'角色用 + 关注 / 蓝对号，时刻用红心收藏与金星入夹，点「Hi」可快捷静默发送消息。',warn:'提示：取消关注角色、取消红心收藏及发送消息均会直接同步修改 Rubii 账号数据。',},],},sayhi:{title:'一键SayHi使用说明',cards:[{title:'置顶追更与新作品提醒',body:'支持作者置顶且跨账号共享；每次打开会自动优先拉取全部置顶作者最新页（关注总作者不足 5 位时拉全部）。发现新作品自动排最前并在头像标「NEW」，展开或返回主页后自动清空。',},{title:'安全串行发送机制',body:'批量打招呼会严格等待当前角色完整回复结束，再按自定义随机间隔（默认 1.5~2.5 秒）发下一条，遇官方限流自动停止护号。',warn:'提示：拉取作者最新页全程纯只读；点击发送打招呼会按所选模型消耗对应 Ruby 点数。',},],},page:{title:'当前页收藏说明',cards:[{title:'同页累加与批次清空',body:'同一网页下滑加载的新批次会自动累加去重保留；点搜索框右侧「清空」后，后续下滑将只加载下一批新内容。作者主页支持直连读取全部公开作品。',},{title:'状态核对与批量操作',body:'支持「核对收藏状态」、只看未收藏、按作者分组查看（附 UID 与标签），按钮含义与官方一致：+ 关注角色、爱心收藏时刻、星星加入收藏夹。',warn:'提示：批量收藏、批量关注与批量入夹会逐条间隔同步至你的 Rubii 账号。',},],},collections:{title:'收藏夹整理说明',cards:[{title:'按作者 / 按角色与标签归夹',body:'「按作者整理」按作者 UID 分组，支持一键以作者名建夹并批量去重归入；「按角色/标签整理」支持多关键词、#标签 与 -#排除标签 筛选，也可粘贴时刻链接或 ID 定位勾选。',},{title:'未在收藏夹排查与夹内管理',body:'「未在收藏夹」并发排查所有喜欢但未入夹的公开时刻（自动跳过已删与隐藏时刻）；「管理收藏夹」支持私密/公开新建、只看空夹与双向搜索高亮。',warn:'提示：新建、删除收藏夹与移出条目会同步操作官方分组，但绝不会取消你原本的喜欢或角色关注。',},],},personas:{title:'人设库使用说明',cards:[{title:'完整 / 拼接双模式无损互切',body:'新建与首次扫入默认「完整人设」（单框自由编辑，不强拆）；在编辑弹窗「设定」旁可随时切换「拼接人设」（Part 1/2/3 三段管理 + 全局默认分隔联动），双向切换不丢字。',},{title:'人设暂存处归类 & 四态按钮同步',body:'新建或复制的副本先进入「人设暂存处」，搜索选定角色→时刻后即刻归入对应分组（仅本地）；需要时点「写入并应用」推上平台，已同步卡片直接「切换并应用」，改动后显示「更新并应用 / 同步更新」。',},{title:'通用指令库、人设储存库与三层倒拆',body:'通用指令库与人设储存库均跨账号共享；点击标题旁「?」可随时查看说明。拼接人设刷新同步采用三层容错倒拆，若网页改动通用指令会弹出「仅看差异 / 完整原文」对比确认。',warn:'提示：写入/更新/切换平台人设及「同步删除平台槽位」会直接修改 Rubii 账号数据。',},],},archives:{title:'对话整理说明',cards:[{title:'实时定位当前对话',body:'在任意聊天页打开对话整理，三个视图（全部 / 按角色 / 按时刻）均会自动将当前对话置顶标「当前在聊」并刷新精确轮数，支持按最近在聊 / 最久未聊 / 总轮数最多排序。',},{title:'阅读预览与纯净导出',body:'每条对话支持左右气泡阅读预览（含开场白过滤）、划词或点选多段折叠/隐藏、新标签页放大实时同步，以及原版 / 纯净版 TXT 导出。',warn:'提示：「改名」与「删除」会直接同步修改或永久删除 Rubii 官方历史会话，请谨慎操作。',},],},};const renderGuideInner=()=>{const info=guides[state.view]||guides.home;const warnState=evaluateStorageWarning();const u=warnState.usage;const cardsHtml=(info.cards||[]).map((c)=>`
         <div class="rbh-guide-card">
           <div class="rbh-guide-card-title">${escHtml(c.title)}</div>
           <div class="rbh-guide-card-body">${escHtml(c.body)}</div>
@@ -5811,14 +6209,14 @@ updateBannerEl.hidden=false;updateBannerEl.innerHTML=`
     `;updateBannerEl.querySelector('#rbh-up-now').onclick=()=>{W.open(state.updateInstallUrl||`${CLOUD_UPDATE_URL}?t=${Date.now()}`,'_blank','noopener');};}
 function navigateTo(viewName,opts={}){const prevView=state.view;closeInPanelModal(false);closeRubyBillFloatCard(true);closeActiveSearchDropdown(true);closeTermPopover();const nextView=viewName||'home';if(nextView!=='sayhi'&&!(opts&&opts.preserveManualLookup)){clearManualLookups();}
 if(nextView==='home'&&prevView!=='home'){state.newAuthorIds.clear();state.newlyFoundMomentIds.clear();}
-state.view=nextView;resetListScrollTop();if(opts&&opts.roleCategory)state.roleCategory=opts.roleCategory;if(opts&&opts.sayHiTab)state.sayHiTab=opts.sayHiTab;if((state.view==='roles'||state.view==='sayhi'||state.view==='page')&&!state.modelsLoaded)void loadModelsList(false);if((state.view==='collections'||state.view==='page'||state.view==='roles')&&!state.collections.length){void refreshCollectionsList(true).then(()=>renderAll());}
+state.view=nextView;resetListScrollTop();if(opts&&opts.roleCategory)state.roleCategory=opts.roleCategory;if(opts&&opts.sayHiTab)state.sayHiTab=opts.sayHiTab;if((state.view==='roles'||state.view==='sayhi'||state.view==='page'||state.view==='models')&&!state.modelsLoaded)void loadModelsList(false);if((state.view==='collections'||state.view==='page'||state.view==='roles')&&!state.collections.length){void refreshCollectionsList(true).then(()=>renderAll());}
 if(state.view==='accounts'&&!state.currentUser)void syncCurrentUserSnapshot(true);renderAll();if(state.view==='sayhi'){if(prevView==='home')showSayHiEntryBanner();if(state.authorsMap.size>0&&!state.authorAutoSyncRunning&&!state.scanning&&!state.sayHiRunning){void syncAuthorsLatestBatch('auto');}
 }else{hideSayHiEntryBanner();}
 if(state.view==='collections'&&state.colSubTab==='manage'&&!state.colManageAutoLoaded&&!state.colManageLoadingAll){void loadAllCollectionsDetailsConcurrent(false);}
 if(state.view==='archives'&&getActiveChatContext()){void refreshCurrentActiveChatSession({showBubble:false,preferLight:true});}
 if(state.view==='personas'){void probeCurrentMomentUnimportedCount();}
 }
-function renderHeader(){if(!headerTitleEl)return;const viewTitles={home:'Rubii小助手ᗜ×ᗜ',accounts:'账号管理',roles:'角色总览',sayhi:'一键SayHi',page:'当前页收藏',personas:'人设库',memory:'记忆区',collections:'收藏夹整理',archives:'对话整理',};const isHome=state.view==='home';const isPersonas=state.view==='personas';const expBtn=panel?panel.querySelector('#rbh-btn-export'):null;const ioBtn=panel?panel.querySelector('#rbh-btn-io'):null;if(expBtn)expBtn.hidden=!isHome;if(ioBtn)ioBtn.hidden=!isPersonas;updateGuideWarnDot();if(isHome){headerTitleEl.innerHTML=`
+function renderHeader(){if(!headerTitleEl)return;const viewTitles={home:'Rubii小助手ᗜ×ᗜ',accounts:'账号管理',roles:'角色总览',sayhi:'一键SayHi',page:'当前页收藏',personas:'人设库',memory:'记忆区',models:'模型监控',collections:'收藏夹整理',archives:'对话整理',};const isHome=state.view==='home';const isPersonas=state.view==='personas';const expBtn=panel?panel.querySelector('#rbh-btn-export'):null;const ioBtn=panel?panel.querySelector('#rbh-btn-io'):null;if(expBtn)expBtn.hidden=!isHome;if(ioBtn)ioBtn.hidden=!isPersonas;updateGuideWarnDot();if(isHome){headerTitleEl.innerHTML=`
         <span class="rbh-title-star" aria-hidden="true">${ico('starBadge')}</span>
         <span class="rbh-title" id="rbh-home-title">Rubii小助手ᗜ×ᗜ</span>
         <button type="button" class="rbh-ver-btn ${state.updateAvailable?'has-new':''}" id="rbh-ver-check" title="点击检查更新">
@@ -5927,6 +6325,19 @@ function renderHomeView(){listEl.classList.add('is-home');controlsEl.innerHTML='
               <div class="rbh-tile-desc">官方收藏夹管理、未归夹排查与按作者建夹归类</div>
             </button>
           </div>
+
+          ${(()=>{const agg=typeof mmComputeWatchedHomeSummary==='function'?mmComputeWatchedHomeSummary():{tone:'ok',pillText:'未关注',watchedCount:0};const dotCls=agg.tone==='broken'?'is-broken':(agg.tone==='warn'?'is-warn':'');const pillCls=agg.tone==='broken'?'is-broken':(agg.tone==='warn'?'is-warn':'');return`
+              <button type="button" class="rbh-home-mm-bar" id="rbh-home-mm-bar" data-go="models" title="查看全部模型状态与星标关注监控">
+                <span class="rbh-home-mm-left">
+                  <span class="rbh-mm-tile-dot ${dotCls}" id="rbh-home-mm-dot"></span>
+                  <span class="rbh-home-mm-title">模型监控</span>
+                </span>
+                <span class="rbh-home-mm-right">
+                  <span class="rbh-home-mm-pill ${pillCls}" id="rbh-home-mm-pill">${escHtml(agg.pillText)}</span>
+                  <span style="color:#B4C7DC;display:inline-flex;">${ico('chevRight')}</span>
+                </span>
+              </button>
+            `;})()}
         </div>
 
         <div class="rbh-home-footer">
@@ -7331,18 +7742,101 @@ function onBridgeChatSentVerify(d){if(!d||!d.model)return;const sentModel=String
 updateQuickToolCapsuleUI();if(mismatch){const sentName=formatModelDisplaySummary(getModelObjById(sentModel),sentModel);showMemPortalToast(`注意：实发模型为「${sentName}」，与面板设置不一致，请核对`,'warn');}
 if(memRuntime.panelOpen&&memRuntime.activePortalView==='quick'){renderMemPortalFabAndPanel();}
 }
+const MM_CFG_STORAGE_KEY='rbh_model_monitor_v1';const mmCfg={watchedGroups:[],watchedRoutes:[],pollSec:60,globalPrompt:false,};const mmRuntime={pollTimer:0,hasInitialSnapshot:false,prevRouteStatusMap:new Map(),lastAlertedCurrentKeyStatus:'',lastNebulaStatusKind:'',tab:'all',routeFilter:'all',search:'',isComposing:false,expandedFams:new Set(['gemini-pro']),expandedGroups:new Set(),routeModeChoice:new Map(),alertTimer:0,alertRemoveTimer:0,alertEl:null,};function loadModelMonitorCfg(){try{const raw=W.localStorage.getItem(MM_CFG_STORAGE_KEY);if(raw){const obj=JSON.parse(raw);if(obj&&typeof obj==='object'){if(Array.isArray(obj.watchedGroups))mmCfg.watchedGroups=[...new Set(obj.watchedGroups.map(String).filter(Boolean))];if(Array.isArray(obj.watchedRoutes))mmCfg.watchedRoutes=[...new Set(obj.watchedRoutes.map(String).filter(Boolean))];const ps=Number(obj.pollSec);if(ps===30||ps===60||ps===120)mmCfg.pollSec=ps;mmCfg.globalPrompt=Boolean(obj.globalPrompt);}
+}
+}catch(_){}
+void storeGet(MM_CFG_STORAGE_KEY,null).then((stored)=>{try{const obj=typeof stored==='string'?JSON.parse(stored):stored;if(!obj||typeof obj!=='object')return;const localEmpty=!mmCfg.watchedGroups.length&&!mmCfg.watchedRoutes.length;if(localEmpty&&(Array.isArray(obj.watchedGroups)||Array.isArray(obj.watchedRoutes))){mmCfg.watchedGroups=[...new Set((obj.watchedGroups||[]).map(String).filter(Boolean))];mmCfg.watchedRoutes=[...new Set((obj.watchedRoutes||[]).map(String).filter(Boolean))];const ps=Number(obj.pollSec);if(ps===30||ps===60||ps===120)mmCfg.pollSec=ps;mmCfg.globalPrompt=Boolean(obj.globalPrompt);try{W.localStorage.setItem(MM_CFG_STORAGE_KEY,JSON.stringify(mmCfg));}catch(_){}
+mmRefreshVisibleSurfaces(false);mmRestartPollTimer();}
+}catch(_){}
+});}
+function saveModelMonitorCfg(){const payload={watchedGroups:[...new Set(mmCfg.watchedGroups)],watchedRoutes:[...new Set(mmCfg.watchedRoutes)],pollSec:mmCfg.pollSec,globalPrompt:Boolean(mmCfg.globalPrompt),};try{W.localStorage.setItem(MM_CFG_STORAGE_KEY,JSON.stringify(payload));}catch(_){}
+void storeSet(MM_CFG_STORAGE_KEY,payload);}
+function mmIsGroupWatched(groupId){return Boolean(groupId&&mmCfg.watchedGroups.includes(String(groupId)));}
+function mmIsRouteWatched(groupId,routeKey){if(groupId&&mmCfg.watchedGroups.includes(String(groupId)))return true;return Boolean(routeKey&&mmCfg.watchedRoutes.includes(String(routeKey)));}
+function mmFindGroupById(groupId){const fams=buildModelMonitorTree(state.models,{selectedModel:qtState.model});for(const fam of fams){const hit=fam.groups.find((g)=>g.groupId===groupId);if(hit)return hit;}
+return null;}
+function mmToggleWatchGroup(groupId){const gid=String(groupId||'').trim();if(!gid)return;if(mmCfg.watchedGroups.includes(gid)){mmCfg.watchedGroups=mmCfg.watchedGroups.filter((x)=>x!==gid);}else{mmCfg.watchedGroups.push(gid);mmCfg.watchedRoutes=mmCfg.watchedRoutes.filter((rk)=>!rk.startsWith(`${gid}::`));}
+saveModelMonitorCfg();mmRestartPollTimer();mmRefreshVisibleSurfaces(false);}
+function mmToggleWatchRoute(groupId,routeKey){const gid=String(groupId||'').trim();const rk=String(routeKey||'').trim();if(!rk)return;const grp=gid?mmFindGroupById(gid):null;if(gid&&mmCfg.watchedGroups.includes(gid)){mmCfg.watchedGroups=mmCfg.watchedGroups.filter((x)=>x!==gid);const siblings=grp?grp.allRouteKeys.filter((x)=>x!==rk):[];siblings.forEach((sib)=>{if(!mmCfg.watchedRoutes.includes(sib))mmCfg.watchedRoutes.push(sib);});}else if(mmCfg.watchedRoutes.includes(rk)){mmCfg.watchedRoutes=mmCfg.watchedRoutes.filter((x)=>x!==rk);}else{mmCfg.watchedRoutes.push(rk);}
+saveModelMonitorCfg();mmRestartPollTimer();mmRefreshVisibleSurfaces(false);}
+function mmComputeWatchedHomeSummary(){const hasWatch=mmCfg.watchedGroups.length>0||mmCfg.watchedRoutes.length>0;if(!hasWatch)return{tone:'ok',pillText:'未关注',watchedCount:0,brokenCount:0,warnCount:0};const fams=buildModelMonitorTree(state.models,{selectedModel:qtState.model});let watchedCount=0;let brokenCount=0;let warnCount=0;for(const fam of fams){for(const grp of fam.groups){const gW=mmIsGroupWatched(grp.groupId);for(const rt of grp.routes){if(!gW&&!mmCfg.watchedRoutes.includes(rt.routeKey))continue;watchedCount++;if(rt.statusKind==='broken')brokenCount++;else if(rt.statusKind==='warn')warnCount++;}
+}
+}
+if(!watchedCount){const rawCnt=mmCfg.watchedGroups.length+mmCfg.watchedRoutes.length;return{tone:'ok',pillText:`${rawCnt} 关注`,watchedCount:rawCnt,brokenCount:0,warnCount:0};}
+if(brokenCount>0)return{tone:'broken',pillText:`${brokenCount} 中断`,watchedCount,brokenCount,warnCount};if(warnCount>0)return{tone:'warn',pillText:`${warnCount} 拥堵`,watchedCount,brokenCount,warnCount};return{tone:'ok',pillText:`${watchedCount} 关注`,watchedCount,brokenCount:0,warnCount:0};}
+function mmSyncHomeSlimBarInPlace(){if(!uiReady||!listEl||state.view!=='home')return;const dot=listEl.querySelector('#rbh-home-mm-dot');const pill=listEl.querySelector('#rbh-home-mm-pill');if(!dot||!pill)return;const agg=mmComputeWatchedHomeSummary();dot.classList.remove('is-warn','is-broken');pill.classList.remove('is-warn','is-broken');if(agg.tone==='broken'){dot.classList.add('is-broken');pill.classList.add('is-broken');}else if(agg.tone==='warn'){dot.classList.add('is-warn');pill.classList.add('is-warn');}
+pill.textContent=agg.pillText;}
+function syncModelAlertBubbleTopOffset(){const b=mmRuntime.alertEl;if(!b||!b.isConnected)return;const portal=document.getElementById('rbh-pv-portal');const roundEl=portal&&portal.querySelector('.rbh-round-bubble.show:not(.is-hiding)');if(roundEl){try{const rc=roundEl.getBoundingClientRect();if(rc.height>0&&rc.bottom>0){b.style.top=`${Math.ceil(rc.bottom+10)}px`;return;}
+}catch(_){}
+}
+b.style.top='';}
+function hideModelAlertBubble(){clearTimeout(mmRuntime.alertTimer);clearTimeout(mmRuntime.alertRemoveTimer);mmRuntime.alertTimer=0;mmRuntime.alertRemoveTimer=0;const b=mmRuntime.alertEl;mmRuntime.alertEl=null;if(b&&b.isConnected){b.classList.remove('show');setTimeout(()=>{try{b.remove();}catch(_){}},860);}
+}
+function showModelAlertBubble(opts={}){const{tone='blue',title='',chips=null,actionLabel='',onAction=null,duration=0,}=opts;if(!title)return;const portal=ensurePortal();clearTimeout(mmRuntime.alertTimer);clearTimeout(mmRuntime.alertRemoveTimer);portal.querySelectorAll('.rbh-mm-bubble').forEach((n)=>n.remove());const isExpanded=Array.isArray(chips)&&chips.length>0;const durMs=Number(duration)||(tone==='broken'?8800:(isExpanded?8800:(tone==='warn'?7400:5800)));const b=document.createElement('div');b.className=`rbh-mm-bubble${tone==='broken'?' is-broken':(tone==='warn'?' is-warn':'')}${isExpanded?' is-expanded':''}`;const starSvg='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0.8 L9.8 6.2 L15.2 8 L9.8 9.8 L8 15.2 L6.2 9.8 L0.8 8 L6.2 6.2 Z"/></svg>';const chipsHtml=isExpanded?`<div class="rbh-mm-bchips">${chips.map((c)=>`<span class="rbh-mm-bchip ${c.kind==='broken'?'is-broken':(c.kind==='warn'?'is-warn':'')}"><i></i>${escHtml(c.label)}</span>`).join('')}</div>`:'';b.innerHTML=`
+      <div class="rbh-mm-btop">
+        <span class="rbh-mm-bstar" aria-hidden="true">${starSvg}</span>
+        <span class="rbh-mm-btitle" title="${escHtml(title)}">${escHtml(title)}</span>
+        ${actionLabel&&typeof onAction==='function'?`<button type="button" class="rbh-mm-bact" data-mm-bact>${escHtml(actionLabel)}</button>`:''}
+        <button type="button" class="rbh-mm-bclose" data-mm-bclose aria-label="关闭">×</button>
+      </div>
+      ${chipsHtml}
+    `;portal.appendChild(b);mmRuntime.alertEl=b;syncModelAlertBubbleTopOffset();requestAnimationFrame(()=>requestAnimationFrame(()=>{if(b.isConnected){syncModelAlertBubbleTopOffset();b.classList.add('show');}
+}));let remainMs=durMs;let startedAt=Date.now();const dismissNow=()=>{clearTimeout(mmRuntime.alertTimer);clearTimeout(mmRuntime.alertRemoveTimer);mmRuntime.alertTimer=0;mmRuntime.alertRemoveTimer=0;if(mmRuntime.alertEl===b)mmRuntime.alertEl=null;b.classList.remove('show');mmRuntime.alertRemoveTimer=setTimeout(()=>{try{b.remove();}catch(_){}},860);};const arm=(ms)=>{clearTimeout(mmRuntime.alertTimer);startedAt=Date.now();mmRuntime.alertTimer=setTimeout(dismissNow,Math.max(400,ms));};arm(remainMs);b.addEventListener('pointerenter',(e)=>{if(e.pointerType!=='mouse')return;remainMs=Math.max(1200,remainMs-(Date.now()-startedAt));clearTimeout(mmRuntime.alertTimer);mmRuntime.alertTimer=0;});b.addEventListener('pointerleave',(e)=>{if(e.pointerType!=='mouse')return;arm(Math.max(1200,remainMs));});b.querySelector('[data-mm-bclose]')?.addEventListener('click',(e)=>{e.stopPropagation();dismissNow();});b.querySelector('[data-mm-bact]')?.addEventListener('click',(e)=>{e.stopPropagation();dismissNow();try{onAction();}catch(_){}
+});}
+function mmOpenSwitchAction(){if(getActiveChatContext()){openGroupedModelPickerModal({selectedModel:qtState.model,title:'切换当前聊天模型',onPick:(mObj)=>{applyQuickToolSelection({model:mObj.model},`已切换为「${formatModelDisplaySummary(mObj,mObj.model)}」`);},});}else{navigateTo('models');if(panel&&panel.hidden)openPanelAnimated();}
+}
+function mmFindCurrentRouteInTree(fams){const curId=String(qtState.model||'').trim();if(!curId)return null;for(const fam of fams){for(const grp of fam.groups){for(const rt of grp.routes){if(rt.variants.some((v)=>v.model===curId)){return{fam,grp,rt};}
+}
+}
+}
+return null;}
+function mmFormatRouteShortTitle(grp,rt){if(grp.routes.length<=1)return grp.shortName;const rl=rt.routeTag?`·${rt.routeTag}`:(rt.routeLabel&&rt.routeLabel!=='正价'?`·${rt.routeLabel}`:'');return`${grp.shortName}${rl}`;}
+function mmBuildGroupAlertObj(grp,curInChat,curModelId){const brokenRts=grp.routes.filter((r)=>r.statusKind==='broken');const abnormalRts=grp.routes.filter((r)=>r.statusKind!=='ok');const grpInUse=Boolean(curInChat&&curModelId&&grp.variants.some((v)=>v.model===curModelId));if(brokenRts.length===grp.routes.length){return{tone:'broken',title:`${grp.shortName} 已中断`,actionLabel:grpInUse?'去切换':'',onAction:grpInUse?mmOpenSwitchAction:null,priority:4,};}
+if(abnormalRts.length===0){const pickRep=grp.routes[0]&&(grp.routes[0].std||grp.routes[0].think||grp.routes[0].rep);const canRecoverSwitch=Boolean(curInChat&&pickRep&&!grpInUse&&!(isKnownNonVipUser()&&pickRep.isPlus));return{tone:'blue',title:`${grp.shortName} 已恢复流畅`,actionLabel:canRecoverSwitch?'一键切回':'',onAction:canRecoverSwitch?()=>applyQuickToolSelection({model:pickRep.model},`已切回「${formatModelDisplaySummary(pickRep,pickRep.model)}」`):null,priority:2,};}
+if(abnormalRts.length===1){const ab=abnormalRts[0];const ak=ab.statusKind;const inUse=Boolean(curInChat&&curModelId&&ab.variants.some((v)=>v.model===curModelId));const label=mmFormatRouteShortTitle(grp,ab);return{tone:ak==='broken'?'broken':'warn',title:ak==='broken'?`${label} 已中断`:`${label} 当前拥堵`,actionLabel:inUse?'去切换':'',onAction:inUse?mmOpenSwitchAction:null,priority:ak==='broken'?4:3,};}
+const abInUse=Boolean(curInChat&&curModelId&&abnormalRts.some((r)=>r.variants.some((v)=>v.model===curModelId)));return{tone:'blue',title:`${grp.shortName} 多项版本异常`,chips:grp.routes.map((r)=>({kind:r.statusKind,label:`${r.routeLabel}·${mmStatusKindToText(r.statusKind)}`})),actionLabel:abInUse?'去切换':'',onAction:abInUse?mmOpenSwitchAction:null,priority:3,};}
+function mmEvaluateModelsUpdate(opts={}){const fams=buildModelMonitorTree(state.models,{selectedModel:qtState.model});const nextMap=new Map();const allGroups=[];for(const fam of fams){for(const grp of fam.groups){allGroups.push(grp);for(const rt of grp.routes){nextMap.set(rt.routeKey,rt.statusKind);}
+}
+}
+const curInChat=Boolean(getActiveChatContext());const curModelId=String(qtState.model||'').trim();const alerts=[];if(mmRuntime.hasInitialSnapshot){const watchedGrpSet=new Set(mmCfg.watchedGroups);const watchedRtSet=new Set(mmCfg.watchedRoutes);for(const grp of allGroups){if(!watchedGrpSet.has(grp.groupId))continue;const anyChanged=grp.routes.some((r)=>{const prevK=mmRuntime.prevRouteStatusMap.get(r.routeKey);return Boolean(prevK&&prevK!==r.statusKind);});if(!anyChanged)continue;alerts.push(mmBuildGroupAlertObj(grp,curInChat,curModelId));}
+for(const grp of allGroups){if(watchedGrpSet.has(grp.groupId))continue;for(const rt of grp.routes){if(!watchedRtSet.has(rt.routeKey))continue;const prevK=mmRuntime.prevRouteStatusMap.get(rt.routeKey);if(!prevK||prevK===rt.statusKind)continue;const label=mmFormatRouteShortTitle(grp,rt);const inUse=Boolean(curInChat&&curModelId&&rt.variants.some((v)=>v.model===curModelId));if(rt.statusKind==='broken'){alerts.push({tone:'broken',title:`${label} 已中断`,actionLabel:inUse?'去切换':'',onAction:inUse?mmOpenSwitchAction:null,priority:4});}else if(rt.statusKind==='warn'){alerts.push({tone:'warn',title:`${label} 当前拥堵`,actionLabel:inUse?'去切换':'',onAction:inUse?mmOpenSwitchAction:null,priority:3});}else if(rt.statusKind==='ok'){const pickRep=rt.std||rt.think||rt.rep;const canRecoverSwitch=Boolean(curInChat&&pickRep&&!inUse&&!(isKnownNonVipUser()&&pickRep.isPlus));alerts.push({tone:'blue',title:`${label} 已恢复流畅`,actionLabel:canRecoverSwitch?'一键切回':'',onAction:canRecoverSwitch?()=>applyQuickToolSelection({model:pickRep.model},`已切回「${formatModelDisplaySummary(pickRep,pickRep.model)}」`):null,priority:2,});}
+}
+}
+}
+mmRuntime.prevRouteStatusMap=nextMap;mmRuntime.hasInitialSnapshot=true;if(!alerts.length&&curInChat&&curModelId){const hit=mmFindCurrentRouteInTree(fams);if(hit){const gW=mmIsGroupWatched(hit.grp.groupId);const rW=mmIsRouteWatched(hit.grp.groupId,hit.rt.routeKey);if(gW||rW){const curKind=hit.rt.statusKind;if(curKind==='ok'){mmRuntime.lastAlertedCurrentKeyStatus='';}else{const sig=`${hit.rt.routeKey}|${curKind}`;if(mmRuntime.lastAlertedCurrentKeyStatus!==sig){mmRuntime.lastAlertedCurrentKeyStatus=sig;if(gW){const ga=mmBuildGroupAlertObj(hit.grp,true,curModelId);ga.actionLabel='去切换';ga.onAction=mmOpenSwitchAction;alerts.push(ga);}else{const label=mmFormatRouteShortTitle(hit.grp,hit.rt);alerts.push({tone:curKind==='broken'?'broken':'warn',title:curKind==='broken'?`${label} 已中断`:`${label} 当前拥堵`,actionLabel:'去切换',onAction:mmOpenSwitchAction,priority:curKind==='broken'?4:3,});}
+}
+}
+}
+}
+}
+if(alerts.length){alerts.sort((a,b)=>(b.priority||0)-(a.priority||0));const top=alerts[0];const finalTitle=alerts.length>1?`${top.title}（+${alerts.length-1}项）`:top.title;showModelAlertBubble({...top,title:finalTitle});}
+updateQuickToolCapsuleUI();}
+function mmShouldPollBeActive(){if(mmCfg.watchedGroups.length>0||mmCfg.watchedRoutes.length>0)return true;if(getActiveChatContext()&&(memZoneCfg.enabled||mmCfg.globalPrompt))return true;return false;}
+function mmRestartPollTimer(){clearInterval(mmRuntime.pollTimer);mmRuntime.pollTimer=0;if(!mmShouldPollBeActive())return;const ms=Math.max(30,Number(mmCfg.pollSec)||60)*1000;mmRuntime.pollTimer=setInterval(()=>{if(document.hidden||state.modelsLoading)return;void loadModelsList(true,{silentRender:true,fromPoll:true});},ms);}
+function mmRefreshVisibleSurfaces(fullRenderFallback=false){mmSyncHomeSlimBarInPlace();if(state.view==='models'){if(typeof syncModelsMonitorControlsState==='function')syncModelsMonitorControlsState();if(typeof renderModelsMonitorListOnly==='function')renderModelsMonitorListOnly();}else if(fullRenderFallback&&state.view!=='home'){renderAll();}
+updateQuickToolCapsuleUI();if(memRuntime.panelOpen&&memRuntime.activePortalView==='quick'){renderMemPortalFabAndPanel();}
+}
 function stopNebulaCapsuleCycle(){clearTimeout(qtState.nebulaTimer);clearTimeout(qtState.nebulaHideTimer);qtState.nebulaTimer=0;qtState.nebulaHideTimer=0;}
+function hideOneNebulaNode(cap){if(!cap)return;cap.classList.remove('is-vis','is-fast');cap.hidden=true;}
+function getActiveNebulaHostPair(){const memCap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-capsule');const memFab=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-fab');const mainCap=fab&&fab.querySelector('#rbh-main-nebula');const ctx=getActiveChatContext();if(!ctx||!qtState.showCapsule){hideOneNebulaNode(memCap);hideOneNebulaNode(mainCap);return null;}
+if(memZoneCfg.enabled){hideOneNebulaNode(mainCap);if(!memCap||!memFab||memRuntime.panelOpen){hideOneNebulaNode(memCap);return null;}
+return{fabEl:memFab,capEl:memCap,isMainFab:false};}
+hideOneNebulaNode(memCap);if(mmCfg.globalPrompt&&mainCap&&fab&&(!panel||panel.hidden)){return{fabEl:fab,capEl:mainCap,isMainFab:true};}
+hideOneNebulaNode(mainCap);return null;}
 function resolveNebulaFixedPos(fabEl){let pos='bottom';try{if(fabEl){const rc=fabEl.getBoundingClientRect();const vh=W.innerHeight||720;if(rc.bottom>0&&(vh-rc.bottom)<42)pos='top';}
 }catch(_){}
 qtState.nebulaPos=pos;return pos;}
-function syncNebulaCapsuleContent(cap,fabEl){if(!cap)return false;const nonVip=isKnownNonVipUser();const curModelObj=getModelObjById(qtState.model);const isNonVipModelWarn=Boolean(nonVip&&curModelObj&&curModelObj.isPlus);const shortName=formatModelCapsuleShort(qtState.model);const boostPart=(qtState.memoryBoost&&!nonVip)?` · ${formatBudgetK(qtState.extraBudget)}`:'';const textEl=cap.querySelector('.rbh-qt-cap-txt');if(textEl)textEl.textContent=`${shortName}${boostPart}`;const isWarn=Boolean((qtState.lastVerified&&qtState.lastVerified.mismatch)||isNonVipModelWarn);cap.classList.toggle('is-boost',Boolean(qtState.memoryBoost&&!nonVip&&!isWarn));cap.classList.toggle('is-warn',isWarn);cap.dataset.pos=resolveNebulaFixedPos(fabEl);cap.title=`当前模型：${formatModelDisplaySummary(curModelObj,qtState.model)}${isNonVipModelWarn?'（会员专属，请手动切换）':''} | 记忆增强：${(qtState.memoryBoost&&!nonVip)?`开 (${formatBudgetK(qtState.extraBudget)})`:'关'}（点开快捷工具）`;return isWarn;}
-function scheduleNebulaFadeOut(cap,stayMs=9000){stopNebulaCapsuleCycle();if(!cap)return;qtState.nebulaTimer=setTimeout(()=>{qtState.nebulaTimer=0;const isWarn=Boolean(qtState.lastVerified&&qtState.lastVerified.mismatch);if(qtState.nebulaHovered||qtState.nebulaDragging||isWarn)return;cap.classList.remove('is-fast');cap.classList.remove('is-vis');qtState.nebulaHideTimer=setTimeout(()=>{qtState.nebulaHideTimer=0;if(!cap.classList.contains('is-vis')){qtState.nebulaActive=false;cap.hidden=true;}
+function syncMainFabNebulaDockClasses(){if(!fab)return;try{const rc=fab.getBoundingClientRect();const vw=W.innerWidth||390;const nearLeft=rc.left<=36;const nearRight=(vw-rc.right)<=36;fab.classList.toggle('is-dock-left',nearLeft);fab.classList.toggle('is-dock-center',!nearLeft&&!nearRight);const mainCap=fab.querySelector('#rbh-main-nebula');if(mainCap)mainCap.dataset.pos=resolveNebulaFixedPos(fab);}catch(_){}
+}
+function getCurrentNebulaAlertTone(){const nonVip=isKnownNonVipUser();const curModelObj=getModelObjById(qtState.model);const st=curModelObj?getModelUptimeInfo(curModelObj):{kind:'ok',text:'流畅'};if(st.kind==='broken')return'broken';if(st.kind==='warn')return'warn';if((qtState.lastVerified&&qtState.lastVerified.mismatch)||(nonVip&&curModelObj&&curModelObj.isPlus))return'warn';return'ok';}
+function syncNebulaCapsuleContent(cap,fabEl,isMainFab=false){if(!cap)return'ok';const nonVip=isKnownNonVipUser();const curModelObj=getModelObjById(qtState.model);const isNonVipModelWarn=Boolean(nonVip&&curModelObj&&curModelObj.isPlus);const shortName=formatModelCapsuleShort(qtState.model);const boostPart=(qtState.memoryBoost&&!nonVip)?` · ${formatBudgetK(qtState.extraBudget)}`:'';const textEl=cap.querySelector('.rbh-qt-cap-txt');if(textEl)textEl.textContent=`${shortName}${boostPart}`;const tone=getCurrentNebulaAlertTone();const isBroken=tone==='broken';const isWarn=tone==='warn';cap.classList.toggle('is-broken',isBroken);cap.classList.toggle('is-warn',isWarn);cap.classList.toggle('is-boost',Boolean(qtState.memoryBoost&&!nonVip&&!isBroken&&!isWarn));if(isMainFab)syncMainFabNebulaDockClasses();else cap.dataset.pos=resolveNebulaFixedPos(fabEl);const stLabel=curModelObj?getModelUptimeInfo(curModelObj).text:'流畅';cap.title=`当前模型：${formatModelDisplaySummary(curModelObj,qtState.model)}（${stLabel}）${isNonVipModelWarn?' · 会员专属请切换':''} | 记忆增强：${(qtState.memoryBoost&&!nonVip)?`开 (${formatBudgetK(qtState.extraBudget)})`:'关'}（点击切换）`;return tone;}
+function scheduleNebulaFadeOut(cap,stayMs=8000){stopNebulaCapsuleCycle();if(!cap)return;qtState.nebulaTimer=setTimeout(()=>{qtState.nebulaTimer=0;const tone=getCurrentNebulaAlertTone();if(qtState.nebulaHovered||qtState.nebulaDragging||tone==='broken'||tone==='warn')return;cap.classList.remove('is-fast');cap.classList.remove('is-vis');qtState.nebulaHideTimer=setTimeout(()=>{qtState.nebulaHideTimer=0;if(!cap.classList.contains('is-vis')){qtState.nebulaActive=false;cap.hidden=true;}
 },5200);},Math.max(0,stayMs));}
-function wakeNebulaCapsule(opts={}){const sh=memRuntime.portalShadow;if(!sh)return;const cap=sh.querySelector('#rbh-mem-capsule');const fabEl=sh.querySelector('#rbh-mem-fab');const ctx=getActiveChatContext();if(!cap||!ctx||!memZoneCfg.enabled||!qtState.showCapsule||memRuntime.panelOpen)return;const isWarn=syncNebulaCapsuleContent(cap,fabEl);const fast=Boolean(opts.fast);const keepLit=Boolean(opts.keepLit||isWarn||qtState.nebulaHovered||qtState.nebulaDragging);const stayMs=Number(opts.stayMs||9000);stopNebulaCapsuleCycle();qtState.nebulaActive=true;const wasHidden=cap.hidden;cap.classList.toggle('is-fast',fast);if(wasHidden){cap.classList.remove('is-vis');cap.hidden=false;void cap.offsetWidth;}
+function wakeNebulaCapsule(opts={}){const pair=getActiveNebulaHostPair();if(!pair)return;const{fabEl,capEl:cap,isMainFab}=pair;const tone=syncNebulaCapsuleContent(cap,fabEl,isMainFab);const isAbnormal=tone==='broken'||tone==='warn';const fast=Boolean(opts.fast||isAbnormal);const keepLit=Boolean(opts.keepLit||isAbnormal||qtState.nebulaHovered||qtState.nebulaDragging);const stayMs=Number(opts.stayMs||8000);stopNebulaCapsuleCycle();qtState.nebulaActive=true;const wasHidden=cap.hidden;cap.classList.toggle('is-fast',fast);if(wasHidden){cap.classList.remove('is-vis');cap.hidden=false;void cap.offsetWidth;}
 requestAnimationFrame(()=>{if(!cap.hidden)cap.classList.add('is-vis');});if(!keepLit){const fadeInMs=fast?850:5000;scheduleNebulaFadeOut(cap,fadeInMs+stayMs);}
 }
-function updateQuickToolCapsuleUI(){const sh=memRuntime.portalShadow;if(!sh)return;const cap=sh.querySelector('#rbh-mem-capsule');const fabEl=sh.querySelector('#rbh-mem-fab');if(!cap)return;const ctx=getActiveChatContext();if(!ctx||!memZoneCfg.enabled||!qtState.showCapsule||memRuntime.panelOpen){stopNebulaCapsuleCycle();qtState.nebulaActive=false;cap.classList.remove('is-vis','is-fast');cap.hidden=true;return;}
-const isWarn=syncNebulaCapsuleContent(cap,fabEl);if(isWarn||qtState.nebulaHovered||qtState.nebulaDragging){wakeNebulaCapsule({fast:true,keepLit:true});}else if(qtState.pendingWakeOnPanelClose){qtState.pendingWakeOnPanelClose=false;wakeNebulaCapsule({slow:true});}
+function updateQuickToolCapsuleUI(){const pair=getActiveNebulaHostPair();if(!pair){stopNebulaCapsuleCycle();qtState.nebulaActive=false;return;}
+const{fabEl,capEl:cap,isMainFab}=pair;const tone=syncNebulaCapsuleContent(cap,fabEl,isMainFab);const prevTone=mmRuntime.lastNebulaStatusKind;mmRuntime.lastNebulaStatusKind=tone;if(tone==='broken'||tone==='warn'||qtState.nebulaHovered||qtState.nebulaDragging){wakeNebulaCapsule({fast:true,keepLit:true});}else if(prevTone==='broken'||prevTone==='warn'){if(!cap.hidden)scheduleNebulaFadeOut(cap,8000);}else if(qtState.pendingWakeOnPanelClose){qtState.pendingWakeOnPanelClose=false;wakeNebulaCapsule({slow:true});}
 }
 async function resolveActivePlatformPersonaForMoment(momentId){const mid=String(momentId||'').trim();if(!mid)return null;try{const listData=await apiGetMomentPersonaList(mid);const activePid=String((listData&&listData.active_persona_id)||'');const rawList=Array.isArray(listData&&listData.personas)?listData.personas:[];const allCustomPlat=rawList.filter((x)=>x&&x.id&&!x.is_global);const activeAny=rawList.find((x)=>x&&x.id&&(String(x.id)===activePid||x.is_active))||null;if(!activeAny||!activeAny.id){return{kind:'default',platPersonaId:'',platName:'时刻默认人设',platLabel:'',platTitle:'时刻默认人设',platText:'',localPersona:null,allCustomPlat};}
 if(activeAny.is_global){const gName=String(activeAny.label||activeAny.name||'全局人设').trim();return{kind:'global',platPersonaId:String(activeAny.id),platName:String(activeAny.name||'全局人设').trim(),platLabel:String(activeAny.label||'').trim(),platTitle:gName,platText:'',localPersona:null,allCustomPlat};}
@@ -7418,7 +7912,8 @@ return{ok:true,stripped:true,changed:true,personaTitle:title};}catch(err){if(!si
 async function ensureMemoryDirectiveAutoInject(momentId,opts={}){const mid=String(momentId||(getActiveChatContext()&&getActiveChatContext().momentId)||'').trim();if(!mid||!memZoneCfg.enabled||getEffectiveMemMode(mid)!=='memory')return null;return syncPersonaDirectiveForMoment(mid,{enable:true,userConfirmed:true,forceReplace:Boolean(opts.forceReplace),silent:Boolean(opts.silent),isAuto:opts.isAuto!==false,});}
 function syncAllMemUiSurfaces(){updateMemPortalVisibility();updatePendingIndicators();renderMemPortalFabAndPanel();if(uiReady&&(state.view==='home'||state.view==='memory'||state.view==='personas')){renderAll();}
 schedulePurifyRubiiBubbles(60);}
-async function setMemZoneEnabled(nextVal){const flag=Boolean(nextVal);memZoneCfg.enabled=flag;await saveMemZoneCfgNow();const ctx=getActiveChatContext();if(!flag&&ctx&&ctx.momentId){restoreAllPurifiedRubiiBubbles();if(getEffectiveMemMode(ctx.momentId)==='memory'){const pInfo=memRuntime.personaRuleByMoment.get(ctx.momentId);if(pInfo&&pInfo.active){if(W.confirm(`当前对话人设「${pInfo.personaTitle}」中已注入记忆区指令，关闭总开关后是否一并撤出？\n（点「取消」仅隐藏悬浮星月，保留人设原样）`)){await syncPersonaDirectiveForMoment(ctx.momentId,{enable:false,silent:false,userConfirmed:true});}
+async function setMemZoneEnabled(nextVal){const flag=Boolean(nextVal);memZoneCfg.enabled=flag;if(flag&&mmCfg.globalPrompt){mmCfg.globalPrompt=false;saveModelMonitorCfg();}
+await saveMemZoneCfgNow();mmRestartPollTimer();const ctx=getActiveChatContext();if(!flag&&ctx&&ctx.momentId){restoreAllPurifiedRubiiBubbles();if(getEffectiveMemMode(ctx.momentId)==='memory'){const pInfo=memRuntime.personaRuleByMoment.get(ctx.momentId);if(pInfo&&pInfo.active){if(W.confirm(`当前对话人设「${pInfo.personaTitle}」中已注入记忆区指令，关闭总开关后是否一并撤出？\n（点「取消」仅隐藏悬浮星月，保留人设原样）`)){await syncPersonaDirectiveForMoment(ctx.momentId,{enable:false,silent:false,userConfirmed:true});}
 }
 }
 }else if(flag&&ctx&&ctx.momentId){wakeNebulaCapsule({slow:true});await hydrateCurrentChatMemoryState(ctx);const curNow=getActiveChatContext();if(curNow&&curNow.momentId===ctx.momentId){if(getEffectiveMemMode(ctx.momentId)==='memory'){const injRes=await ensureMemoryDirectiveAutoInject(ctx.momentId,{isAuto:false});if(!(injRes&&(injRes.changed||injRes.notified))){showChatPersonaStatusCapsule(ctx.momentId);}
@@ -7827,6 +8322,11 @@ const MEM_PORTAL_CSS=`
       0%, 100% { opacity: 0.72; transform: scale(0.90); filter: drop-shadow(0 0 3px rgba(154, 208, 255, 0.72)); }
       50% { opacity: 1; transform: scale(1.18); filter: drop-shadow(0 0 7px rgba(182, 224, 255, 0.98)) drop-shadow(0 0 12px rgba(114, 178, 250, 0.78)); }
     }
+    @keyframes rbh-nebula-star-red {
+      0%, 100% { opacity: 0.68; transform: scale(0.88); filter: drop-shadow(0 0 4px rgba(255, 96, 122, 0.85)); }
+      50% { opacity: 1; transform: scale(1.24); filter: drop-shadow(0 0 8px rgba(255, 112, 138, 1)) drop-shadow(0 0 15px rgba(232, 48, 78, 0.88)); }
+    }
+    @keyframes rbh-mem-dot-pulse { 0%, 100% { transform: scale(.88); opacity: .78; } 50% { transform: scale(1.26); opacity: 1; } }
     /* ── 星云状态微光浮字（无硬框无底壳，字背带星月同款径向星云柔光，5s 缓慢浮现/渐隐 + 呼吸星点✦） ── */
     .rbh-qt-capsule {
       position: absolute; z-index: 1; overflow: visible; isolation: isolate;
@@ -7894,6 +8394,17 @@ const MEM_PORTAL_CSS=`
       fill: #FFE09E; stroke: rgba(255, 244, 214, 0.92); stroke-width: 0.45;
       animation: rbh-nebula-star-boost 2.1s ease-in-out infinite;
     }
+    .rbh-qt-capsule.is-broken {
+      color: #FFD6DE;
+      text-shadow: 0 0 10px rgba(255, 92, 118, 0.95), 0 0 20px rgba(232, 52, 82, 0.65), 0 1px 2.5px rgba(32, 6, 12, 0.92);
+    }
+    .rbh-qt-capsule.is-broken::before {
+      background: radial-gradient(ellipse 70% 60% at 50% 50%, rgba(255, 170, 186, 0.54) 0%, rgba(236, 92, 118, 0.30) 40%, rgba(224, 62, 92, 0.10) 66%, rgba(224, 62, 92, 0) 86%);
+    }
+    .rbh-qt-capsule.is-broken .rbh-qt-cap-star svg {
+      fill: #FF8FA3; stroke: rgba(255, 232, 236, 0.94); stroke-width: 0.45;
+      animation: rbh-nebula-star-red 1.65s ease-in-out infinite;
+    }
     .rbh-qt-cap-txt { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
     /* ── 聊天页快捷工具卡片（海盐冰蓝统一毛玻璃） ── */
@@ -7925,17 +8436,17 @@ const MEM_PORTAL_CSS=`
     .rbh-mbadge.is-think { background: #E9F3FC; color: #3D6FA6; border: 1px solid #C2DAF2; }
     .rbh-mbadge.is-boost { background: #EEF2FD; color: #4A5FB3; border: 1px solid #C8D4F5; }
     .rbh-mbadge.is-vip { background: #FDF3E1; color: #A6732C; border: 1px solid #EED5A3; }
-    .rbh-mdot { display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: 0 0 7px; }
-    .rbh-mdot.is-ok { background: #37B26C; box-shadow: 0 0 5px rgba(55,178,108,0.45); }
-    .rbh-mdot.is-busy { background: #E5A22E; box-shadow: 0 0 5px rgba(229,162,46,0.45); }
-    .rbh-mdot.is-down { background: #DF5566; box-shadow: 0 0 5px rgba(223,85,102,0.45); }
+    .rbh-mdot { display: inline-block; width: 7.5px; height: 7.5px; border-radius: 50%; flex: 0 0 7.5px; }
+    .rbh-mdot.is-ok { background: #6495CF; box-shadow: 0 0 4px rgba(100,149,207,0.40); }
+    .rbh-mdot.is-busy { background: #E6A43C; box-shadow: 0 0 6px rgba(230,164,60,0.56); }
+    .rbh-mdot.is-down { background: #E04B65; box-shadow: 0 0 7px rgba(224,75,101,0.68); animation: rbh-mem-dot-pulse 1.5s ease-in-out infinite; }
     .rbh-mstat {
       display: inline-flex; align-items: center; gap: 3.5px; padding: 1px 6px; border-radius: 999px;
       font-size: 9.2px; font-weight: 800; white-space: nowrap; flex: 0 0 auto;
     }
-    .rbh-mstat.is-ok { background: #E9F7EF; color: #2D7D50; }
-    .rbh-mstat.is-busy { background: #FFF5E2; color: #B27018; }
-    .rbh-mstat.is-down { background: #FDECEF; color: #BF4256; }
+    .rbh-mstat.is-ok { background: #EDF4FC; color: #3E6899; }
+    .rbh-mstat.is-busy { background: #FFF5E2; color: #A66816; }
+    .rbh-mstat.is-down { background: #FDECEF; color: #C23C56; }
     .rbh-qt-vip-warn {
       font-size: 10px; font-weight: 750; color: #9E6319; line-height: 1.42;
       padding: 5px 8px; border-radius: 9px;
@@ -8399,7 +8910,7 @@ if(!moved){if(hitCapsule){if(memRuntime.panelOpen&&memRuntime.activePortalView==
 if(memRuntime.panelOpen){hideMemCountdownBubble();if(memRuntime.activePortalView==='quick')ensureQuickToolLiveData();void checkActivePersonaOnPanelOpen(getActiveChatContext());}else{memRuntime.panelManualPos=null;}
 renderMemPortalFabAndPanel();return;}
 const rc=fabEl.getBoundingClientRect();const vw=W.innerWidth||390;const vh=W.innerHeight||720;const clampedLeft=Math.max(6,Math.min(vw-52,rc.left));const EDGE_MAGNET=28;let finalLeft=clampedLeft;if(clampedLeft<=EDGE_MAGNET)finalLeft=10;else if((vw-(clampedLeft+46))<=EDGE_MAGNET)finalLeft=Math.max(10,vw-56);const snapTop=Math.max(46,Math.min(vh-64,rc.top));memZoneCfg.fabPos={left:Math.round(finalLeft),top:Math.round(snapTop)};applyMemFabPosition(fabEl);scheduleSaveMemZoneCfg();qtState.nebulaDragging=false;if(memRuntime.panelOpen){if(!memRuntime.panelManualPos)positionMemFloatingBox(memRuntime.portalShadow.querySelector('#rbh-mem-panel'));}else{wakeNebulaCapsule({fast:true,stayMs:9000});}
-};fabEl.addEventListener('pointerup',endDrag);fabEl.addEventListener('pointercancel',endDrag);fabEl.addEventListener('pointerenter',(e)=>{if(e.pointerType!=='mouse')return;qtState.nebulaHovered=true;wakeNebulaCapsule({fast:true,keepLit:true});});fabEl.addEventListener('pointerleave',(e)=>{if(e.pointerType!=='mouse')return;qtState.nebulaHovered=false;const cap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-capsule');if(cap&&!cap.hidden&&!(qtState.lastVerified&&qtState.lastVerified.mismatch)){scheduleNebulaFadeOut(cap,1200);}
+};fabEl.addEventListener('pointerup',endDrag);fabEl.addEventListener('pointercancel',endDrag);fabEl.addEventListener('pointerenter',(e)=>{if(e.pointerType!=='mouse')return;qtState.nebulaHovered=true;wakeNebulaCapsule({fast:true,keepLit:true});});fabEl.addEventListener('pointerleave',(e)=>{if(e.pointerType!=='mouse')return;qtState.nebulaHovered=false;const cap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-capsule');const tone=getCurrentNebulaAlertTone();if(cap&&!cap.hidden&&tone==='ok'){scheduleNebulaFadeOut(cap,1200);}
 });W.addEventListener('resize',()=>{applyMemFabPosition(fabEl);if(memRuntime.portalShadow){const pn=memRuntime.portalShadow.querySelector('#rbh-mem-panel');if(pn&&!pn.hidden)positionMemFloatingBox(pn);const pop=memRuntime.portalShadow.querySelector('#rbh-mem-pop');if(pop&&!pop.hidden)positionMemFloatingBox(pop);}
 });}
 function bindMemPanelDrag(panelEl){if(!panelEl||panelEl.__rbhDragBound)return;panelEl.__rbhDragBound=true;let dragging=false;let moved=false;let activePid=null;let sx=0;let sy=0;let initL=0;let initT=0;panelEl.addEventListener('pointerdown',(e)=>{if(e.button!==undefined&&e.button!==0)return;const t=e.target;if(!t||!t.closest)return;const head=t.closest('[data-mem-drag]');if(!head)return;if(t.closest('button, a, input, textarea, select, [data-portal-tab]'))return;e.preventDefault();dragging=true;moved=false;activePid=e.pointerId;sx=e.clientX;sy=e.clientY;const rc=panelEl.getBoundingClientRect();initL=rc.left;initT=rc.top;try{panelEl.setPointerCapture(e.pointerId);}catch(_){}
@@ -8964,23 +9475,191 @@ updateMemPortalVisibility();pushMemBridgeConfig();return;}
 if(prevSid&&!ctx.sessionId){enteredBlankNewChat=true;memRuntime.lastClearedSessionId=prevSid;}
 }
 memRuntime.panelOpen=false;memRuntime.panelManualPos=null;memRuntime.presetPickerOpen=false;memRuntime.unsupportedNotifiedMid='';memRuntime.lastPersonaCheckAt=0;memRuntime.activeSessionId='';memRuntime.observedChatNode=null;resetMemSessionCaches();if(enteredBlankNewChat){memRuntime.isNewBlankSession=true;memRuntime.statusText='已开启新对话，等待 AI 输出【记忆区】。';addDiagLog('info','记忆区：检测到同角色开新对话，已自动清空旧记忆池');}else if(!ctx||ctx.momentId!==prevMid){memRuntime.lastClearedSessionId='';}
-updateMemPortalVisibility();updatePendingIndicators();hideActionPortalToast();if(ctx&&ctx.momentId){memRuntime.activeMomentId=ctx.momentId;syncQuickToolFromNative(true);if(!state.modelsLoaded&&!state.modelsLoading)void loadModelsList(false);if(memZoneCfg.enabled){wakeNebulaCapsule({slow:true});if(enteredBlankNewChat){pushMemBridgeConfig();await detectPersonaRuleStatusForMoment(ctx.momentId);if(memRuntime.panelOpen)renderMemPortalFabAndPanel();return;}
+updateMemPortalVisibility();updatePendingIndicators();hideActionPortalToast();mmRuntime.lastAlertedCurrentKeyStatus='';mmRuntime.lastNebulaStatusKind='';mmRestartPollTimer();if(ctx&&ctx.momentId){memRuntime.activeMomentId=ctx.momentId;syncQuickToolFromNative(true);if(!state.modelsLoaded&&!state.modelsLoading)void loadModelsList(false,{silentRender:true});else if(state.modelsLoaded)mmEvaluateModelsUpdate({fromPoll:false});if(memZoneCfg.enabled){wakeNebulaCapsule({slow:true});if(enteredBlankNewChat){pushMemBridgeConfig();await detectPersonaRuleStatusForMoment(ctx.momentId);if(memRuntime.panelOpen)renderMemPortalFabAndPanel();return;}
 await hydrateCurrentChatMemoryState(ctx);const curNow=getActiveChatContext();if(!curNow||curNow.momentId!==ctx.momentId||!memZoneCfg.enabled)return;if(getEffectiveMemMode(ctx.momentId)==='memory'){const injRes=await ensureMemoryDirectiveAutoInject(ctx.momentId,{isAuto:true});const curAfter=getActiveChatContext();if(!curAfter||curAfter.momentId!==ctx.momentId)return;if(!(injRes&&(injRes.changed||injRes.notified))){showChatPersonaStatusCapsule(ctx.momentId);}
 }else{showChatPersonaStatusCapsule(ctx.momentId);}
-}else{pushMemBridgeConfig();}
-}else{memRuntime.activeMomentId='';pushMemBridgeConfig();}
+}else{pushMemBridgeConfig();if(mmCfg.globalPrompt)wakeNebulaCapsule({slow:true});}
+}else{memRuntime.activeMomentId='';pushMemBridgeConfig();updateQuickToolCapsuleUI();}
 }
 async function initMemZoneRuntime(){ensureMemPortal();syncQuickToolFromNative(true);try{W.addEventListener('storage',(ev)=>{if(!ev||!ev.key||/^(userChooseModel|memoryBoostEnabled|extraBudget)$/.test(ev.key)){syncQuickToolFromNative(false);}
-});document.addEventListener('visibilitychange',()=>{if(!document.hidden&&getActiveChatContext())syncQuickToolFromNative(true);});}catch(_){}
+});document.addEventListener('visibilitychange',()=>{if(!document.hidden){if(getActiveChatContext())syncQuickToolFromNative(true);if(mmShouldPollBeActive()&&(Date.now()-Number(state.modelsFetchedAt||0))>=15000&&!state.modelsLoading){void loadModelsList(true,{silentRender:true,fromPoll:true});}
+}
+});}catch(_){}
 startMemBubbleObserver();await memZoneOnRouteChange();}
-function renderControls(){if(!uiReady)return;if(state.view==='roles')renderRolesView();else if(state.view==='sayhi')renderSayHiView();else if(state.view==='page')renderPageView();else if(state.view==='accounts')renderAccountsView();else if(state.view==='personas')renderPersonasView();else if(state.view==='memory')renderMemorySettingsView();else if(state.view==='collections')renderCollectionsView();else if(state.view==='archives')renderArchivesView();}
-function renderMainList(){if(!uiReady)return;if(state.view==='home')renderHomeView();else if(state.view==='accounts')renderAccountsView();else if(state.view==='roles')renderRolesListOnly();else if(state.view==='sayhi')renderSayHiListOnly();else if(state.view==='page')renderPageListOnly();else if(state.view==='personas')renderPersonasListOnly();else if(state.view==='memory')renderMemorySettingsView();else if(state.view==='collections')renderCollectionsBodyOnly();else if(state.view==='archives')renderArchivesListOnly();}
-function renderAll(){if(!uiReady)return;renderHeader();renderUpdateBanner();syncBackgroundUI();if(state.view==='home')renderHomeView();else if(state.view==='accounts')renderAccountsView();else if(state.view==='roles')renderRolesView();else if(state.view==='sayhi')renderSayHiView();else if(state.view==='page')renderPageView();else if(state.view==='personas')renderPersonasView();else if(state.view==='memory')renderMemorySettingsView();else if(state.view==='collections')renderCollectionsView();else if(state.view==='archives')renderArchivesView();}
+function syncModelsMonitorLoadingBtn(){if(!controlsEl||state.view!=='models')return;const btn=controlsEl.querySelector('#mm-refresh-btn');if(btn){btn.disabled=Boolean(state.modelsLoading);btn.innerHTML=`${ico('refresh')}<span>${state.modelsLoading?'刷新中...':'刷新状态'}</span>`;}
+}
+function syncModelsMonitorControlsState(){if(!controlsEl||state.view!=='models')return;syncModelsMonitorLoadingBtn();const gpBox=controlsEl.querySelector('#mm-gp-box');const gpSw=controlsEl.querySelector('#mm-gp-sw');const gpSub=controlsEl.querySelector('#mm-gp-sub');if(gpBox&&gpSw&&gpSub){const takenOver=Boolean(memZoneCfg.enabled);const isOn=!takenOver&&Boolean(mmCfg.globalPrompt);gpBox.classList.toggle('is-disabled',takenOver);gpSw.classList.toggle('is-on',isOn);gpSw.disabled=takenOver;gpSub.textContent=takenOver?'记忆区已接管':(isOn?'主悬浮球已开启':'关闭小月亮可用');}
+const nebSw=controlsEl.querySelector('#mm-neb-sw');if(nebSw)nebSw.classList.toggle('is-on',Boolean(qtState.showCapsule));const fams=buildModelMonitorTree(state.models,{selectedModel:qtState.model});let allN=0;let watchN=0;let abN=0;for(const fam of fams){for(const grp of fam.groups){const gW=mmIsGroupWatched(grp.groupId);const filteredRoutes=grp.routes.filter((rt)=>{if(mmRuntime.routeFilter==='sale')return rt.routeTag==='特价';if(mmRuntime.routeFilter==='official')return rt.routeTag==='直连';if(mmRuntime.routeFilter==='nonstream')return rt.routeTag==='非流式';return true;});if(!filteredRoutes.length)continue;allN+=filteredRoutes.length;for(const rt of filteredRoutes){if(gW||mmCfg.watchedRoutes.includes(rt.routeKey))watchN++;if(rt.statusKind!=='ok')abN++;}
+}
+}
+const tAll=controlsEl.querySelector('[data-mm-tab="all"]');const tWat=controlsEl.querySelector('[data-mm-tab="watched"]');const tAbn=controlsEl.querySelector('[data-mm-tab="abnormal"]');if(tAll)tAll.textContent=`全部 (${allN})`;if(tWat)tWat.textContent=`重点关注 (${watchN})`;if(tAbn)tAbn.textContent=`拥堵/中断 (${abN})`;}
+function renderModelsMonitorListOnly(){if(!listEl||state.view!=='models')return;const wrap=listEl.querySelector('#mm-list-wrap');if(!wrap)return;const prevScroll=listEl.scrollTop;const nonVip=isKnownNonVipUser();const inChat=Boolean(getActiveChatContext());const curSel=String(qtState.model||'').trim();const terms=String(mmRuntime.search||'').trim().toLowerCase().split(/[\s,，、]+/).filter(Boolean);const autoOpenAll=Boolean(terms.length||mmRuntime.tab!=='all'||mmRuntime.routeFilter!=='all');const rawFams=buildModelMonitorTree(state.models,{selectedModel:curSel});const resolveActiveRtModel=(rt)=>{if(rt.std&&rt.think){let ch=mmRuntime.routeModeChoice.get(rt.routeKey);if(!ch){ch=rt.think.model===curSel?'think':'std';mmRuntime.routeModeChoice.set(rt.routeKey,ch);}
+return ch==='think'?rt.think:rt.std;}
+return rt.std||rt.think||rt.rep;};const matchedFams=[];for(const fam of rawFams){const keptGroups=[];for(const grp of fam.groups){const gW=mmIsGroupWatched(grp.groupId);const keptRoutes=grp.routes.filter((rt)=>{if(mmRuntime.routeFilter==='sale'&&rt.routeTag!=='特价')return false;if(mmRuntime.routeFilter==='official'&&rt.routeTag!=='直连')return false;if(mmRuntime.routeFilter==='nonstream'&&rt.routeTag!=='非流式')return false;if(mmRuntime.tab==='watched'&&!gW&&!mmCfg.watchedRoutes.includes(rt.routeKey))return false;if(mmRuntime.tab==='abnormal'&&rt.statusKind==='ok')return false;if(!terms.length)return true;const hay=`${fam.famLabel} ${grp.baseName} ${grp.shortName} ${rt.routeLabel} ${mmStatusKindToText(rt.statusKind)} ${rt.variants.map((v)=>`${v.name} ${v.model} ${v.thinking?'思考':'标准'}`).join(' ')}`.toLowerCase();return terms.every((t)=>hay.includes(t));});if(!keptRoutes.length)continue;keptGroups.push({...grp,routes:keptRoutes,summary:mmGetGroupSummary(keptRoutes)});}
+if(!keptGroups.length)continue;const okN=keptGroups.filter((g)=>g.summary.kind==='ok').length;const allBrk=keptGroups.every((g)=>g.summary.kind==='broken');matchedFams.push({...fam,groups:keptGroups,okGroupCount:okN,totalGroupCount:keptGroups.length,allBroken:allBrk});}
+if(!matchedFams.length){const emptyTip=state.modelsLoading?'正在拉取最新模型状态...':(mmRuntime.tab==='watched'?'还没有重点关注的模型，点模型右侧 ☆ 即可加入监控':(mmRuntime.tab==='abnormal'?'太棒了，当前所有模型状态流畅，无拥堵或中断':'没有匹配的模型，换个关键词试试'));wrap.innerHTML=`<div style="text-align:center;padding:30px 12px;font-size:11.5px;color:#8E8784;">${escHtml(emptyTip)}</div>`;return;}
+const renderSingleCard=(grp,rt)=>{const m=resolveActiveRtModel(rt);const isDual=Boolean(rt.std&&rt.think);const st=getModelUptimeInfo(m);const stCls=st.kind==='broken'?'is-broken':(st.kind==='warn'?'is-warn':'');const isCur=Boolean(curSel&&m.model===curSel);const isWatched=mmIsRouteWatched(grp.groupId,rt.routeKey);const isLocked=Boolean(nonVip&&m.isPlus);const priceText=[m.fixPrice?`单次 ${m.fixPrice} 💎`:(m.price?`参考 ${m.price} 💎`:''),m.per1k?`${m.per1k} 💎/1K`:'',].filter(Boolean).join(' · ');return`
+        <div class="rbh-mm-grp ${stCls} ${isCur?'is-cur':''}">
+          <div class="rbh-mm-ghead" style="cursor:default;">
+            <div class="rbh-mm-gleft">
+              <div class="rbh-mm-gtop">
+                <span class="rbh-mm-st-dot ${stCls}"></span>
+                <span class="rbh-mm-gname">${escHtml(grp.baseName)}</span>
+                ${rt.routeTag?`<span class="rbh-mm-st-pill">${escHtml(rt.routeTag)}</span>`:''}
+                ${!isDual&&m.thinking?'<span class="rbh-mm-st-pill">思考</span>':''}
+                <span class="rbh-mm-st-pill ${stCls}">${st.text}</span>
+                ${isDual?`
+                  <span class="rbh-mm-seg">
+                    <button type="button" class="rbh-mm-seg-btn ${m.model===rt.std.model?'active':''}" data-mm-mode-key="${escHtml(rt.routeKey)}" data-mm-mode-val="std">标准</button>
+                    <button type="button" class="rbh-mm-seg-btn ${m.model===rt.think.model?'active':''}" data-mm-mode-key="${escHtml(rt.routeKey)}" data-mm-mode-val="think">思考</button>
+                  </span>
+                `:''}
+              </div>
+              <div class="rbh-mm-gsub">
+                ${priceText?`<span>${escHtml(priceText)}</span>`:''}
+                ${isWatched?'<span class="rbh-mm-watch-tag">关注中</span>':''}
+              </div>
+            </div>
+            <div class="rbh-mm-gright">
+              ${inChat?`<button type="button" class="rbh-mm-sw-pick ${isCur?'is-cur':''}" data-mm-use="${escHtml(m.model)}" ${isLocked?'data-mm-locked="1"':''}>${isCur?'在用':'切换'}</button>`:''}
+              <button type="button" class="rbh-mm-star-btn ${isWatched?'is-watched':''}" data-mm-rwatch="${escHtml(rt.routeKey)}" data-mm-gid="${escHtml(grp.groupId)}" title="${isWatched?'取消关注':'重点关注状态变动'}" aria-label="关注模型">
+                ${isWatched?ico('starFill'):ico('star')}
+              </button>
+            </div>
+          </div>
+        </div>
+      `;};const renderGroupCard=(grp)=>{const sumKind=grp.summary.kind;const sumCls=sumKind==='broken'?'is-broken':(sumKind==='warn'?'is-warn':'');const gOpen=Boolean(terms.length||mmRuntime.tab==='abnormal'||mmRuntime.expandedGroups.has(grp.groupId));const gWatched=mmIsGroupWatched(grp.groupId);const priceRange=grp.minPrice&&grp.maxPrice?(grp.minPrice===grp.maxPrice?`${grp.minPrice} 💎`:`${grp.minPrice}–${grp.maxPrice} 💎`):'';return`
+        <div class="rbh-mm-grp ${sumCls} ${grp.hasActive?'is-cur':''}">
+          <div class="rbh-mm-ghead" data-mm-gtgl="${escHtml(grp.groupId)}">
+            <div class="rbh-mm-gleft">
+              <div class="rbh-mm-gtop">
+                <span class="rbh-mm-st-dot ${sumCls}"></span>
+                <span class="rbh-mm-gname">${escHtml(grp.baseName)}</span>
+                <span class="rbh-mm-st-pill ${sumCls}">${escHtml(grp.summary.label)}</span>
+                ${grp.hasActive?'<span class="rbh-mm-st-pill">在用</span>':''}
+              </div>
+              <div class="rbh-mm-gsub">
+                ${grp.routes.map((rtObj)=>{const rStCls=rtObj.statusKind==='broken'?'is-broken':(rtObj.statusKind==='warn'?'is-warn':'');return`<span class="rbh-mm-rpill ${rStCls} ${rtObj.hasActive?'is-cur':''}" title="${escHtml(rtObj.routeLabel)}：${escHtml(mmStatusKindToText(rtObj.statusKind))}">${escHtml(rtObj.routeLabel)}</span>`;}).join('')}
+                ${priceRange?`<span>${escHtml(priceRange)}</span>`:''}
+                ${gWatched?'<span class="rbh-mm-watch-tag">整组关注中</span>':''}
+              </div>
+            </div>
+            <div class="rbh-mm-gright">
+              <span class="rbh-mm-ver-btn">${grp.routes.length}版本 ${gOpen?'▾':'▸'}</span>
+              <button type="button" class="rbh-mm-star-btn ${gWatched?'is-watched':''}" data-mm-gwatch="${escHtml(grp.groupId)}" title="${gWatched?'取消整组关注':'整组关注该模型全部版本'}" aria-label="整组关注">
+                ${gWatched?ico('starFill'):ico('star')}
+              </button>
+            </div>
+          </div>
+          ${gOpen?`
+            <div class="rbh-mm-sublist">
+              ${grp.routes.map((rt)=>{const m=resolveActiveRtModel(rt);const isDual=Boolean(rt.std&&rt.think);const st=getModelUptimeInfo(m);const rCls=st.kind==='broken'?'is-broken':(st.kind==='warn'?'is-warn':'');const rCur=Boolean(curSel&&m.model===curSel);const rWatched=mmIsRouteWatched(grp.groupId,rt.routeKey);const rLocked=Boolean(nonVip&&m.isPlus);const rPrice=[m.fixPrice?`单次 ${m.fixPrice} 💎`:(m.price?`参考 ${m.price} 💎`:''),m.per1k?`${m.per1k} 💎/1K`:'',].filter(Boolean).join(' · ');return`
+                  <div class="rbh-mm-rrow-card ${rCls} ${rCur?'is-cur':''}">
+                    <div class="rbh-mm-gleft">
+                      <div class="rbh-mm-gtop">
+                        <span class="rbh-mm-st-dot ${rCls}"></span>
+                        <span style="font-size:11.5px;font-weight:800;color:#3E3431;">${escHtml(rt.routeLabel)}</span>
+                        <span class="rbh-mm-st-pill ${rCls}">${st.text}</span>
+                        ${!isDual&&m.thinking?'<span class="rbh-mm-st-pill">思考</span>':''}
+                        ${isDual?`
+                          <span class="rbh-mm-seg">
+                            <button type="button" class="rbh-mm-seg-btn ${m.model===rt.std.model?'active':''}" data-mm-mode-key="${escHtml(rt.routeKey)}" data-mm-mode-val="std">标准</button>
+                            <button type="button" class="rbh-mm-seg-btn ${m.model===rt.think.model?'active':''}" data-mm-mode-key="${escHtml(rt.routeKey)}" data-mm-mode-val="think">思考</button>
+                          </span>
+                        `:''}
+                      </div>
+                      ${rPrice?`<div class="rbh-mm-gsub"><span>${escHtml(rPrice)}</span></div>`:''}
+                    </div>
+                    <div class="rbh-mm-gright">
+                      ${inChat?`<button type="button" class="rbh-mm-sw-pick ${rCur?'is-cur':''}" data-mm-use="${escHtml(m.model)}" ${rLocked?'data-mm-locked="1"':''}>${rCur?'在用':'切换'}</button>`:''}
+                      <button type="button" class="rbh-mm-star-btn ${rWatched?'is-watched':''}" data-mm-rwatch="${escHtml(rt.routeKey)}" data-mm-gid="${escHtml(grp.groupId)}" title="${rWatched?'取消关注此版本':'关注此版本状态变动'}" aria-label="关注版本">
+                        ${rWatched?ico('starFill'):ico('star')}
+                      </button>
+                    </div>
+                  </div>
+                `;}).join('')}
+            </div>
+          `:''}
+        </div>
+      `;};wrap.innerHTML=matchedFams.map((fam)=>{const famOpen=autoOpenAll||mmRuntime.expandedFams.has(fam.famKey);const pillText=fam.allBroken?'全中断':(fam.okGroupCount===fam.totalGroupCount?'全部流畅':`${fam.okGroupCount}/${fam.totalGroupCount} 流畅`);return`
+        <div class="rbh-mm-fam ${famOpen?'is-open':''}">
+          <button type="button" class="rbh-mm-fam-head" data-mm-ftgl="${escHtml(fam.famKey)}">
+            <span class="rbh-mm-fam-left">
+              <span class="rbh-mm-fam-chev">${famOpen?'▾':'▸'}</span>
+              <span class="rbh-mm-fam-title">${escHtml(fam.famLabel)}</span>
+            </span>
+            <span class="rbh-mm-fam-meta">
+              <span class="rbh-mm-fam-pill ${fam.allBroken?'is-broken':''}">${escHtml(pillText)}</span>
+              <span class="rbh-mm-fam-cnt">${fam.totalGroupCount} 组</span>
+            </span>
+          </button>
+          ${famOpen?`
+            <div class="rbh-mm-fam-body">
+              ${fam.groups.map((g)=>(g.routes.length===1?renderSingleCard(g,g.routes[0]):renderGroupCard(g))).join('')}
+            </div>
+          `:''}
+        </div>
+      `;}).join('');listEl.scrollTop=prevScroll;}
+function renderModelsMonitorView(){listEl.classList.remove('is-home');const takenOver=Boolean(memZoneCfg.enabled);const gpOn=!takenOver&&Boolean(mmCfg.globalPrompt);controlsEl.innerHTML=`
+      <div class="rbh-mm-ctrl-card">
+        <button type="button" class="rbh-btn primary" id="mm-refresh-btn" style="width:100%;height:32px;justify-content:center;" ${state.modelsLoading?'disabled':''}>
+          ${ico('refresh')}<span>${state.modelsLoading?'刷新中...':'刷新状态'}</span>
+        </button>
+        <div class="rbh-mm-sw-grid">
+          <div class="rbh-mm-sw-box ${takenOver?'is-disabled':''}" id="mm-gp-box" title="${takenOver?'已开启小月亮记忆区，星云状态由小月亮接管':'关闭小月亮时在主悬浮球下方显示当前模型星云呼吸灯'}">
+            <div style="min-width:0;">
+              <div class="rbh-mm-sw-lbl">全局提示</div>
+              <div class="rbh-mm-sw-sub" id="mm-gp-sub">${takenOver?'记忆区已接管':(gpOn?'主悬浮球已开启':'关闭小月亮可用')}</div>
+            </div>
+            <button type="button" class="rbh-mini-switch ${gpOn?'is-on':''}" id="mm-gp-sw" ${takenOver?'disabled':''} aria-label="全局提示开关"></button>
+          </div>
+          <div class="rbh-mm-sw-box" title="控制聊天页悬浮球下方的三态星云微光浮字">
+            <div style="min-width:0;">
+              <div class="rbh-mm-sw-lbl">星云状态</div>
+              <div class="rbh-mm-sw-sub">流畅/拥堵/中断</div>
+            </div>
+            <button type="button" class="rbh-mini-switch ${qtState.showCapsule?'is-on':''}" id="mm-neb-sw" aria-label="星云状态开关"></button>
+          </div>
+        </div>
+        <div class="rbh-mm-poll-row">
+          <span>后台巡检（仅提醒星标关注项）</span>
+          <div class="rbh-mm-poll-seg">
+            <button type="button" class="rbh-mm-poll-btn ${mmCfg.pollSec===30?'active':''}" data-mm-poll="30">30秒</button>
+            <button type="button" class="rbh-mm-poll-btn ${mmCfg.pollSec===60?'active':''}" data-mm-poll="60">60秒</button>
+            <button type="button" class="rbh-mm-poll-btn ${mmCfg.pollSec===120?'active':''}" data-mm-poll="120">2分</button>
+          </div>
+        </div>
+        <div class="rbh-mm-route-bar">
+          <button type="button" class="rbh-mm-route-btn ${mmRuntime.routeFilter==='all'?'active':''}" data-mm-rfilt="all">全部路线</button>
+          <button type="button" class="rbh-mm-route-btn ${mmRuntime.routeFilter==='sale'?'active':''}" data-mm-rfilt="sale">特价</button>
+          <button type="button" class="rbh-mm-route-btn ${mmRuntime.routeFilter==='official'?'active':''}" data-mm-rfilt="official">直连</button>
+          <button type="button" class="rbh-mm-route-btn ${mmRuntime.routeFilter==='nonstream'?'active':''}" data-mm-rfilt="nonstream">非流式</button>
+        </div>
+        <div class="rbh-mm-tab-grid">
+          <button type="button" class="rbh-mm-tab-btn ${mmRuntime.tab==='all'?'active':''}" data-mm-tab="all">全部</button>
+          <button type="button" class="rbh-mm-tab-btn ${mmRuntime.tab==='watched'?'active':''}" data-mm-tab="watched">重点关注</button>
+          <button type="button" class="rbh-mm-tab-btn ${mmRuntime.tab==='abnormal'?'active':''}" data-mm-tab="abnormal">拥堵/中断</button>
+        </div>
+        <input type="search" class="rbh-input" id="mm-search" autocomplete="off" spellcheck="false" placeholder="搜简称/原名/状态（如 4Argon / 超克 / 直连 / 中断）..." value="${escHtml(mmRuntime.search)}">
+      </div>
+    `;listEl.innerHTML='<div class="rbh-mm-list-wrap" id="mm-list-wrap"></div>';syncModelsMonitorControlsState();renderModelsMonitorListOnly();controlsEl.querySelector('#mm-refresh-btn').onclick=async()=>{const ok=await loadModelsList(true,{silentRender:true});showToast(ok?'已刷新全部模型最新状态':'刷新失败，请稍后再试',ok?'ok':'warn');};controlsEl.querySelector('#mm-gp-sw').onclick=()=>{if(memZoneCfg.enabled)return;mmCfg.globalPrompt=!mmCfg.globalPrompt;saveModelMonitorCfg();mmRestartPollTimer();syncModelsMonitorControlsState();if(mmCfg.globalPrompt&&getActiveChatContext())wakeNebulaCapsule({fast:true});else updateQuickToolCapsuleUI();showToast(mmCfg.globalPrompt?'全局提示已开启（聊天页主悬浮球显示星云）':'全局提示已关闭','ok');};controlsEl.querySelector('#mm-neb-sw').onclick=()=>{setQtCapsulePref(!qtState.showCapsule);syncModelsMonitorControlsState();showToast(qtState.showCapsule?'星云状态呼吸灯已开启':'星云状态呼吸灯已关闭','ok');};controlsEl.querySelectorAll('[data-mm-poll]').forEach((b)=>{b.onclick=()=>{const sec=Number(b.dataset.mmPoll)||60;mmCfg.pollSec=sec;saveModelMonitorCfg();controlsEl.querySelectorAll('[data-mm-poll]').forEach((x)=>x.classList.toggle('active',x===b));mmRestartPollTimer();showToast(`后台巡检间隔已设为 ${sec===120?'2 分钟':`${sec} 秒`}`,'ok');};});controlsEl.querySelectorAll('[data-mm-rfilt]').forEach((b)=>{b.onclick=()=>{mmRuntime.routeFilter=b.dataset.mmRfilt||'all';controlsEl.querySelectorAll('[data-mm-rfilt]').forEach((x)=>x.classList.toggle('active',x===b));syncModelsMonitorControlsState();renderModelsMonitorListOnly();};});controlsEl.querySelectorAll('[data-mm-tab]').forEach((b)=>{b.onclick=()=>{mmRuntime.tab=b.dataset.mmTab||'all';controlsEl.querySelectorAll('[data-mm-tab]').forEach((x)=>x.classList.toggle('active',x===b));renderModelsMonitorListOnly();};});const searchEl=controlsEl.querySelector('#mm-search');searchEl.addEventListener('compositionstart',()=>{mmRuntime.isComposing=true;});searchEl.addEventListener('compositionend',()=>{mmRuntime.isComposing=false;mmRuntime.search=searchEl.value;renderModelsMonitorListOnly();});searchEl.addEventListener('input',()=>{if(mmRuntime.isComposing)return;mmRuntime.search=searchEl.value;renderModelsMonitorListOnly();});const wrap=listEl.querySelector('#mm-list-wrap');wrap.addEventListener('click',(e)=>{const gwBtn=e.target.closest('[data-mm-gwatch]');if(gwBtn){e.stopPropagation();mmToggleWatchGroup(gwBtn.dataset.mmGwatch);return;}
+const rwBtn=e.target.closest('[data-mm-rwatch]');if(rwBtn){e.stopPropagation();mmToggleWatchRoute(rwBtn.dataset.mmGid,rwBtn.dataset.mmRwatch);return;}
+const segBtn=e.target.closest('[data-mm-mode-key]');if(segBtn){e.stopPropagation();const rk=segBtn.dataset.mmModeKey;const mv=segBtn.dataset.mmModeVal;if(rk&&(mv==='std'||mv==='think')){mmRuntime.routeModeChoice.set(rk,mv);renderModelsMonitorListOnly();}
+return;}
+const useBtn=e.target.closest('[data-mm-use]');if(useBtn){e.stopPropagation();if(useBtn.dataset.mmLocked==='1'){showToast('当前为非会员账号，该模型仅限会员使用','warn');return;}
+const mid=useBtn.dataset.mmUse;const mObj=getModelObjById(mid);if(mObj){applyQuickToolSelection({model:mObj.model},`已切换为「${formatModelDisplaySummary(mObj,mObj.model)}」`);renderModelsMonitorListOnly();}
+return;}
+const gtBtn=e.target.closest('[data-mm-gtgl]');if(gtBtn){const gid=gtBtn.dataset.mmGtgl;if(mmRuntime.expandedGroups.has(gid))mmRuntime.expandedGroups.delete(gid);else mmRuntime.expandedGroups.add(gid);renderModelsMonitorListOnly();return;}
+const ftBtn=e.target.closest('[data-mm-ftgl]');if(ftBtn){const fk=ftBtn.dataset.mmFtgl;if(mmRuntime.expandedFams.has(fk))mmRuntime.expandedFams.delete(fk);else mmRuntime.expandedFams.add(fk);renderModelsMonitorListOnly();}
+});}
+function renderControls(){if(!uiReady)return;if(state.view==='roles')renderRolesView();else if(state.view==='sayhi')renderSayHiView();else if(state.view==='page')renderPageView();else if(state.view==='accounts')renderAccountsView();else if(state.view==='personas')renderPersonasView();else if(state.view==='memory')renderMemorySettingsView();else if(state.view==='models')renderModelsMonitorView();else if(state.view==='collections')renderCollectionsView();else if(state.view==='archives')renderArchivesView();}
+function renderMainList(){if(!uiReady)return;if(state.view==='home')renderHomeView();else if(state.view==='accounts')renderAccountsView();else if(state.view==='roles')renderRolesListOnly();else if(state.view==='sayhi')renderSayHiListOnly();else if(state.view==='page')renderPageListOnly();else if(state.view==='personas')renderPersonasListOnly();else if(state.view==='memory')renderMemorySettingsView();else if(state.view==='models')renderModelsMonitorListOnly();else if(state.view==='collections')renderCollectionsBodyOnly();else if(state.view==='archives')renderArchivesListOnly();}
+function renderAll(){if(!uiReady)return;renderHeader();renderUpdateBanner();syncBackgroundUI();if(state.view==='home')renderHomeView();else if(state.view==='accounts')renderAccountsView();else if(state.view==='roles')renderRolesView();else if(state.view==='sayhi')renderSayHiView();else if(state.view==='page')renderPageView();else if(state.view==='personas')renderPersonasView();else if(state.view==='memory')renderMemorySettingsView();else if(state.view==='models')renderModelsMonitorView();else if(state.view==='collections')renderCollectionsView();else if(state.view==='archives')renderArchivesView();}
 function openPanelAnimated(){if(!panel)return;panel.hidden=false;panel.classList.add('is-closing');void panel.offsetWidth;panel.classList.remove('is-closing');if(state.view==='sayhi'&&state.authorsMap.size>0&&!state.authorAutoSyncRunning&&!state.scanning&&!state.sayHiRunning){void syncAuthorsLatestBatch('auto');}
 if(state.view==='archives'&&getActiveChatContext()){void refreshCurrentActiveChatSession({showBubble:false,preferLight:true});}
-}
+updateQuickToolCapsuleUI();}
 function closePanelAnimated(){if(!panel||panel.hidden)return;if(hasActiveBackgroundTask()){showPortalToast('任务正在后台继续运行（请勿刷新页面），点侧边条可随时查看','ok');}
-panel.classList.add('is-closing');setTimeout(()=>{if(panel&&panel.classList.contains('is-closing')){panel.hidden=true;panel.classList.remove('is-closing');}
+panel.classList.add('is-closing');setTimeout(()=>{if(panel&&panel.classList.contains('is-closing')){panel.hidden=true;panel.classList.remove('is-closing');updateQuickToolCapsuleUI();}
 },420);}
 function mountUI(){if(document.getElementById('rbh-host'))return;try{const savedRemind=W.localStorage.getItem('rbh_round_remind_v1');if(savedRemind==='0')state.roundRemindEnabled=false;else state.roundRemindEnabled=true;}catch(_){}
 host=document.createElement('div');host.id='rbh-host';host.dataset.eeSign=getOrigBuildTag();host.style.cssText='all:initial;position:fixed;z-index:2147483640;top:0;left:0;width:0;height:0;';document.documentElement.appendChild(host);shadow=host.attachShadow({mode:'open'});const styleEl=document.createElement('style');styleEl.textContent=STYLE_CSS;shadow.appendChild(styleEl);fab=document.createElement('div');fab.id='rbh-fab';fab.title='Rubii小助手ᗜ×ᗜ（可拖动，靠边自动吸附）';shadow.appendChild(fab);panel=document.createElement('div');panel.id='rbh-panel';panel.hidden=true;panel.innerHTML=`
@@ -9064,21 +9743,30 @@ if(typeof saved.top==='number'&&Number.isFinite(saved.top)){const maxT=Math.max(
 }
 h=Math.min(Math.max(minCompactH,Math.round(vh*0.64)),vh-24);l=Math.round((vw-w)/2);t=Math.max(12,Math.round(vh-h-16));label='已切换为紧凑小窗（可拖右下角自由调节）';}else if(panelSizePresetIdx===2){w=isMobile?vw-12:Math.min(620,vw-28);h=Math.round(vh*0.88);l=Math.round((vw-w)/2);t=Math.max(8,Math.round(vh*0.05));label='已切换为展开视图';}else{w=isMobile?vw-20:Math.min(460,vw-24);h=Math.min(740,Math.round(vh*0.76));l=isMobile?10:Math.max(16,vw-w-24);t=Math.max(12,Math.round(vh*0.08));label='已恢复标准尺寸';}
 panelEl.style.width=`${w}px`;panelEl.style.height=`${h}px`;panelEl.style.left=`${l}px`;panelEl.style.top=`${t}px`;panelEl.style.right='auto';panelEl.style.bottom='auto';savePanelRect(panelEl);showToast(label,'ok');}
-panel.querySelector('#rbh-btn-size').onclick=()=>cyclePanelSizePreset(panel);const FAB_POS_KEY='rbh_fab_dock_pos_v1';const getBallSize=()=>(W.innerWidth<=640?36:38);const setFabVisual=(mode,side)=>{fab.classList.remove('is-ball','is-bar','is-left-bar','is-right-bar');if(mode==='bar'){fab.classList.add('is-bar',side==='left'?'is-left-bar':'is-right-bar');fab.style.borderRadius=side==='left'?'0 14px 14px 0':'14px 0 0 14px';fab.innerHTML='<span class="rbh-fab-icon"><span class="rbh-fab-thread"><span class="rbh-fab-diamond is-top"></span><span class="rbh-fab-diamond is-mid"></span><span class="rbh-fab-diamond is-bot"></span></span></span>';}else{fab.classList.add('is-ball');fab.style.borderRadius='50%';fab.innerHTML=`<span class="rbh-fab-icon">${ico('starBadge')}</span>`;}
-};const saveFabPos=()=>{try{const r=fab.getBoundingClientRect();const isBar=fab.classList.contains('is-bar');const side=r.left+r.width/2<W.innerWidth/2?'left':'right';W.localStorage.setItem(FAB_POS_KEY,JSON.stringify({mode:isBar?'bar':'ball',side,top:Math.round(r.top),left:Math.round(r.left)}));}catch(_){}
+panel.querySelector('#rbh-btn-size').onclick=()=>cyclePanelSizePreset(panel);const FAB_POS_KEY='rbh_fab_dock_pos_v1';const getBallSize=()=>(W.innerWidth<=640?36:38);const ensureMainFabNebulaNode=()=>{let n=fab.querySelector('#rbh-main-nebula');if(!n){n=document.createElement('span');n.id='rbh-main-nebula';n.className='rbh-main-nebula';n.setAttribute('data-pos','bottom');n.hidden=true;n.innerHTML='<span class="rbh-qt-cap-star" aria-hidden="true"><svg viewBox="0 0 16 16"><path d="M8 1 L9.7 6.3 L15 8 L9.7 9.7 L8 15 L6.3 9.7 L1 8 L6.3 6.3 Z"/></svg></span><span class="rbh-qt-cap-txt"></span>';fab.appendChild(n);}
+return n;};const setFabVisual=(mode,side)=>{const existingNeb=fab.querySelector('#rbh-main-nebula');fab.classList.remove('is-ball','is-bar','is-left-bar','is-right-bar');if(mode==='bar'){fab.classList.add('is-bar',side==='left'?'is-left-bar':'is-right-bar');fab.style.borderRadius=side==='left'?'0 14px 14px 0':'14px 0 0 14px';fab.innerHTML='<span class="rbh-fab-icon"><span class="rbh-fab-thread"><span class="rbh-fab-diamond is-top"></span><span class="rbh-fab-diamond is-mid"></span><span class="rbh-fab-diamond is-bot"></span></span></span>';}else{fab.classList.add('is-ball');fab.style.borderRadius='50%';fab.innerHTML=`<span class="rbh-fab-icon">${ico('starBadge')}</span>`;}
+if(existingNeb)fab.appendChild(existingNeb);else ensureMainFabNebulaNode();syncMainFabNebulaDockClasses();};const saveFabPos=()=>{try{const r=fab.getBoundingClientRect();const isBar=fab.classList.contains('is-bar');const side=r.left+r.width/2<W.innerWidth/2?'left':'right';W.localStorage.setItem(FAB_POS_KEY,JSON.stringify({mode:isBar?'bar':'ball',side,top:Math.round(r.top),left:Math.round(r.left)}));}catch(_){}
 };const snapFabToEdge=(side,topPx,persist=true)=>{setFabVisual('bar',side);const clampedTop=Math.max(12,Math.min(W.innerHeight-88,Number(topPx)||Math.round(W.innerHeight*0.42)));fab.style.top=`${clampedTop}px`;fab.style.bottom='auto';if(side==='left'){fab.style.left='-12px';fab.style.right='auto';}else{fab.style.left='auto';fab.style.right='-12px';}
 if(persist)saveFabPos();};(()=>{let saved=null;try{saved=JSON.parse(W.localStorage.getItem(FAB_POS_KEY)||'null');}catch(_){}
 const bsz=getBallSize();if(!saved||saved.mode!=='ball'){snapFabToEdge(saved&&saved.side==='left'?'left':'right',saved?saved.top:Math.round(W.innerHeight*0.42),false);}else{setFabVisual('ball','right');fab.style.left=`${Math.max(6,Math.min(W.innerWidth-bsz-6,Number(saved.left)||W.innerWidth-bsz-14))}px`;fab.style.top=`${Math.max(12,Math.min(W.innerHeight-bsz-12,Number(saved.top)||Math.round(W.innerHeight*0.42)))}px`;}
-let dragging=false;let moved=false;let sx=0;let sy=0;let initL=0;let initT=0;fab.addEventListener('pointerdown',(e)=>{e.preventDefault();dragging=true;moved=false;sx=e.clientX;sy=e.clientY;const r=fab.getBoundingClientRect();initL=r.left;initT=r.top;try{fab.setPointerCapture(e.pointerId);}catch(_){}
-});fab.addEventListener('pointermove',(e)=>{if(!dragging)return;const dx=e.clientX-sx;const dy=e.clientY-sy;if(!moved&&Math.abs(dx)<8&&Math.abs(dy)<8)return;if(!moved)setFabVisual('ball','right');moved=true;const sz=getBallSize();fab.style.left=`${Math.max(0,Math.min(W.innerWidth-sz,initL+dx))}px`;fab.style.top=`${Math.max(8,Math.min(W.innerHeight-sz-8,initT+dy))}px`;fab.style.right='auto';fab.style.bottom='auto';});const finish=(e)=>{if(!dragging)return;dragging=false;try{fab.releasePointerCapture(e.pointerId);}catch(_){}
-if(!moved){if(panel.hidden){if(!W.localStorage.getItem(PANEL_RECT_KEY)&&W.innerWidth>640){const r=fab.getBoundingClientRect();const onLeft=r.left+r.width/2<W.innerWidth/2;panel.style.left=onLeft?'26px':'auto';panel.style.right=onLeft?'auto':'26px';}
+let dragging=false;let moved=false;let sx=0;let sy=0;let initL=0;let initT=0;let hitMainNeb=false;fab.addEventListener('pointerdown',(e)=>{e.preventDefault();dragging=true;moved=false;hitMainNeb=Boolean(e.target&&e.target.closest&&e.target.closest('#rbh-main-nebula'));sx=e.clientX;sy=e.clientY;const r=fab.getBoundingClientRect();initL=r.left;initT=r.top;try{fab.setPointerCapture(e.pointerId);}catch(_){}
+});fab.addEventListener('pointermove',(e)=>{if(!dragging)return;const dx=e.clientX-sx;const dy=e.clientY-sy;if(!moved&&Math.abs(dx)<8&&Math.abs(dy)<8)return;if(!moved){setFabVisual('ball','right');const pair=getActiveNebulaHostPair();if(pair&&pair.isMainFab){qtState.nebulaDragging=true;wakeNebulaCapsule({fast:true,keepLit:true});}
+}
+moved=true;const sz=getBallSize();fab.style.left=`${Math.max(0,Math.min(W.innerWidth-sz,initL+dx))}px`;fab.style.top=`${Math.max(8,Math.min(W.innerHeight-sz-8,initT+dy))}px`;fab.style.right='auto';fab.style.bottom='auto';syncMainFabNebulaDockClasses();});const finish=(e)=>{if(!dragging)return;dragging=false;try{fab.releasePointerCapture(e.pointerId);}catch(_){}
+if(!moved){if(hitMainNeb&&getActiveChatContext()){mmOpenSwitchAction();return;}
+if(panel.hidden){if(!W.localStorage.getItem(PANEL_RECT_KEY)&&W.innerWidth>640){const r=fab.getBoundingClientRect();const onLeft=r.left+r.width/2<W.innerWidth/2;panel.style.left=onLeft?'26px':'auto';panel.style.right=onLeft?'auto':'26px';}
 scanStoredAuth();renderAll();openPanelAnimated();if(!state.currentUser)void syncCurrentUserSnapshot(true);void checkForScriptUpdate(false);}else{closePanelAnimated();}
 return;}
 const r=fab.getBoundingClientRect();if(r.left<46)snapFabToEdge('left',r.top,true);else if(W.innerWidth-r.right<46)snapFabToEdge('right',r.top,true);else{setFabVisual('ball','right');saveFabPos();}
-};fab.addEventListener('pointerup',finish);fab.addEventListener('pointercancel',finish);W.addEventListener('resize',()=>{const r=fab.getBoundingClientRect();if(fab.classList.contains('is-bar'))snapFabToEdge(r.left+r.width/2<W.innerWidth/2?'left':'right',r.top,false);});})();(()=>{const bar=panel.querySelector('#rbh-drag-bar');let drag=false;let moved=false;let sx=0;let sy=0;let initL=0;let initT=0;bar.addEventListener('pointerdown',(e)=>{if(e.target.closest('button'))return;drag=true;moved=false;sx=e.clientX;sy=e.clientY;const r=panel.getBoundingClientRect();initL=r.left;initT=r.top;try{bar.setPointerCapture(e.pointerId);}catch(_){}
+syncMainFabNebulaDockClasses();if(qtState.nebulaDragging){qtState.nebulaDragging=false;wakeNebulaCapsule({fast:true,stayMs:8000});}
+};fab.addEventListener('pointerup',finish);fab.addEventListener('pointercancel',finish);fab.addEventListener('pointerenter',(e)=>{if(e.pointerType!=='mouse')return;const pair=getActiveNebulaHostPair();if(pair&&pair.isMainFab){qtState.nebulaHovered=true;wakeNebulaCapsule({fast:true,keepLit:true});}
+});fab.addEventListener('pointerleave',(e)=>{if(e.pointerType!=='mouse')return;const pair=getActiveNebulaHostPair();if(pair&&pair.isMainFab){qtState.nebulaHovered=false;const tone=getCurrentNebulaAlertTone();if(pair.capEl&&!pair.capEl.hidden&&tone==='ok'){scheduleNebulaFadeOut(pair.capEl,1200);}
+}
+});W.addEventListener('resize',()=>{const r=fab.getBoundingClientRect();if(fab.classList.contains('is-bar'))snapFabToEdge(r.left+r.width/2<W.innerWidth/2?'left':'right',r.top,false);syncMainFabNebulaDockClasses();});})();(()=>{const bar=panel.querySelector('#rbh-drag-bar');let drag=false;let moved=false;let sx=0;let sy=0;let initL=0;let initT=0;bar.addEventListener('pointerdown',(e)=>{if(e.target.closest('button'))return;drag=true;moved=false;sx=e.clientX;sy=e.clientY;const r=panel.getBoundingClientRect();initL=r.left;initT=r.top;try{bar.setPointerCapture(e.pointerId);}catch(_){}
 });bar.addEventListener('pointermove',(e)=>{if(!drag)return;const dx=e.clientX-sx;const dy=e.clientY-sy;if(!moved&&Math.abs(dx)<8&&Math.abs(dy)<8)return;moved=true;panel.style.left=`${Math.max(4,Math.min(W.innerWidth-panel.offsetWidth-4,initL+dx))}px`;panel.style.top=`${Math.max(4,Math.min(W.innerHeight-60,initT+dy))}px`;panel.style.right='auto';panel.style.bottom='auto';});const stopDrag=()=>{if(drag){drag=false;if(moved)savePanelRect(panel);moved=false;}};bar.addEventListener('pointerup',stopDrag);bar.addEventListener('pointercancel',stopDrag);})();(()=>{const handle=panel.querySelector('#rbh-resize');let resizing=false;let sx=0;let sy=0;let initW=0;let initH=0;handle.addEventListener('pointerdown',(e)=>{e.preventDefault();resizing=true;sx=e.clientX;sy=e.clientY;const r=panel.getBoundingClientRect();initW=r.width;initH=r.height;try{handle.setPointerCapture(e.pointerId);}catch(_){}
 });handle.addEventListener('pointermove',(e)=>{if(!resizing)return;const maxW=Math.max(280,W.innerWidth-8);const maxH=Math.max(280,W.innerHeight-12);panel.style.width=`${Math.max(280,Math.min(maxW,initW+(e.clientX-sx)))}px`;panel.style.height=`${Math.max(280,Math.min(maxH,initH+(e.clientY-sy)))}px`;});const stopRes=()=>{if(resizing){resizing=false;savePanelRect(panel);}};handle.addEventListener('pointerup',stopRes);handle.addEventListener('pointercancel',stopRes);})();uiReady=true;while(pendingPageCaptures.length){const item=pendingPageCaptures.shift();onCapturedPageMoments(item.rows,item.replace);}
-void openPersistIdb().then(()=>loadAccountVault()).then(()=>loadCachedDataForAccount()).then(()=>{updateGuideWarnDot();renderAll();void syncCurrentUserSnapshot(true);installChatRouteWatcher();psBoot();});}
+loadModelMonitorCfg();void openPersistIdb().then(()=>loadAccountVault()).then(()=>loadCachedDataForAccount()).then(()=>{updateGuideWarnDot();renderAll();void syncCurrentUserSnapshot(true);installChatRouteWatcher();mmRestartPollTimer();if(mmShouldPollBeActive()&&!state.modelsLoaded&&!state.modelsLoading){void loadModelsList(false,{silentRender:true,fromPoll:true});}
+psBoot();});}
 const PS_CONFIG='rbh_ps_config_1';const PS_FILE='rubii-private/v1.json';const PS_PARTS_DIR='rubii-private/parts/';const PS_BASE='rbh_ps_baseline_1';const PS_RECOVERY='rbh_ps_recovery_1';const PS_UNREAD_KEY='rbh_ps_unread_v1';const psHasOwn=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);const psGlobal=[SHARED_AUTHOR_CACHE_KEY,SHARED_AUTHOR_SHORT_IDS_KEY,SHARED_ORIG_NAMES_KEY,SHARED_PINNED_AUTHORS_KEY,SHARED_PERSONA_TEMPLATES_KEY,SHARED_GLOBAL_PROMPTS_KEY,SHARED_CUSTOM_SEPS_KEY,SHARED_END_TAGS_KEY,SHARED_DEFAULT_SEP_KEY,SHARED_DEFAULT_MEM_RULE_KEY,SHARED_MEM_END_MARKERS_KEY,];const psScopedBase=['items_v1','chat_meta_v1','remarks_v1','pv_hidden_v1','personas_v1','mem_zone_v1'];const psScopedVirtual=['items_v1#authors','items_v1#chars','items_v1#moments','items_v1#collections','items_v1#col_items','items_v1#prefs','chat_meta_v1#sessions','remarks_v1#authors','remarks_v1#moments','pv_hidden_v1','personas_v1#list','personas_v1#bindings','mem_zone_v1',];let psUnreadIds=new Set();function loadPsUnreadIds(){try{const raw=W.localStorage.getItem(PS_UNREAD_KEY);const arr=raw?JSON.parse(raw):[];psUnreadIds=new Set(Array.isArray(arr)?arr.filter(Boolean).map(String):[]);}catch(_){psUnreadIds=new Set();}
 }
 function savePsUnreadIds(){try{W.localStorage.setItem(PS_UNREAD_KEY,JSON.stringify([...psUnreadIds].slice(-300)));}catch(_){}
