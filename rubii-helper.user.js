@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Rubii小助手ᗜ×ᗜ
 // @namespace    local.choyi.rubii.helper
-// @version      5.0.6
+// @version      5.0.7
 // @author       Choyi
 // @description  Rubii 多账号管理与每日静默签到、角色总览与选模型一键SayHi、按作者与角色三层整理、网页当前页快藏、官方收藏夹管理与历史存档整理。作者 Choyi，禁止二传二改，仅限交流学习使用。
 // @updateURL    https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js
@@ -23,7 +23,7 @@
 // @noframes
 // ==/UserScript==
 // 作者：Choyi | 禁止二传二改，仅限交流学习使用
-(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV506';const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V506__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'5.0.6';const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';const UPDATE_CHECK_KEY='rbh_cloud_update_check_v1';const UPDATE_CHECK_INTERVAL_MS=30*60*1000;const DEFAULT_RUBII_MODELS=[{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-plus',baseModel:'rubii-plus',name:'布丁',baseName:'布丁',label:'',price:1.0,fixPrice:2.0,per1k:0.1,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-pro',baseModel:'rubii-pro',name:'马卡龙',baseName:'马卡龙',label:'',price:2.0,fixPrice:4.0,per1k:0.2,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultra',baseModel:'rubii-ultra',name:'芭菲',baseName:'芭菲',label:'',price:3.0,fixPrice:6.0,per1k:0.3,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultimate',baseModel:'rubii-ultimate',name:'舒芙蕾',baseName:'舒芙蕾',label:'',price:5.0,fixPrice:10.0,per1k:0.5,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},];const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v5.0.6',date:'2026-12-18',items:['修复记忆区含自定义尾部标识时的折叠排版顺序，保留尾部标识正常显示',],},{version:'v5.0.5',date:'2026-12-18',items:['新增进卡记忆区星盘询问卡片，优化月亮面板切换星标与微光提醒动效',],},{version:'v5.0.4',date:'2026-12-18',items:['记忆区折叠栏自动适配对话页配色，修复人设库搜索与分组收起',],},{version:'v5.0.3',date:'2026-12-18',items:['人设库支持全局人设扫描、编辑、切换与删除',],},{version:'v5.0.2',date:'2026-12-18',items:['新增模型监控页面与星标关注',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();}catch(_){}
+(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV507';const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V507__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'5.0.7';const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';const UPDATE_CHECK_KEY='rbh_cloud_update_check_v1';const UPDATE_CHECK_INTERVAL_MS=30*60*1000;const DEFAULT_RUBII_MODELS=[{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-plus',baseModel:'rubii-plus',name:'布丁',baseName:'布丁',label:'',price:1.0,fixPrice:2.0,per1k:0.1,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-pro',baseModel:'rubii-pro',name:'马卡龙',baseName:'马卡龙',label:'',price:2.0,fixPrice:4.0,per1k:0.2,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultra',baseModel:'rubii-ultra',name:'芭菲',baseName:'芭菲',label:'',price:3.0,fixPrice:6.0,per1k:0.3,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultimate',baseModel:'rubii-ultimate',name:'舒芙蕾',baseName:'舒芙蕾',label:'',price:5.0,fixPrice:10.0,per1k:0.5,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},];const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v5.0.7',date:'2026-12-19',items:['升级进卡星月询问卡片视觉与动效，优化记忆区满条归档与重说总结体验',],},{version:'v5.0.6',date:'2026-12-18',items:['修复记忆区含自定义尾部标识时的折叠排版顺序',],},{version:'v5.0.5',date:'2026-12-18',items:['新增进卡记忆区星盘询问卡片，优化月亮面板切换星标与微光提醒',],},{version:'v5.0.4',date:'2026-12-18',items:['记忆区折叠栏自动适配对话页配色，修复人设库搜索与分组收起',],},{version:'v5.0.3',date:'2026-12-18',items:['人设库支持全局人设扫描、编辑、切换与删除',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();}catch(_){}
 return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,(c)=>{const r=(Math.random()*16)|0;const v=c==='x'?r:((r&0x3)|0x8);return v.toString(16);});}
 const SVG_ICONS={back:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',close:'<svg class="rbh-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',resize:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',user:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',users:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',scan:'<svg class="rbh-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',radar:'<svg class="rbh-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="2"/><path d="M16.24 7.76a6 6 0 0 1 0 8.49m-8.48-.01a6 6 0 0 1 0-8.49m11.31-2.82a10 10 0 0 1 0 14.14m-14.14 0a10 10 0 0 1 0-14.14"/></svg>',heart:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',heartFill:'<svg class="rbh-svg" viewBox="0 0 24 24"><path fill="currentColor" d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>',star:'<svg class="rbh-svg" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',starFill:'<svg class="rbh-svg" viewBox="0 0 24 24"><polygon fill="currentColor" points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>',folder:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>',archive:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="21 8 21 21 3 21 3 8"/><rect x="1" y="3" width="22" height="5"/><line x1="10" y1="12" x2="14" y2="12"/></svg>',send:'<svg class="rbh-svg" viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>',spark:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M12 2l2.4 7.2L22 12l-7.6 2.8L12 22l-2.4-7.2L2 12l7.6-2.8z"/></svg>',refresh:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>',link:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>',trash:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>',plus:'<svg class="rbh-svg" viewBox="0 0 24 24"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>',eye:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>',eyeOff:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>',edit:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>',switchAcc:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></svg>',bolt:'<svg class="rbh-svg" viewBox="0 0 24 24"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>',copy:'<svg class="rbh-svg" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',download:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>',lock:'<svg class="rbh-svg" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',globe:'<svg class="rbh-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>',chevRight:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"/></svg>',chevDown:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg>',arrowRight:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>',check:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>',pin:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6a1 1 0 0 1 1-1h.5V3h-9v2H8a1 1 0 0 1 1 1z"/></svg>',pinFill:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M12 17v5"/><path fill="currentColor" d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16h14v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6a1 1 0 0 1 1-1h.5V3h-9v2H8a1 1 0 0 1 1 1z"/></svg>',clock:'<svg class="rbh-svg" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg>',fileText:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>',fold:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="4 14 10 14 10 20"/><polyline points="20 10 14 10 14 4"/><line x1="14" y1="10" x2="21" y2="3"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',checkSq:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',pause:'<svg class="rbh-svg" viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',play:'<svg class="rbh-svg" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>',starBadge:'<svg class="rbh-svg rbh-star-emblem" viewBox="0 0 28 28"><g class="rbh-sc-outer"><circle cx="14" cy="14" r="11.2" stroke-width="0.9" stroke-dasharray="3.2 2.4" opacity="0.72"/><circle cx="14" cy="2.8" r="1.1" fill="#ffffff" stroke="currentColor" stroke-width="0.65"/><circle cx="25.2" cy="14" r="0.85" fill="currentColor" stroke="none" opacity="0.72"/><circle cx="14" cy="25.2" r="1.1" fill="#ffffff" stroke="currentColor" stroke-width="0.65"/><circle cx="2.8" cy="14" r="0.85" fill="currentColor" stroke="none" opacity="0.72"/></g><g class="rbh-sc-inner"><rect x="8.4" y="8.4" width="11.2" height="11.2" rx="0.6" stroke-width="0.8" opacity="0.48"/><circle cx="14" cy="14" r="7.6" stroke-width="0.7" stroke-dasharray="1.8 2.2" opacity="0.54"/></g><g class="rbh-sc-core"><polygon points="14,4.8 16.1,11.9 23.2,14 16.1,16.1 14,23.2 11.9,16.1 4.8,14 11.9,11.9" stroke-width="1.15" fill="#ffffff" fill-opacity="0.78"/><circle cx="14" cy="14" r="1.7" fill="#ffffff" stroke="currentColor" stroke-width="0.7"/></g><path class="rbh-sc-spark1" d="M22.8,3.4 L23.55,5.25 L25.4,6 L23.55,6.75 L22.8,8.6 L22.05,6.75 L20.2,6 L22.05,5.25 Z" fill="#ffffff" stroke="currentColor" stroke-width="0.55"/><path class="rbh-sc-spark2" d="M5.2,19.6 L5.85,21.15 L7.4,21.8 L5.85,22.45 L5.2,24 L4.55,22.45 L3,21.8 L4.55,21.15 Z" fill="#ffffff" stroke="currentColor" stroke-width="0.55"/></svg>',miniStar:'<svg class="rbh-svg" viewBox="0 0 20 20"><path d="M10 1.4 L11.85 8.15 L18.6 10 L11.85 11.85 L10 18.6 L8.15 11.85 L1.4 10 L8.15 8.15 Z" fill="#ffffff" stroke="currentColor" stroke-width="1.15" stroke-linejoin="round"/><circle cx="10" cy="10" r="1.35" fill="#ffffff" stroke="none"/></svg>',miniMoon:'<svg class="rbh-svg" viewBox="0 0 20 20"><path d="M13.6 3.2 A7.1 7.1 0 1 0 16.8 13.6 A5.5 5.5 0 1 1 13.6 3.2 Z" fill="#ffffff" fill-opacity="0.92" stroke="currentColor" stroke-width="1.25" stroke-linejoin="round"/></svg>',book:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>',exportTray:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>',mask:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M3 7c0-1.5 4-3 9-3s9 1.5 9 3v4c0 5-4 9-9 9s-9-4-9-9V7z"/><path d="M8 11c.8-.8 2.2-.8 3 0"/><path d="M13 11c.8-.8 2.2-.8 3 0"/><path d="M9.5 15.5c1.2 1 3.8 1 5 0"/></svg>',cloudSync:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg>',privateCloud:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 0 1 2.5 8.24"/><rect x="13" y="15" width="7" height="5" rx="1"/><path d="M15 15v-1.5a1.5 1.5 0 0 1 3 0V15"/></svg>',expandTa:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',broom:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M20 3l-8 8"/><path d="M9.5 9.5l5 5"/><path d="M10 10L4.5 14.5a1.5 1.5 0 0 0-.2 2.2l3 3a1.5 1.5 0 0 0 2.2-.2L14 14"/><path d="M7.2 16.8l2-2"/></svg>',moonBadge:'<svg class="rbh-svg rbh-star-emblem" viewBox="0 0 28 28"><g class="rbh-sc-outer"><circle cx="14" cy="14" r="11.2" stroke-width="0.9" stroke-dasharray="3.2 2.4" opacity="0.72"/><circle cx="14" cy="2.8" r="1.1" fill="#ffffff" stroke="currentColor" stroke-width="0.65"/><circle cx="25.2" cy="14" r="0.85" fill="currentColor" stroke="none" opacity="0.72"/><circle cx="14" cy="25.2" r="1.1" fill="#ffffff" stroke="currentColor" stroke-width="0.65"/><circle cx="2.8" cy="14" r="0.85" fill="currentColor" stroke="none" opacity="0.72"/></g><g class="rbh-sc-inner"><rect x="8.4" y="8.4" width="11.2" height="11.2" rx="0.6" stroke-width="0.8" opacity="0.46"/><circle cx="14" cy="14" r="7.6" stroke-width="0.7" stroke-dasharray="1.8 2.2" opacity="0.52"/></g><g class="rbh-sc-core"><path d="M16.4 8.2 A6.2 6.2 0 1 0 19.4 17.5 A4.9 4.9 0 1 1 16.4 8.2 Z" stroke-width="1.15" fill="#ffffff" fill-opacity="0.86" stroke-linejoin="round"/></g><path class="rbh-sc-spark1" d="M22.8,3.4 L23.55,5.25 L25.4,6 L23.55,6.75 L22.8,8.6 L22.05,6.75 L20.2,6 L22.05,5.25 Z" fill="#ffffff" stroke="currentColor" stroke-width="0.55"/><path class="rbh-sc-spark2" d="M5.2,19.6 L5.85,21.15 L7.4,21.8 L5.85,22.45 L5.2,24 L4.55,22.45 L3,21.8 L4.55,21.15 Z" fill="#ffffff" stroke="currentColor" stroke-width="0.55"/></svg>',};const ico=(name)=>SVG_ICONS[name]||'';const DIAG_LOG_KEY='rbh_diag_logs_v1';const DIAG_LOG_MAX=80;let diagLogs=[];let pageBridgeStatus='pending';function sanitizeDiagText(text){return String(text==null?'':text).replace(/Bearer\s+[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+\.[A-Za-z0-9\-_]+/gi,'Bearer [MASKED]').replace(/eyJ[A-Za-z0-9\-_]{10,}\.[A-Za-z0-9\-_]{10,}\.[A-Za-z0-9\-_]{5,}/g,'[JWT_MASKED]').replace(/("(?:password|pwd|refresh_token)"\s*:\s*")([^"]*)(")/gi,'$1[MASKED]$3');}
 function loadDiagLogs(){try{const raw=W.localStorage.getItem(DIAG_LOG_KEY);const parsed=raw?JSON.parse(raw):[];if(Array.isArray(parsed))diagLogs=parsed.slice(-DIAG_LOG_MAX);}catch(_){diagLogs=[];}}
@@ -217,11 +217,12 @@ if(d.kind==='response'&&d.body){if(!shouldCaptureRubiiUrl(d.url,d.method))return
             return {tail:tail,hadOut:hadOut,hadArc:hadArc};
           }catch(_){ return null; }
         }
-        function awaitBeforeSendGate(parsed,fallbackInj){
+        function awaitBeforeSendGate(parsed,fallbackInj,isRetalkFlag){
           return new Promise(function(resolve){
             try{
               var c=window.__RBH_MEM_CFG__;
-              if(!c||!c.enabled||c.mode!=='memory'||!parsed||typeof parsed.query!=='string'||!parsed.query.trim()){
+              var hasQ=Boolean(parsed&&typeof parsed.query==='string'&&parsed.query.trim());
+              if(!c||!c.enabled||c.mode!=='memory'||!parsed||(!isRetalkFlag&&!hasQ)){
                 resolve(fallbackInj); return;
               }
               if(c.momentId&&parsed.moment_id&&String(parsed.moment_id)!==String(c.momentId)){
@@ -249,9 +250,10 @@ if(d.kind==='response'&&d.body){if(!shouldCaptureRubiiUrl(d.url,d.method))return
                 type:EV,
                 kind:'chat_before_send',
                 reqId:reqId,
+                isRetalk:Boolean(isRetalkFlag),
                 momentId:String(parsed.moment_id||''),
                 sessionId:String(parsed.session_id||''),
-                query:parsed.query
+                query:hasQ?parsed.query:''
               },'*');
             }catch(_){ resolve(fallbackInj); }
           });
@@ -372,15 +374,16 @@ if(d.kind==='response'&&d.body){if(!shouldCaptureRubiiUrl(d.url,d.method))return
                 }catch(_){}
               };
               var c=window.__RBH_MEM_CFG__;
-              var shouldGate=Boolean(c&&c.enabled&&c.mode==='memory'&&parsed&&!chatMeta.isRetalk&&typeof parsed.query==='string'&&parsed.query.trim());
-              if(shouldGate){
-                var fallbackInj=buildMemTail(parsed);
-                var gatedPromise=awaitBeforeSendGate(parsed,fallbackInj).then(function(inj){
+              var isNormalGate=Boolean(c&&c.enabled&&c.mode==='memory'&&parsed&&!chatMeta.isRetalk&&typeof parsed.query==='string'&&parsed.query.trim());
+              var isRetalkGate=Boolean(c&&c.enabled&&c.mode==='memory'&&parsed&&chatMeta.isRetalk);
+              if(isNormalGate||isRetalkGate){
+                var fallbackInj=isRetalkGate?null:buildMemTail(parsed);
+                var gatedPromise=awaitBeforeSendGate(parsed,fallbackInj,isRetalkGate).then(function(inj){
                   var finalArgs=rawArgs;
                   var qtRes=applyQtPayload(parsed);
                   var workingObj=qtRes.obj||parsed;
                   var needBodyRewrite=qtRes.changed;
-                  if(inj&&inj.tail&&workingObj.query.indexOf(inj.tail)===-1){
+                  if(!isRetalkGate&&inj&&inj.tail&&typeof workingObj.query==='string'&&workingObj.query.indexOf(inj.tail)===-1){
                     try{
                       var origQ=workingObj.query;
                       workingObj=Object.assign({},workingObj,{query:origQ+inj.tail});
@@ -395,7 +398,7 @@ if(d.kind==='response'&&d.body){if(!shouldCaptureRubiiUrl(d.url,d.method))return
                     }catch(_){}
                   }
                   emitSentVerify(workingObj,qtRes.enforced);
-                  try{ window.postMessage({type:EV,kind:'chat_started',url:reqUrl,momentId:chatMeta.momentId,sessionId:chatMeta.sessionId,isRetalk:false},'*'); }catch(_){}
+                  try{ window.postMessage({type:EV,kind:'chat_started',url:reqUrl,momentId:chatMeta.momentId,sessionId:chatMeta.sessionId,isRetalk:Boolean(chatMeta.isRetalk),selectedResponseId:chatMeta.selectedResponseId||''},'*'); }catch(_){}
                   return of.apply(selfCtx,finalArgs);
                 });
                 watchChatResponse(gatedPromise,reqUrl,chatMeta);
@@ -483,7 +486,7 @@ refMap.set(id,s.slice(start,end));}else{refMap.set(id,s.slice(start,start+target
 return refMap;}
 function extractEnclosingJsonObject(text,anchorIndex,maxSpan=65000){let start=-1;let depth=0;const minPos=Math.max(0,anchorIndex-12000);for(let i=anchorIndex;i>=minPos;i--){const ch=text[i];if(ch==='}')depth++;else if(ch==='{'){if(depth===0){start=i;break;}
 depth--;}}
-if(start=== -1)return null;let inStr=false;let esc=false;let level=0;const maxPos=Math.min(text.length,start+maxSpan);for(let j=start;j<maxPos;j++){const c=text[j];if(inStr){if(esc){esc=false;continue;}
+if(start===-1)return null;let inStr=false;let esc=false;let level=0;const maxPos=Math.min(text.length,start+maxSpan);for(let j=start;j<maxPos;j++){const c=text[j];if(inStr){if(esc){esc=false;continue;}
 if(c==='\\'){esc=true;continue;}
 if(c==='"')inStr=false;continue;}
 if(c==='"'){inStr=true;continue;}
@@ -609,7 +612,7 @@ function cleanupNonAuthorMomentsInCache(resetSyncFlag=false){let removed=0;for(c
 if(resetSyncFlag){for(const c of state.charsMap.values()){c.momentsSyncedAt=0;}}
 return removed;}
 function getMomentsForCharacter(charId,opts={}){const onlyOrig=Boolean(opts&&opts.originalAuthorOnly);const cObj=onlyOrig?state.charsMap.get(charId):null;const list=[];for(const m of state.momentsMap.values()){if(m.characterId!==charId)continue;if(onlyOrig&&!isMomentByCharOriginalAuthor(m,cObj))continue;list.push(m);}
-list.sort((a,b)=>{const aNew=state.newlyFoundMomentIds.has(a.id)?1:0;const bNew=state.newlyFoundMomentIds.has(b.id)?1:0;if(aNew!==bNew)return bNew-aNew;const ta=Number(a.createdAt||0)||extractRubiiEntityTime(a,a.id);const tb=Number(b.createdAt||0)||extractRubiiEntityTime(b,b.id);if(tb!==ta)return tb-ta;if((a.orderIndex??999)!== (b.orderIndex??999))return(a.orderIndex??999)-(b.orderIndex??999);return Number(b.chatCount||0)-Number(a.chatCount||0);});return list;}
+list.sort((a,b)=>{const aNew=state.newlyFoundMomentIds.has(a.id)?1:0;const bNew=state.newlyFoundMomentIds.has(b.id)?1:0;if(aNew!==bNew)return bNew-aNew;const ta=Number(a.createdAt||0)||extractRubiiEntityTime(a,a.id);const tb=Number(b.createdAt||0)||extractRubiiEntityTime(b,b.id);if(tb!==ta)return tb-ta;if((a.orderIndex??999)!==(b.orderIndex??999))return(a.orderIndex??999)-(b.orderIndex??999);return Number(b.chatCount||0)-Number(a.chatCount||0);});return list;}
 function getLikedMomentsList(){return[...state.momentsMap.values()].filter((m)=>m.isLiked);}
 function getFollowedCharsCount(){let n=0;for(const c of state.charsMap.values())if(c.isFollowed)n++;return n;}
 function getSubscribedAuthorsCount(){let n=0;for(const a of state.authorsMap.values())if(a.isSubscribed)n++;return n;}
@@ -1197,12 +1200,15 @@ function computeSubstantiveDiffHunks(localText,webText){const normLoose=(s)=>str
 let pre=0;const minLen=Math.min(a.length,b.length);while(pre<minLen&&a[pre].norm===b[pre].norm)pre++;let suf=0;while(suf<minLen-pre&&a[a.length-1-suf].norm===b[b.length-1-suf].norm)suf++;const midA=a.slice(pre,a.length-suf);const midB=b.slice(pre,b.length-suf);let sameCount=pre+suf;const hunks=[];const pushReal=(oldArr,newArr)=>{if(!oldArr.length&&!newArr.length)return;const oldText=oldArr.join('\n');const newText=newArr.join('\n');if(normIgnoreBreaks(oldText)===normIgnoreBreaks(newText)){sameCount+=Math.max(oldArr.length,newArr.length);return;}
 hunks.push({local:oldText,web:newText,oldText,newText});};if(midA.length*midB.length>90000){pushReal(midA.map((x)=>x.raw),midB.map((x)=>x.raw));return{hunks,sameCount};}
 const m=midA.length;const n=midB.length;const dp=Array.from({length:m+1},()=>new Uint16Array(n+1));for(let i=m-1;i>=0;i--){for(let j=n-1;j>=0;j--){dp[i][j]=midA[i].norm===midB[j].norm?dp[i+1][j+1]+1:(dp[i+1][j]>=dp[i][j+1]?dp[i+1][j]:dp[i][j+1]);}}
-let curOld=[];let curNew=[];let i=0;let j=0;while(i<m&&j<n){if(midA[i].norm===midB[j].norm){pushReal(curOld,curNew);curOld=[];curNew=[];sameCount++;i++;j++;}else if(dp[i+1][j]>=dp[i][j+1]){curOld.push(midA[i++].raw);}else{curNew.push(midB[j++].raw);}}while(i<m)curOld.push(midA[i++].raw);while(j<n)curNew.push(midB[j++].raw);pushReal(curOld,curNew);return{hunks,sameCount};}
+let curOld=[];let curNew=[];let i=0;let j=0;while(i<m&&j<n){if(midA[i].norm===midB[j].norm){pushReal(curOld,curNew);curOld=[];curNew=[];sameCount++;i++;j++;}else if(dp[i+1][j]>=dp[i][j+1]){curOld.push(midA[i++].raw);}else{curNew.push(midB[j++].raw);}}
+while(i<m)curOld.push(midA[i++].raw);while(j<n)curNew.push(midB[j++].raw);pushReal(curOld,curNew);return{hunks,sameCount};}
 function renderCharDiffPairHtml(oldText,newText){const a=String(oldText||'');const b=String(newText||'');if(!a&&!b)return{localHtml:'（无）',webHtml:'（无）'};if(!a)return{localHtml:'<span style="color:#9C9694;">（无此段落）</span>',webHtml:`<mark>${escHtml(b)}</mark>`};if(!b)return{localHtml:`<del>${escHtml(a)}</del>`,webHtml:'<span style="color:#9C9694;">（网页已删去）</span>'};const arrA=Array.from(a);const arrB=Array.from(b);let pre=0;const minL=Math.min(arrA.length,arrB.length);while(pre<minL&&arrA[pre]===arrB[pre])pre++;let suf=0;while(suf<minL-pre&&arrA[arrA.length-1-suf]===arrB[arrB.length-1-suf])suf++;const preStr=escHtml(arrA.slice(0,pre).join(''));const sufStr=escHtml(arrA.slice(arrA.length-suf).join(''));const midA=arrA.slice(pre,arrA.length-suf);const midB=arrB.slice(pre,arrB.length-suf);if(midA.length*midB.length>28000){return{localHtml:`${preStr}${midA.length?`<del>${escHtml(midA.join(''))}</del>`:''}${sufStr}`,webHtml:`${preStr}${midB.length?`<mark>${escHtml(midB.join(''))}</mark>`:''}${sufStr}`,};}
 const m=midA.length;const n=midB.length;const dp=Array.from({length:m+1},()=>new Uint16Array(n+1));for(let i=m-1;i>=0;i--){for(let j=n-1;j>=0;j--){dp[i][j]=midA[i]===midB[j]?dp[i+1][j+1]+1:(dp[i+1][j]>=dp[i][j+1]?dp[i+1][j]:dp[i][j+1]);}}
 const locParts=[];const webParts=[];let delBuf='';let addBuf='';let eqBuf='';const flushBufs=()=>{if(eqBuf){const e=escHtml(eqBuf);locParts.push(e);webParts.push(e);eqBuf='';}
 if(delBuf){locParts.push(`<del>${escHtml(delBuf)}</del>`);delBuf='';}
-if(addBuf){webParts.push(`<mark>${escHtml(addBuf)}</mark>`);addBuf='';}};let i=0;let j=0;while(i<m&&j<n){if(midA[i]===midB[j]){if(delBuf||addBuf)flushBufs();eqBuf+=midA[i];i++;j++;}else if(dp[i+1][j]>=dp[i][j+1]){if(eqBuf)flushBufs();delBuf+=midA[i++];}else{if(eqBuf)flushBufs();addBuf+=midB[j++];}}while(i<m){if(eqBuf)flushBufs();delBuf+=midA[i++];}while(j<n){if(eqBuf)flushBufs();addBuf+=midB[j++];}
+if(addBuf){webParts.push(`<mark>${escHtml(addBuf)}</mark>`);addBuf='';}};let i=0;let j=0;while(i<m&&j<n){if(midA[i]===midB[j]){if(delBuf||addBuf)flushBufs();eqBuf+=midA[i];i++;j++;}else if(dp[i+1][j]>=dp[i][j+1]){if(eqBuf)flushBufs();delBuf+=midA[i++];}else{if(eqBuf)flushBufs();addBuf+=midB[j++];}}
+while(i<m){if(eqBuf)flushBufs();delBuf+=midA[i++];}
+while(j<n){if(eqBuf)flushBufs();addBuf+=midB[j++];}
 flushBufs();return{localHtml:`${preStr}${locParts.join('')}${sufStr}`,webHtml:`${preStr}${webParts.join('')}${sufStr}`,};}
 function decomposePersonaFromOfficial(fullText,existingLocal=null){let rest=stripZeroWidth(fullText).replace(/\r\n/g,'\n').trimEnd();let endTag='';let part4MemoryRule='';let attachMemoryRule=existingLocal?existingLocal.attachMemoryRule!==false:true;let memSepMode=existingLocal?(existingLocal.memSepMode||'blank'):'blank';let memSepText=existingLocal?String(existingLocal.memSepText||''):'';let globalPromptId=existingLocal?String(existingLocal.globalPromptId||''):'';let sepMode=existingLocal?(existingLocal.sepMode||state.defaultSplitSep.mode||'blank'):(state.defaultSplitSep.mode||'blank');let sepText=existingLocal?String(existingLocal.sepText||''):String(state.defaultSplitSep.text||'');let promptConflict=null;const candidateEndTags=[...new Set([...(existingLocal&&existingLocal.endTag?[String(existingLocal.endTag).trim()]:[]),...(state.customEndTags||[]).map((x)=>String(x||'').trim()),].filter(Boolean))].sort((a,b)=>b.length-a.length);if(candidateEndTags.length&&rest){const lines=rest.split('\n');while(lines.length&&!lines[lines.length-1].trim())lines.pop();const lastLine=lines.length?lines[lines.length-1].trim():'';const hitTag=candidateEndTags.find((t)=>lastLine===t);if(hitTag){endTag=hitTag;lines.pop();rest=lines.join('\n').trimEnd();}}
 const memAnchors=['$在每次回复','$保留角色卡','$禁止输出','$记忆区规则'].map((k)=>rest.lastIndexOf(k)).filter((i)=>i>=0&&rest.slice(i).includes('【/记忆区】'));const memAnchorIdx=memAnchors.length?Math.max(...memAnchors):-1;const banAnchors=['$严禁输出','＄严禁输出','$补充屏蔽：','$补充屏蔽:'].map((k)=>rest.lastIndexOf(k)).filter((i)=>i>=0);const banAnchorIdx=banAnchors.length?Math.max(...banAnchors):-1;let cutMemIdx=-1;if(memAnchorIdx>=0)cutMemIdx=memAnchorIdx;if(banAnchorIdx>=0&&(cutMemIdx<0||banAnchorIdx<cutMemIdx)){if(cutMemIdx>=0||rest.length-banAnchorIdx<240)cutMemIdx=banAnchorIdx;}
@@ -2115,8 +2121,7 @@ const isGlobalEdit=Boolean(!isTemplate&&draft.isGlobal);const isCategorizedMode=
 if(fullMheadInp)fullMheadInp.value=draft.memoryHeader;if(splitMheadInp)splitMheadInp.value=draft.memoryHeader;let isDirty=false;let closeConfirming=false;const markDirty=(fromSplit=false)=>{isDirty=true;if(fromSplit)splitModifiedAfterSwitch=true;};let targetSdd=null;if(isCategorizedMode){const initLbl=draft.momentId?`${draft.characterName||'角色'} → ${draft.momentTitle||'时刻'}`:'';targetSdd=mountMomentSearchDropdown(mask.querySelector('#pe-target-sdd'),{selectedMomentId:draft.momentId,selectedLabel:initLbl,placeholder:'输入角色名或时刻名搜索...',allowStaging:false,allowClear:false,onSelect:(picked)=>{if(picked&&picked.momentId){draft.characterId=picked.characterId;draft.characterName=picked.characterName;draft.momentId=picked.momentId;draft.momentTitle=picked.momentTitle;markDirty();syncDraft();}},});}
 const gpSdd=mountSimpleSearchDropdown(mask.querySelector('#pe-gp-sdd'),{selectedValue:draft.globalPromptId||'',placeholder:'搜索或选择通用指令...',emptyOptionLabel:'不使用',getOptions:()=>state.globalPrompts.map((g)=>({value:g.id,label:g.name,sub:cleanPlainSummary(g.content,44),badge:`${estimateRubiiTokens(g.content)} tok`,})),onSelect:(val)=>{draft.globalPromptId=val||'';markDirty(true);syncDraft();},});const sepCombo=mountComboBox(mask.querySelector('#pe-sep-combo'),{initialValue:sepValFromDraft(draft.sepMode,draft.sepText),placeholder:'默认空行，可自填分隔',compact:true,getBuiltinOptions:()=>[{label:'空行分隔（默认）',value:''},{label:'---',value:'---'},{label:'无分隔',value:'无分隔'},],getCustomOptions:()=>state.customSeparators.map((x)=>x.text),onDeleteCustom:(txt)=>{state.customSeparators=state.customSeparators.filter((x)=>x.text!==txt);scheduleSaveCache();},onChange:(val,fromPick)=>{sepChangedByUser=true;markDirty(true);syncDraft();if(fromPick){const sp=parseSepInput(val);applyGlobalDefaultSplitSeparator(sp.mode,sp.text);scheduleSaveCache();showPortalToast('已设为全局默认分隔，并同步更新本地其他拼接人设','ok');}},});let memRuleCfgChangedByUser=false;const memSepCombo=mountComboBox(mask.querySelector('#pe-memsep-combo'),{initialValue:sepValFromDraft(initMrCfg.memSepMode,initMrCfg.memSepText),placeholder:'默认空行，可下拉或新建分隔',compact:true,getBuiltinOptions:()=>[{label:'空行分隔（默认）',value:''},{label:'---',value:'---'},{label:'无分隔',value:'无分隔'},],getCustomOptions:()=>state.customSeparators.map((x)=>x.text),onDeleteCustom:(txt)=>{state.customSeparators=state.customSeparators.filter((x)=>x.text!==txt);scheduleSaveCache();},onChange:()=>{memRuleCfgChangedByUser=true;markDirty(true);syncDraft();},});const endTagCombo=mountComboBox(mask.querySelector('#pe-endtag-combo'),{initialValue:initMrCfg.endTag||'',placeholder:'选填：底部闭合标签（如 </CHAR_INFO>），留空不使用',compact:true,getBuiltinOptions:()=>[{label:'不使用（留空）',value:''},],getCustomOptions:()=>state.customEndTags.slice(),onDeleteCustom:(txt)=>{state.customEndTags=state.customEndTags.filter((x)=>x!==txt);scheduleSaveCache();},onChange:()=>{memRuleCfgChangedByUser=true;markDirty(true);syncDraft();},});const refreshMemRuleStatusUI=()=>{const targetMid=draft.momentId||(getActiveChatContext()&&getActiveChatContext().momentId)||'';const memOn=Boolean(typeof memZoneCfg!=='undefined'&&memZoneCfg.enabled&&getEffectiveMemMode(targetMid)==='memory');if(memStatusPill){memStatusPill.classList.toggle('is-on',memOn);memStatusPill.classList.toggle('is-off',!memOn);memStatusPill.innerHTML=memOn?'✓ 附加记忆指令':'未启用记忆区（归档工具）';}
 mask.querySelectorAll('[data-pe-mrscope]').forEach((b)=>{b.classList.toggle('active',(b.dataset.peMrscope==='custom')===Boolean(draft.useCustomMemRuleCfg));});if(memScopeHintEl){memScopeHintEl.textContent=draft.useCustomMemRuleCfg?'单独设置：以下分隔符与底部标签仅对当前这张人设生效（状态按钮跟随记忆区开关）。':'全局设置：修改后将保存为默认规则，自动作用于所有跟随全局的人设（状态按钮跟随记忆区开关）。';}
-if(memRuleTokEl){const dirTok=typeof buildMemOutputDirectiveText==='function'?estimateRubiiTokens(buildMemOutputDirectiveText()):0;memRuleTokEl.textContent=memOn?`记忆指令约 ${dirTok} tok`:'归档工具模式不注入';}};mask.querySelectorAll('[data-pe-mrscope]').forEach((btn)=>{btn.onclick=()=>{const wantCustom=btn.dataset.peMrscope==='custom';if(wantCustom===Boolean(draft.useCustomMemRuleCfg))return;draft.useCustomMemRuleCfg=wantCustom;const nextCfg=wantCustom?{memSepMode:draft.memSepMode||(state.defaultMemRuleCfg&&state.defaultMemRuleCfg.memSepMode)||'blank',memSepText:draft.memSepText||(state.defaultMemRuleCfg&&state.defaultMemRuleCfg.memSepText)||'',endTag:draft.endTag||(state.defaultMemRuleCfg&&state.defaultMemRuleCfg.endTag)||'',}
-:(state.defaultMemRuleCfg||{memSepMode:'blank',memSepText:'',endTag:''});memSepCombo.setValue(sepValFromDraft(nextCfg.memSepMode,nextCfg.memSepText));endTagCombo.setValue(nextCfg.endTag||'');markDirty();syncDraft();};});mask.querySelector('#pe-goto-mem-rules')?.addEventListener('click',()=>{if(isDirty){showPortalToast('请先保存当前人设修改，再前往记忆区设置','warn');return;}
+if(memRuleTokEl){const dirTok=typeof buildMemOutputDirectiveText==='function'?estimateRubiiTokens(buildMemOutputDirectiveText()):0;memRuleTokEl.textContent=memOn?`记忆指令约 ${dirTok} tok`:'归档工具模式不注入';}};mask.querySelectorAll('[data-pe-mrscope]').forEach((btn)=>{btn.onclick=()=>{const wantCustom=btn.dataset.peMrscope==='custom';if(wantCustom===Boolean(draft.useCustomMemRuleCfg))return;draft.useCustomMemRuleCfg=wantCustom;const nextCfg=wantCustom?{memSepMode:draft.memSepMode||(state.defaultMemRuleCfg&&state.defaultMemRuleCfg.memSepMode)||'blank',memSepText:draft.memSepText||(state.defaultMemRuleCfg&&state.defaultMemRuleCfg.memSepText)||'',endTag:draft.endTag||(state.defaultMemRuleCfg&&state.defaultMemRuleCfg.endTag)||'',}:(state.defaultMemRuleCfg||{memSepMode:'blank',memSepText:'',endTag:''});memSepCombo.setValue(sepValFromDraft(nextCfg.memSepMode,nextCfg.memSepText));endTagCombo.setValue(nextCfg.endTag||'');markDirty();syncDraft();};});mask.querySelector('#pe-goto-mem-rules')?.addEventListener('click',()=>{if(isDirty){showPortalToast('请先保存当前人设修改，再前往记忆区设置','warn');return;}
 mask.remove();if(panel&&panel.hidden)openPanelAnimated();navigateTo('memory');});mask.addEventListener('click',(e)=>{if(!e.target.closest('.rbh-combo-wrap')){sepCombo.closeMenu();memSepCombo.closeMenu();endTagCombo.closeMenu();}});const termMemoryAreaSpan='<span class="rbh-term-link" data-term-tip="memoryArea">记忆区域</span>';const renderMemEndUI=()=>{const val=String(draft.memoryEndMarker||'').trim();if(memEndBar)memEndBar.classList.toggle('is-locked',!memEndExpanded);memEndSummary.innerHTML=!memEndExpanded?`${ico('lock')} <span class="rbh-mem-head-txt">${termMemoryAreaSpan}结束标识：${val?escHtml(val):'未设置（可选）'}</span>`:`<span class="rbh-mem-head-txt">${termMemoryAreaSpan}结束标识（用于定位记忆区域尾部）</span>`;bindTermTriggers(memEndSummary);if(memEndClr)memEndClr.hidden=!val;if(memEndToggle)memEndToggle.textContent=memEndExpanded?'收起':(val?'修改':'设置');memEndBody.style.display=memEndExpanded?'flex':'none';const quickItems=[...new Set(['---','===',...(state.customMemEndMarkers||[])])];memEndChips.innerHTML=`<span style="font-size:10px;color:#766E6B;">快捷填入：</span>`+quickItems.map((it)=>`
         <button type="button" class="rbh-d-btn" data-memend-pick="${escHtml(it)}" style="padding:1.5px 8px;font-size:10px;">${escHtml(it)}</button>
       `).join('');memEndChips.querySelectorAll('[data-memend-pick]').forEach((b)=>{b.onclick=()=>{memEndInp.value=b.dataset.memendPick;markDirty();syncDraft();};});};memEndToggle.onclick=(e)=>{e.preventDefault();e.stopPropagation();if(memEndExpanded){memEndExpanded=false;renderMemEndUI();return;}
@@ -4496,8 +4501,8 @@ const STYLE_CSS=`
         50%      { box-shadow: 0 8px 24px rgba(198,138,48,.26), 0 0 16px rgba(238,178,84,.40), inset 0 1px 0 rgba(255,255,255,.90); }
       }
       @keyframes rbh-mm-star-red {
-        0%, 100% { filter: drop-shadow(0 0 2.5px rgba(255,240,242,.92)) drop-shadow(0 0 5px rgba(232,74,102,.52)); }
-        50%      { filter: drop-shadow(0 0 4.5px rgba(255,240,242,1))   drop-shadow(0 0 10px rgba(232,74,102,.92)); }
+        0%, 100% { filter: drop-shadow(0 0 2px rgba(224,75,101,.34)); }
+        50%      { filter: drop-shadow(0 0 5px rgba(224,75,101,.62)); }
       }
 
       /* ── 全站顶部模型状态磨砂呼吸提醒横幅（红/黄/海盐蓝三态 + 展开胶囊） ── */
@@ -4531,16 +4536,18 @@ const STYLE_CSS=`
         display: inline-flex; align-items: center; justify-content: center; gap: 7px; max-width: 100%;
       }
       #rbh-pv-portal .rbh-mm-bstar {
-        width: 18px; height: 18px; flex: 0 0 18px; border-radius: 50%;
+        width: 19px; height: 19px; flex: 0 0 19px;
         display: inline-flex; align-items: center; justify-content: center;
-        color: #5C8BC2; background: radial-gradient(circle, rgba(164,202,244,.34), transparent 72%);
+        color: #5C8BC2; background: none;
       }
-      #rbh-pv-portal .rbh-mm-bstar svg { width: 15px; height: 15px; }
+      #rbh-pv-portal .rbh-mm-bstar svg { width: 19px; height: 19px; flex: 0 0 19px; overflow: visible; }
+      #rbh-pv-portal .rbh-mm-bstar .rbh-sc-outer { transform-origin: 14px 14px; animation: rbh-p-spin-cw 16s linear infinite; }
+      #rbh-pv-portal .rbh-mm-bstar .rbh-sc-inner { transform-origin: 14px 14px; animation: rbh-p-spin-ccw 12s linear infinite; }
       #rbh-pv-portal .rbh-mm-bubble.is-warn .rbh-mm-bstar {
-        color: #C98626; background: radial-gradient(circle, rgba(244,194,106,.38), transparent 72%);
+        color: #C98626; background: none;
       }
       #rbh-pv-portal .rbh-mm-bubble.is-broken .rbh-mm-bstar {
-        color: #D13D56; background: radial-gradient(circle, rgba(244,132,152,.38), transparent 72%);
+        color: #D13D56; background: none;
         animation: rbh-mm-star-red 2.6s ease-in-out infinite;
       }
       #rbh-pv-portal .rbh-mm-btitle {
@@ -6967,8 +6974,7 @@ function renderPersonasView(){closeActiveSearchDropdown();closeTermPopover();lis
         <button type="button" class="rbh-btn danger sm" id="ps-clear-new" style="flex:0 0 auto;white-space:nowrap;" ${(typeof hasAnyPersonaOrPromptNew==='function'&&hasAnyPersonaOrPromptNew())?'':'hidden'} title="一键清除所有 NEW 未读红标">${ico('broom')}<span>一键已读</span></button>
       </div>
     `;controlsEl.querySelector('#ps-sync-btn').onclick=()=>void scanCurrentMomentPersonasFromPlatform();controlsEl.querySelector('#ps-new-btn').onclick=()=>openPersonaEditorModal(null,{forceDraft:true});controlsEl.querySelector('#ps-scan-all-btn')?.addEventListener('click',()=>void scanAllChattedMomentsPersonas());controlsEl.querySelector('#ps-scan-all-stop')?.addEventListener('click',()=>{state.personaScanAllStop=true;showToast('正在停止扫描...','warn');});controlsEl.querySelector('#ps-clear-new')?.addEventListener('click',()=>{if(typeof clearAllPersonaAndPromptNew==='function')clearAllPersonaAndPromptNew();showToast('已清除全部 NEW 标记','ok');});let psSearchDebounceTimer=0;bindImeSafeInput(controlsEl.querySelector('#ps-search'),(v)=>{state.personaSearch=v;clearTimeout(psSearchDebounceTimer);const runSearchRender=()=>{psSearchDebounceTimer=0;resetListScrollTop();renderPersonasListOnly();};if(!String(v||'').trim())runSearchRender();else psSearchDebounceTimer=setTimeout(runSearchRender,180);});renderPersonasListOnly();}
-function renderPersonaCardHtml(p,active,isStaging=false,momentCtxId=''){const isGlobalP=Boolean(p&&p.isGlobal);const syncInfo=isStaging?{kind:'staging',isUsing:false}
-:(isGlobalP?getGlobalPersonaSyncState(p,momentCtxId):getPersonaPlatformSyncState(p));const isUsing=syncInfo.isUsing;const isNew=state.personaFlashNewIds.has(p.id)||(typeof isPsUnreadId==='function'&&isPsUnreadId(p.id));const isFull=p.editMode==='full';const gp=(!isFull&&p.globalPromptId)?state.globalPrompts.find((g)=>g.id===p.globalPromptId):null;const fullText=assemblePersonaText(p,{stripInjectedMemoryRule:isGlobalP});const fullTok=estimateRubiiTokens(fullText);const hasMem=personaHasMemoryContent(p);const mainTitle=getPersonaPrimaryTitle(p);const preview=cleanPlainSummary(isFull?(p.fullText||''):(p.part1||p.part2||(gp?gp.content:'')),76)||'（暂无正文）';let statusTextHtml='';let primaryBtnHtml='';if(isGlobalP){if(syncInfo.kind==='needs_sync'){statusTextHtml='<span style="color:#B07A33;font-size:9.5px;font-weight:750;"> · 未同步</span>';primaryBtnHtml=`<button type="button" class="rbh-jump-link is-solid" data-ps-act="global_sync" data-ps-id="${escHtml(p.id)}" ${state.personaBusy?'disabled':''} title="将本地改动同步更新到网页端全局人设">${ico('refresh')}<span>同步更新</span></button>`;}else if(isUsing){statusTextHtml='<span style="color:#488261;font-size:9.5px;"> · 已同步</span>';primaryBtnHtml=`<button type="button" class="rbh-jump-link secondary" disabled style="opacity:0.65;cursor:default;">${ico('check')}<span>使用中</span></button>`;}else{statusTextHtml='<span style="color:#488261;font-size:9.5px;"> · 已同步</span>';primaryBtnHtml=active?`<button type="button" class="rbh-jump-link is-solid" data-ps-global-bind-cur="${escHtml(p.id)}" ${state.personaBusy?'disabled':''} title="在当前在聊时刻立即启用此全局人设">${ico('bolt')}<span>应用到当前时刻</span></button>`:'';}}else if(isStaging){primaryBtnHtml=active?`<button type="button" class="rbh-jump-link is-solid" data-ps-assign-cur="${escHtml(p.id)}" title="直接归类到当前在聊的时刻分组（仅本地）">${ico('check')}<span>归入当前时刻</span></button>`:'';}else if(syncInfo.kind==='local_only'){statusTextHtml='<span style="color:#9C9694;font-size:9.5px;"> · 仅本地</span>';primaryBtnHtml=`<button type="button" class="rbh-jump-link is-solid" data-ps-act="write" data-ps-id="${escHtml(p.id)}" ${state.personaBusy?'disabled':''} title="写入当前时刻人设并立即启用">${ico('bolt')}<span>写入并应用</span></button>`;}else if(syncInfo.kind==='needs_sync'){statusTextHtml='<span style="color:#B07A33;font-size:9.5px;font-weight:750;"> · 未同步</span>';const lbl=isUsing?'同步更新':'更新并应用';primaryBtnHtml=`<button type="button" class="rbh-jump-link is-solid" data-ps-act="write" data-ps-id="${escHtml(p.id)}" ${state.personaBusy?'disabled':''} title="将本地最新内容同步更新到网页面具">${ico('refresh')}<span>${lbl}</span></button>`;}else if(syncInfo.kind==='active_synced'){statusTextHtml='<span style="color:#488261;font-size:9.5px;"> · 已同步</span>';primaryBtnHtml=`<button type="button" class="rbh-jump-link secondary" disabled style="opacity:0.65;cursor:default;">${ico('check')}<span>使用中</span></button>`;}else{statusTextHtml='<span style="color:#488261;font-size:9.5px;"> · 已同步</span>';primaryBtnHtml=`<button type="button" class="rbh-jump-link is-solid" data-ps-act="switch" data-ps-id="${escHtml(p.id)}" ${state.personaBusy?'disabled':''} title="切换到此人设并启用">${ico('bolt')}<span>切换并应用</span></button>`;}
+function renderPersonaCardHtml(p,active,isStaging=false,momentCtxId=''){const isGlobalP=Boolean(p&&p.isGlobal);const syncInfo=isStaging?{kind:'staging',isUsing:false}:(isGlobalP?getGlobalPersonaSyncState(p,momentCtxId):getPersonaPlatformSyncState(p));const isUsing=syncInfo.isUsing;const isNew=state.personaFlashNewIds.has(p.id)||(typeof isPsUnreadId==='function'&&isPsUnreadId(p.id));const isFull=p.editMode==='full';const gp=(!isFull&&p.globalPromptId)?state.globalPrompts.find((g)=>g.id===p.globalPromptId):null;const fullText=assemblePersonaText(p,{stripInjectedMemoryRule:isGlobalP});const fullTok=estimateRubiiTokens(fullText);const hasMem=personaHasMemoryContent(p);const mainTitle=getPersonaPrimaryTitle(p);const preview=cleanPlainSummary(isFull?(p.fullText||''):(p.part1||p.part2||(gp?gp.content:'')),76)||'（暂无正文）';let statusTextHtml='';let primaryBtnHtml='';if(isGlobalP){if(syncInfo.kind==='needs_sync'){statusTextHtml='<span style="color:#B07A33;font-size:9.5px;font-weight:750;"> · 未同步</span>';primaryBtnHtml=`<button type="button" class="rbh-jump-link is-solid" data-ps-act="global_sync" data-ps-id="${escHtml(p.id)}" ${state.personaBusy?'disabled':''} title="将本地改动同步更新到网页端全局人设">${ico('refresh')}<span>同步更新</span></button>`;}else if(isUsing){statusTextHtml='<span style="color:#488261;font-size:9.5px;"> · 已同步</span>';primaryBtnHtml=`<button type="button" class="rbh-jump-link secondary" disabled style="opacity:0.65;cursor:default;">${ico('check')}<span>使用中</span></button>`;}else{statusTextHtml='<span style="color:#488261;font-size:9.5px;"> · 已同步</span>';primaryBtnHtml=active?`<button type="button" class="rbh-jump-link is-solid" data-ps-global-bind-cur="${escHtml(p.id)}" ${state.personaBusy?'disabled':''} title="在当前在聊时刻立即启用此全局人设">${ico('bolt')}<span>应用到当前时刻</span></button>`:'';}}else if(isStaging){primaryBtnHtml=active?`<button type="button" class="rbh-jump-link is-solid" data-ps-assign-cur="${escHtml(p.id)}" title="直接归类到当前在聊的时刻分组（仅本地）">${ico('check')}<span>归入当前时刻</span></button>`:'';}else if(syncInfo.kind==='local_only'){statusTextHtml='<span style="color:#9C9694;font-size:9.5px;"> · 仅本地</span>';primaryBtnHtml=`<button type="button" class="rbh-jump-link is-solid" data-ps-act="write" data-ps-id="${escHtml(p.id)}" ${state.personaBusy?'disabled':''} title="写入当前时刻人设并立即启用">${ico('bolt')}<span>写入并应用</span></button>`;}else if(syncInfo.kind==='needs_sync'){statusTextHtml='<span style="color:#B07A33;font-size:9.5px;font-weight:750;"> · 未同步</span>';const lbl=isUsing?'同步更新':'更新并应用';primaryBtnHtml=`<button type="button" class="rbh-jump-link is-solid" data-ps-act="write" data-ps-id="${escHtml(p.id)}" ${state.personaBusy?'disabled':''} title="将本地最新内容同步更新到网页面具">${ico('refresh')}<span>${lbl}</span></button>`;}else if(syncInfo.kind==='active_synced'){statusTextHtml='<span style="color:#488261;font-size:9.5px;"> · 已同步</span>';primaryBtnHtml=`<button type="button" class="rbh-jump-link secondary" disabled style="opacity:0.65;cursor:default;">${ico('check')}<span>使用中</span></button>`;}else{statusTextHtml='<span style="color:#488261;font-size:9.5px;"> · 已同步</span>';primaryBtnHtml=`<button type="button" class="rbh-jump-link is-solid" data-ps-act="switch" data-ps-id="${escHtml(p.id)}" ${state.personaBusy?'disabled':''} title="切换到此人设并启用">${ico('bolt')}<span>切换并应用</span></button>`;}
 const showCardGlobalCorner=Boolean(isGlobalP&&!momentCtxId);return`
       <div class="rbh-subitem ${isUsing?'is-main':''}" data-lk="ps:${escHtml(p.id)}${momentCtxId?`:${escHtml(momentCtxId)}`:''}">
         ${showCardGlobalCorner?'<span class="rbh-global-corner-badge" title="全局人设">全局</span>':''}
@@ -7208,8 +7214,7 @@ const gpOpen=state.personaExpandedAssetKey==='prompts';const promptsHtml=(!terms
 renderPersonasListOnly();};});listEl.querySelector('#ps-new-tpl')?.addEventListener('click',(e)=>{e.stopPropagation();openPersonaTemplateEditorModal(null);});listEl.querySelector('#ps-new-gp')?.addEventListener('click',(e)=>{e.stopPropagation();openGlobalPromptEditorModal(null);});listEl.querySelector('#ps-new-staging')?.addEventListener('click',(e)=>{e.stopPropagation();openPersonaEditorModal(null,{forceDraft:true});});listEl.querySelectorAll('[data-tpl-apply]').forEach((b)=>{b.onclick=()=>{const t=state.personaTemplates.find((x)=>x.id===b.dataset.tplApply);if(t)duplicatePersonaToStaging(t,{isTemplate:true});};});listEl.querySelectorAll('[data-tpl-edit]').forEach((b)=>{b.onclick=()=>{const t=state.personaTemplates.find((x)=>x.id===b.dataset.tplEdit);if(t){if(typeof clearPsUnreadId==='function')clearPsUnreadId(t.id);openPersonaTemplateEditorModal(t);}};});listEl.querySelectorAll('[data-tpl-del]').forEach((b)=>{b.onclick=()=>{const t=state.personaTemplates.find((x)=>x.id===b.dataset.tplDel);if(!t)return;openSimplePortalConfirmModal(`删除人设储存库母本 · ${getPersonaPrimaryTitle(t)}`,`确认删除人设储存库母本「${getPersonaPrimaryTitle(t)}」吗？不会影响已派生到各时刻的人设。`,'确认删除',async()=>{state.personaTemplates=state.personaTemplates.filter((x)=>x.id!==t.id);await saveCacheNow();renderPersonasListOnly();showToast('已删除储存库母本','ok');});};});listEl.querySelectorAll('[data-gp-edit]').forEach((b)=>{b.onclick=()=>{const g=state.globalPrompts.find((x)=>x.id===b.dataset.gpEdit);if(g){if(typeof clearPsUnreadId==='function')clearPsUnreadId(g.id);openGlobalPromptEditorModal(g);}};});listEl.querySelectorAll('[data-gp-copy]').forEach((b)=>{b.onclick=async()=>{const g=state.globalPrompts.find((x)=>x.id===b.dataset.gpCopy);if(!g)return;const txt=String(g.content||'').trim();if(!txt){showToast('当前通用指令内容为空','warn');return;}
 showToast(await copyToClipboard(txt)?'已复制通用指令全文':'复制失败','ok');};});listEl.querySelectorAll('[data-gp-sync]').forEach((b)=>{b.onclick=()=>{const g=state.globalPrompts.find((x)=>x.id===b.dataset.gpSync);if(g)void syncMountedPersonasForPrompt(g);};});listEl.querySelectorAll('[data-gp-del]').forEach((b)=>{b.onclick=()=>{const g=state.globalPrompts.find((x)=>x.id===b.dataset.gpDel);if(!g)return;const cnt=state.personas.filter((p)=>p.globalPromptId===g.id).length;openSimplePortalConfirmModal(`删除通用指令 · ${g.name}`,`确认删除通用指令「${g.name}」吗？${cnt?`\n将解除 ${cnt} 个人设的挂载（不会删除人设本身）。`:''}`,'确认删除',async()=>{state.globalPrompts=state.globalPrompts.filter((x)=>x.id!==g.id);state.personas.forEach((p)=>{if(p.globalPromptId===g.id)p.globalPromptId='';});await saveCacheNow();renderPersonasListOnly();showToast(`已删除通用指令「${g.name}」`,'ok');});};});listEl.querySelectorAll('[data-ps-new-in-char]').forEach((b)=>{b.onclick=(e)=>{e.stopPropagation();openPersonaEditorModal(null,{presetTarget:{characterId:b.dataset.psNewInChar,characterName:b.dataset.psNewCname,momentId:b.dataset.psNewMid,momentTitle:b.dataset.psNewMtitle,},});};});const clearPersonaCardNew=(p)=>{if(!p||!p.id)return;state.personaFlashNewIds.delete(p.id);if(typeof clearPsUnreadId==='function')clearPsUnreadId(p.id);};listEl.querySelectorAll('[data-ps-ctoggle]').forEach((head)=>{head.onclick=(e)=>{if(e.target.closest('button'))return;const k=head.dataset.psCtoggle;pinListAnchor(`[data-ps-box="${CSS.escape(k)}"]`,7000);if(state.personaExpandedCharKey===k){state.personaExpandedCharKey='';}else{state.personaExpandedCharKey=k;const cg=charGroups.find((c)=>c.key===k);if(cg&&cg.moments.length){const curM=cg.moments.find((m)=>m.isCurrent)||cg.moments[0];state.personaExpandedMomentKey=curM.key;const allCharIds=cg.moments.flatMap((m)=>m.items.map((p)=>p.id));allCharIds.forEach((id)=>state.personaFlashNewIds.delete(id));if(typeof clearPsUnreadIdsBatch==='function')clearPsUnreadIdsBatch(allCharIds,false);}}
 renderPersonasListOnly();};});listEl.querySelectorAll('[data-ps-mtoggle]').forEach((head)=>{head.onclick=()=>{const k=head.dataset.psMtoggle;pinListAnchor(`[data-ps-mbox="${CSS.escape(k)}"]`,7000);const opening=state.personaExpandedMomentKey!==k;state.personaExpandedMomentKey=opening?k:'';if(opening){for(const cg of charGroups){const mg=cg.moments.find((m)=>m.key===k);if(mg){const ids=mg.items.map((p)=>p.id);ids.forEach((id)=>state.personaFlashNewIds.delete(id));if(typeof clearPsUnreadIdsBatch==='function')clearPsUnreadIdsBatch(ids,false);break;}}}
-renderPersonasListOnly();};});listEl.querySelectorAll('[data-ps-act]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psId);if(!p)return;clearPersonaCardNew(p);if(b.dataset.psAct==='global_sync'){void saveGlobalPersonaToPlatform(p);}else if(b.dataset.psAct==='switch'){void switchExistingPersonaOnMoment(p);}else{const target=p.momentId?{momentId:p.momentId,momentTitle:p.momentTitle||'目标时刻',characterId:p.characterId||'',characterName:p.characterName||'角色'}
-:active;void applyAndBindPersonaToMoment(p,target);}};});listEl.querySelectorAll('[data-ps-clone]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psClone);if(p){clearPersonaCardNew(p);duplicatePersonaToStaging(p,{isTemplate:false});}};});listEl.querySelectorAll('[data-ps-edit]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psEdit);if(p){clearPersonaCardNew(p);openPersonaEditorModal(p);}};});listEl.querySelectorAll('[data-ps-totpl]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psTotpl);if(p){clearPersonaCardNew(p);savePersonaAsTemplate(p);}};});listEl.querySelectorAll('[data-ps-pv]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psPv);if(p){clearPersonaCardNew(p);openPersonaPreviewModal(p);}};});const clearNewBtn=controlsEl&&controlsEl.querySelector('#ps-clear-new');if(clearNewBtn)clearNewBtn.hidden=!(typeof hasAnyPersonaOrPromptNew==='function'&&hasAnyPersonaOrPromptNew());listEl.querySelectorAll('[data-ps-del]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psDel);if(p)openDeletePersonaModal(p);};});}
+renderPersonasListOnly();};});listEl.querySelectorAll('[data-ps-act]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psId);if(!p)return;clearPersonaCardNew(p);if(b.dataset.psAct==='global_sync'){void saveGlobalPersonaToPlatform(p);}else if(b.dataset.psAct==='switch'){void switchExistingPersonaOnMoment(p);}else{const target=p.momentId?{momentId:p.momentId,momentTitle:p.momentTitle||'目标时刻',characterId:p.characterId||'',characterName:p.characterName||'角色'}:active;void applyAndBindPersonaToMoment(p,target);}};});listEl.querySelectorAll('[data-ps-clone]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psClone);if(p){clearPersonaCardNew(p);duplicatePersonaToStaging(p,{isTemplate:false});}};});listEl.querySelectorAll('[data-ps-edit]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psEdit);if(p){clearPersonaCardNew(p);openPersonaEditorModal(p);}};});listEl.querySelectorAll('[data-ps-totpl]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psTotpl);if(p){clearPersonaCardNew(p);savePersonaAsTemplate(p);}};});listEl.querySelectorAll('[data-ps-pv]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psPv);if(p){clearPersonaCardNew(p);openPersonaPreviewModal(p);}};});const clearNewBtn=controlsEl&&controlsEl.querySelector('#ps-clear-new');if(clearNewBtn)clearNewBtn.hidden=!(typeof hasAnyPersonaOrPromptNew==='function'&&hasAnyPersonaOrPromptNew());listEl.querySelectorAll('[data-ps-del]').forEach((b)=>{b.onclick=()=>{const p=state.personas.find((x)=>x.id===b.dataset.psDel);if(p)openDeletePersonaModal(p);};});}
 const DEFAULT_SHORT_ARCHIVE_BODY='按场景合并主干归纳为 150~200 字：将同场景多轮互动整合为“起因→关键行动→结果”，剔除细碎动作与过渡对话，只留关键转折、信息差、重要道具/状态变化与未兑现约定，禁按时间线逐条拼接，不添加未确认事实';const DEFAULT_LONG_ARCHIVE_BODY='精炼归纳为约 300 字，写出完整的具体事件、人物关系与关键约定内容，不添加未确认事实';const LOCKED_SHORT_ARCHIVE_TAIL='在“【长期记忆】”下方仅输出这 1 条新归纳内容（格式为“[{{nextIndex}}] 具体归纳内容”，严禁只写编号而留空内容），无需重复输出此前的已有条目。';const LOCKED_LONG_ARCHIVE_TAIL='在“【永久记忆】”下方仅输出这 1 条新归纳内容（格式为“[{{nextIndex}}] 具体归纳内容”，严禁只写编号而留空内容），无需重复输出此前的已有条目。';const MEM_PRESETS=[{id:'new_mem',name:'预设 · 新建记忆区',cardType:'none',builtin:true,prefix:'$在每次回复最末尾严格按以下格式输出【记忆区】：\n【记忆区】\n【当前记忆】：',body:'（限50字左右，YYYY/MM/DD HH:mm 地点：概括本轮核心动作与结果，仅遇关键决策原话、称呼/关系突破或重要道具约定时顺带记入，琐事寒暄不记，每次无需输出编号，无需复述之前的记忆内容。）',suffix:'【/记忆区】',shortArchiveBody:DEFAULT_SHORT_ARCHIVE_BODY,longArchiveBody:DEFAULT_LONG_ARCHIVE_BODY,},{id:'replace_mem',name:'预设 · 替换原卡记忆区',cardType:'builtin',builtin:true,prefix:'$保留角色卡原有的状态栏/属性栏等正文排版，仅禁止输出角色卡自带的旧记忆/回忆总结模块；并在每次回复最末尾严格按以下格式输出【记忆区】：\n【记忆区】\n【当前记忆】：',body:'（限50字左右，YYYY/MM/DD HH:mm 地点：概括本轮核心动作与结果，仅遇关键决策原话、称呼/关系突破或重要道具约定时顺带记入，琐事寒暄不记，每次无需输出编号，无需复述之前的记忆内容。）',suffix:'【/记忆区】',shortArchiveBody:DEFAULT_SHORT_ARCHIVE_BODY,longArchiveBody:DEFAULT_LONG_ARCHIVE_BODY,},];function createDefaultMemZoneCfg(){return{enabled:false,defaultMode:'archive',momentModes:{},presetByMoment:{},cardMemTypeByMoment:{},displayMode:'collapse',popupSeconds:10,autoWrite:true,shortThreshold:10,enablePermanent:false,longThreshold:10,presetId:'new_mem',customPresets:[],banOriginalByMoment:{},numberingStyle:'star_zh',customNumberingTpl:'* [回忆{{n}}]：{{text}}',fabPos:null,sessionsPool:{},};}
 let memZoneCfg=createDefaultMemZoneCfg();const memRuntime={portalHost:null,portalShadow:null,panelOpen:false,panelManualPos:null,activePortalView:'quick',activeTab:'cm',busy:false,isStreaming:false,settleInFlight:false,beforeSendInFlight:false,lastInjectedMeta:null,freshUnwrittenMap:new Map(),preTurnLastAiId:'',preTurnLastAiBlockNorm:'',routeHydratedAt:0,personaRuleByMoment:new Map(),activeSessionId:'',activeMomentId:'',isNewBlankSession:false,lastClearedSessionId:'',currentState:{hasMemory:false,cm:'',stm:[],ltm:[],pm:[],latestRecord:null,needsWriteBack:false,signature:'empty',recordCount:0},draft:{cm:'',stm:[],ltm:[],pm:[]},dirtyDraft:false,clearedMaskKey:'',writtenRecordMap:new Map(),writtenDisplayByCm:new Map(),writtenDisplayByBody:new Map(),lastOrderedMessages:[],latestVariants:[],activeVariantId:'',lastShownPopSig:'',lastObservedLatestDomSig:'',streamEpoch:0,streamSafetyTimer:0,settleTimers:[],withdrawTimers:[],variantSyncTimer:0,purifyingNow:false,observedChatNode:null,observedShadowRoots:new WeakSet(),variantClickBound:false,presetPickerOpen:false,directiveSyncInFlight:false,panelCheckInFlight:false,lastPersonaCheckAt:0,unsupportedNotifiedMid:'',blockEditorOpen:false,blockSyncBusy:false,askCardMode:'',askCardMomentId:'',dismissedEntryAskMids:new Set(),pendingRound1AskMid:'',round1AskTimer:0,askHideTimer:0,banGuideHaloMid:'',statusText:'等待 AI 输出【记忆区】。',archivePasteDraft:'',archiveReplaceBubble:true,countdownRaf:0,countdownRemainMs:0,countdownTotalMs:10000,countdownVisible:false,countdownMsgId:'',countdownHoverPaused:false,domObserver:null,purifyTimer:0,purifyInterval:0,};function clearMemScheduledTimers(){clearTimeout(memRuntime.streamSafetyTimer);memRuntime.streamSafetyTimer=0;clearTimeout(memRuntime.variantSyncTimer);memRuntime.variantSyncTimer=0;clearTimeout(memRuntime.round1AskTimer);memRuntime.round1AskTimer=0;clearTimeout(memRuntime.askHideTimer);memRuntime.askHideTimer=0;while(memRuntime.settleTimers.length)clearTimeout(memRuntime.settleTimers.pop());while(memRuntime.withdrawTimers.length)clearTimeout(memRuntime.withdrawTimers.pop());}
 function resetMemSessionCaches(){clearMemScheduledTimers();hideMemCountdownBubble();memRuntime.currentState={hasMemory:false,cm:'',stm:[],ltm:[],pm:[],latestRecord:null,needsWriteBack:false,signature:'empty',recordCount:0};memRuntime.draft={cm:'',stm:[],ltm:[],pm:[]};memRuntime.dirtyDraft=false;memRuntime.clearedMaskKey='';memRuntime.settleInFlight=false;memRuntime.freshUnwrittenMap.clear();memRuntime.preTurnLastAiId='';memRuntime.preTurnLastAiBlockNorm='';memRuntime.routeHydratedAt=0;memRuntime.writtenRecordMap.clear();memRuntime.writtenDisplayByCm.clear();memRuntime.writtenDisplayByBody.clear();memRuntime.lastOrderedMessages=[];memRuntime.latestVariants=[];memRuntime.activeVariantId='';memRuntime.lastShownPopSig='';memRuntime.lastObservedLatestDomSig='';memRuntime.blockEditorOpen=false;memRuntime.blockSyncBusy=false;memRuntime.isNewBlankSession=false;memRuntime.statusText='等待 AI 输出【记忆区】。';}
@@ -7277,11 +7282,10 @@ function snapshotMemDraft(){return{cm:formatCmPlain(memRuntime.draft.cm),stm:mem
 function syncDraftFromComputedState(nextState){memRuntime.currentState=nextState;memRuntime.draft={cm:nextState.cm||'',stm:(nextState.stm||[]).slice(),ltm:(nextState.ltm||[]).slice(),pm:(nextState.pm||[]).slice(),};memRuntime.dirtyDraft=false;memRuntime.clearedMaskKey='';}
 function getSessionPoolKey(ctx=null){const c=ctx||getActiveChatContext();if(!c)return'';if(memRuntime.activeSessionId&&c.momentId===memRuntime.activeMomentId)return`sid:${memRuntime.activeSessionId}`;if(c.sessionId)return`sid:${c.sessionId}`;const hit=state.sessions.find((s)=>s.momentId===c.momentId);if(hit&&hit.sessionId)return`sid:${hit.sessionId}`;return`mid:${c.momentId}`;}
 function persistCurrentSessionSnapshot(snap,msgId='',ctx=null){const key=getSessionPoolKey(ctx);if(!key)return;memZoneCfg.sessionsPool[key]={pm:memUniqueLines(snap.pm||[]),ltm:memUniqueLines(snap.ltm||[]),stm:memUniqueLines(snap.stm||[]),cm:formatCmPlain(snap.cm||''),lastAiMsgId:String(msgId||''),updatedAt:Date.now(),};scheduleSaveMemZoneCfg({poolOnly:true});pushMemBridgeConfig();updateMemFabPendingDot();}
-function buildArchiveInstructionIfNeeded(snap,includeFallbackList=false){const stm=memUniqueLines(snap.stm||[]);const ltm=memUniqueLines(snap.ltm||[]);const pm=memUniqueLines(snap.pm||[]);const N=Math.max(3,Number(memZoneCfg.shortThreshold)||10);const M=Math.max(3,Number(memZoneCfg.longThreshold)||10);const preset=getCurrentMemPreset();if(stm.length>=N){const nextIdx=ltm.length+1;const rawBody=String(preset.shortArchiveBody||DEFAULT_SHORT_ARCHIVE_BODY).trim();const fullRule=(rawBody.includes('仅输出这 1 条新归纳内容')?rawBody:`${rawBody}。${LOCKED_SHORT_ARCHIVE_TAIL}`).replace(/\{\{\s*nextIndex\s*\}\}/gi,String(nextIdx)).replace(/\{\{\s*N\s*\}\}/g,String(N));const lines=['＄【重要指令：短期记忆归档】',`＄检测到“短期记忆”已满 ${N} 条，请在本轮回复的 【记忆区】 中严格执行：`,'＄1. 【当前记忆】：正常输出本轮最新的 1 条当前记忆（单条无编号，无需原样复述旧记忆）。',`＄2. 【长期记忆】：将【短期记忆】中的前 ${N} 条（[1] 至 [${N}]）合并归纳为 1 条长期记忆：${fullRule}`,'＄3. 【短期记忆】：无需输出。',];if(includeFallbackList||true){const listPreview=stm.slice(0,N).map((item,idx)=>`[${idx+1}] ${item}`).join('\n');lines.push(`＄待归纳的短期记忆原文：\n${listPreview}`);}
-lines.push('＄【短期记忆归档指令结束】');return lines.join('\n');}
-if(memZoneCfg.enablePermanent&&ltm.length>=M){const nextIdx=pm.length+1;const rawBody=String(preset.longArchiveBody||DEFAULT_LONG_ARCHIVE_BODY).trim();const fullRule=(rawBody.includes('仅输出这 1 条新归纳内容')?rawBody:`${rawBody}。${LOCKED_LONG_ARCHIVE_TAIL}`).replace(/\{\{\s*nextIndex\s*\}\}/gi,String(nextIdx)).replace(/\{\{\s*M\s*\}\}/g,String(M));const lines=['＄【重要指令：长期记忆归档】',`＄检测到“长期记忆”已满 ${M} 条，请在本轮回复的 【记忆区】 中严格执行：`,'＄1. 【当前记忆】：正常输出本轮最新的 1 条当前记忆（单条无编号，无需原样复述旧记忆）。',`＄2. 【永久记忆】：将【长期记忆】中的前 ${M} 条（[1] 至 [${M}]）合并归纳为 1 条永久记忆：${fullRule}`,'＄3. 【长期记忆】【短期记忆】：无需输出。',];const listPreview=ltm.slice(0,M).map((item,idx)=>`[${idx+1}] ${item}`).join('\n');lines.push(`＄待归纳的长期记忆原文：\n${listPreview}`);lines.push('＄【长期记忆归档指令结束】');return lines.join('\n');}
+function buildArchiveInstructionIfNeeded(snap){const stm=memUniqueLines(snap.stm||[]);const ltm=memUniqueLines(snap.ltm||[]);const pm=memUniqueLines(snap.pm||[]);const N=Math.max(3,Number(memZoneCfg.shortThreshold)||10);const M=Math.max(3,Number(memZoneCfg.longThreshold)||10);const preset=getCurrentMemPreset();if(stm.length>=N){const nextIdx=ltm.length+1;const rawBody=String(preset.shortArchiveBody||DEFAULT_SHORT_ARCHIVE_BODY).trim();const fullRule=(rawBody.includes('仅输出这 1 条新归纳内容')?rawBody:`${rawBody}。${LOCKED_SHORT_ARCHIVE_TAIL}`).replace(/\{\{\s*nextIndex\s*\}\}/gi,String(nextIdx)).replace(/\{\{\s*N\s*\}\}/g,String(N));const lines=['＄【重要指令：短期记忆归档】',`＄检测到上一条助手回复的 【记忆区】 中【短期记忆】已满 ${N} 条，请在本轮回复的 【记忆区】 中严格执行：`,'＄1. 【当前记忆】：正常输出本轮最新的 1 条当前记忆（单条无编号，无需原样复述旧记忆）。',`＄2. 【长期记忆】：请直接读取上一条助手回复的 【记忆区】 中【短期记忆】的前 ${N} 条（[1] 至 [${N}]），合并归纳为 1 条长期记忆：${fullRule}`,'＄3. 【短期记忆】：无需输出。','＄【短期记忆归档指令结束】',];return lines.join('\n');}
+if(memZoneCfg.enablePermanent&&ltm.length>=M){const nextIdx=pm.length+1;const rawBody=String(preset.longArchiveBody||DEFAULT_LONG_ARCHIVE_BODY).trim();const fullRule=(rawBody.includes('仅输出这 1 条新归纳内容')?rawBody:`${rawBody}。${LOCKED_LONG_ARCHIVE_TAIL}`).replace(/\{\{\s*nextIndex\s*\}\}/gi,String(nextIdx)).replace(/\{\{\s*M\s*\}\}/g,String(M));const lines=['＄【重要指令：长期记忆归档】',`＄检测到上一条助手回复的 【记忆区】 中【长期记忆】已满 ${M} 条，请在本轮回复的 【记忆区】 中严格执行：`,'＄1. 【当前记忆】：正常输出本轮最新的 1 条当前记忆（单条无编号，无需原样复述旧记忆）。',`＄2. 【永久记忆】：请直接读取上一条助手回复的 【记忆区】 中【长期记忆】的前 ${M} 条（[1] 至 [${M}]），合并归纳为 1 条永久记忆：${fullRule}`,'＄3. 【长期记忆】【短期记忆】：无需输出。','＄【长期记忆归档指令结束】',];return lines.join('\n');}
 return'';}
-function pushMemBridgeConfig(){try{const ctx=getActiveChatContext();const mid=ctx?ctx.momentId:'';const mode=getEffectiveMemMode(mid);const pInfo=mid?memRuntime.personaRuleByMoment.get(mid):null;const snap=snapshotMemDraft();const cfg={enabled:Boolean(memZoneCfg.enabled&&ctx),mode,momentId:mid,sessionId:memRuntime.activeSessionId||(ctx&&ctx.sessionId)||'',personaRuleActive:Boolean(pInfo&&pInfo.active),outputDirective:(memZoneCfg.enabled&&mode==='memory')?buildMemOutputDirectiveText(null,mid):'',banDirective:(memZoneCfg.enabled&&mode==='memory')?buildMemBanDirectiveText(mid):'',archiveDirective:(memZoneCfg.enabled&&mode==='memory')?buildArchiveInstructionIfNeeded(snap,!memRuntime.currentState.latestRecord||!memRuntime.currentState.latestRecord.isConfirmed):'',};W.postMessage({type:BRIDGE_EVENT_TYPE,kind:'mem_sync_cfg',cfg},'*');}catch(_){}}
+function pushMemBridgeConfig(){try{const ctx=getActiveChatContext();const mid=ctx?ctx.momentId:'';const mode=getEffectiveMemMode(mid);const pInfo=mid?memRuntime.personaRuleByMoment.get(mid):null;const snap=snapshotMemDraft();const prevConfirmed=Boolean(memRuntime.currentState&&memRuntime.currentState.latestRecord&&memRuntime.currentState.latestRecord.isConfirmed);const cfg={enabled:Boolean(memZoneCfg.enabled&&ctx),mode,momentId:mid,sessionId:memRuntime.activeSessionId||(ctx&&ctx.sessionId)||'',personaRuleActive:Boolean(pInfo&&pInfo.active),outputDirective:(memZoneCfg.enabled&&mode==='memory')?buildMemOutputDirectiveText(null,mid):'',banDirective:(memZoneCfg.enabled&&mode==='memory')?buildMemBanDirectiveText(mid):'',archiveDirective:(memZoneCfg.enabled&&mode==='memory'&&prevConfirmed)?buildArchiveInstructionIfNeeded(snap):'',};W.postMessage({type:BRIDGE_EVENT_TYPE,kind:'mem_sync_cfg',cfg},'*');}catch(_){}}
 const qtState={model:'',memoryBoost:false,extraBudget:10000,showCapsule:true,instSearch:'',lastWrittenRawModel:'',lastWrittenBoost:'',lastWrittenBudget:'',lastVerified:null,nebulaTimer:0,nebulaHideTimer:0,nebulaPos:'bottom',nebulaHovered:false,nebulaDragging:false,nebulaActive:false,pendingWakeOnPanelClose:false,};function loadQtCapsulePref(){try{const v=W.localStorage.getItem(QT_CAPSULE_PREF_KEY);qtState.showCapsule=v==='0'?false:true;}catch(_){qtState.showCapsule=true;}}
 function setQtCapsulePref(flag){qtState.showCapsule=Boolean(flag);try{W.localStorage.setItem(QT_CAPSULE_PREF_KEY,qtState.showCapsule?'1':'0');}catch(_){}
 if(qtState.showCapsule){if(memRuntime.panelOpen)qtState.pendingWakeOnPanelClose=true;else wakeNebulaCapsule({slow:true});}else{qtState.pendingWakeOnPanelClose=false;updateQuickToolCapsuleUI();}}
@@ -7333,9 +7337,9 @@ pill.textContent=agg.pillText;}
 function syncModelAlertBubbleTopOffset(){const b=mmRuntime.alertEl;if(!b||!b.isConnected)return;const portal=document.getElementById('rbh-pv-portal');const roundEl=portal&&portal.querySelector('.rbh-round-bubble.show:not(.is-hiding)');if(roundEl){try{const rc=roundEl.getBoundingClientRect();if(rc.height>0&&rc.bottom>0){b.style.top=`${Math.ceil(rc.bottom+10)}px`;return;}}catch(_){}}
 b.style.top='';}
 function hideModelAlertBubble(){clearTimeout(mmRuntime.alertTimer);clearTimeout(mmRuntime.alertRemoveTimer);mmRuntime.alertTimer=0;mmRuntime.alertRemoveTimer=0;const b=mmRuntime.alertEl;mmRuntime.alertEl=null;if(b&&b.isConnected){b.classList.remove('show');setTimeout(()=>{try{b.remove();}catch(_){}},860);}}
-function showModelAlertBubble(opts={}){const{tone='blue',title='',chips=null,actionLabel='',onAction=null,duration=0,}=opts;if(!title)return;const portal=ensurePortal();clearTimeout(mmRuntime.alertTimer);clearTimeout(mmRuntime.alertRemoveTimer);portal.querySelectorAll('.rbh-mm-bubble').forEach((n)=>n.remove());const isExpanded=Array.isArray(chips)&&chips.length>0;const durMs=Number(duration)||(tone==='broken'?8800:(isExpanded?8800:(tone==='warn'?7400:5800)));const b=document.createElement('div');b.className=`rbh-mm-bubble${tone==='broken'?' is-broken':(tone==='warn'?' is-warn':'')}${isExpanded?' is-expanded':''}`;const starSvg='<svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0.8 L9.8 6.2 L15.2 8 L9.8 9.8 L8 15.2 L6.2 9.8 L0.8 8 L6.2 6.2 Z"/></svg>';const chipsHtml=isExpanded?`<div class="rbh-mm-bchips">${chips.map((c)=>`<span class="rbh-mm-bchip ${c.kind==='broken'?'is-broken':(c.kind==='warn'?'is-warn':'')}"><i></i>${escHtml(c.label)}</span>`).join('')}</div>`:'';b.innerHTML=`
+function showModelAlertBubble(opts={}){const{tone='blue',title='',chips=null,actionLabel='',onAction=null,duration=0,}=opts;if(!title)return;const portal=ensurePortal();clearTimeout(mmRuntime.alertTimer);clearTimeout(mmRuntime.alertRemoveTimer);portal.querySelectorAll('.rbh-mm-bubble').forEach((n)=>n.remove());const isExpanded=Array.isArray(chips)&&chips.length>0;const durMs=Number(duration)||(tone==='broken'?8800:(isExpanded?8800:(tone==='warn'?7400:5800)));const b=document.createElement('div');b.className=`rbh-mm-bubble${tone==='broken'?' is-broken':(tone==='warn'?' is-warn':'')}${isExpanded?' is-expanded':''}`;const chipsHtml=isExpanded?`<div class="rbh-mm-bchips">${chips.map((c)=>`<span class="rbh-mm-bchip ${c.kind==='broken'?'is-broken':(c.kind==='warn'?'is-warn':'')}"><i></i>${escHtml(c.label)}</span>`).join('')}</div>`:'';b.innerHTML=`
       <div class="rbh-mm-btop">
-        <span class="rbh-mm-bstar" aria-hidden="true">${starSvg}</span>
+        <span class="rbh-mm-bstar" aria-hidden="true">${ico('starBadge')}</span>
         <span class="rbh-mm-btitle" title="${escHtml(title)}">${escHtml(title)}</span>
         ${actionLabel&&typeof onAction==='function'?`<button type="button" class="rbh-mm-bact" data-mm-bact>${escHtml(actionLabel)}</button>`:''}
         <button type="button" class="rbh-mm-bclose" data-mm-bclose aria-label="关闭">×</button>
@@ -7484,14 +7488,22 @@ setMemFabBusy(true);try{const{ordered}=await fetchCurrentChatMessagesOrdered(ctx
 const parsedBefore=parseMemoryBlockFromText(rawAiText);const effClearedList=[];if(snap.pm.length===0&&(hasClearedMaskFlag(clearedMaskKey,'pm')||parsedBefore.archivedPm))effClearedList.push('pm');if(snap.ltm.length===0&&(hasClearedMaskFlag(clearedMaskKey,'ltm')||parsedBefore.archivedLtm))effClearedList.push('ltm');const effectiveClearedKey=effClearedList.join(',');const nextAiText=buildFullMemoryAiContent(rawAiText,snap,effectiveClearedKey,Boolean(memZoneCfg.enablePermanent));await apiEditSessionMessage(writeMsgId,nextAiText);if(writeMsgId===defaultLastAiId)lastAi.text=nextAiText;if(Array.isArray(lastAi.response_variants)){lastAi.response_variants.forEach((v)=>{const vid=String((v&&(v.message_id||v.response_id||v._id||v.id))||'');if(vid===writeMsgId)v.text=nextAiText;});}
 memRuntime.latestVariants=normalizeMessageVariants(lastAi);const parsedAfter=parseMemoryBlockFromText(nextAiText);const fullDisplayText=formatFullMemoryInner(snap,effectiveClearedKey,Boolean(memZoneCfg.enablePermanent||snap.pm.length>0||hasClearedMaskFlag(effectiveClearedKey,'pm')));memRuntime.freshUnwrittenMap.delete(writeMsgId);recordWrittenSnapshot(writeMsgId,rawAiText,fullDisplayText,parsedBefore);recordWrittenSnapshot(writeMsgId,nextAiText,fullDisplayText,parsedAfter);const confirmedRec={id:writeMsgId,rawText:nextAiText,parsed:parsedAfter,isConfirmed:true,isLastAiMessage:true};const{records,signature}=buildMemoryRecordsFromMessages(resolveEffectiveOrderedMessages(ordered,true));memRuntime.currentState={hasMemory:true,cm:snap.cm,stm:snap.stm,ltm:snap.ltm,pm:snap.pm,latestRecord:confirmedRec,needsWriteBack:false,signature,recordCount:records.length,};memRuntime.draft={cm:snap.cm,stm:snap.stm.slice(),ltm:snap.ltm.slice(),pm:snap.pm.slice()};memRuntime.dirtyDraft=false;memRuntime.clearedMaskKey='';memRuntime.statusText=resolveMemStatusTextWithFullHint(snap,`已写回最新回复（${formatCountSummaryLine(snap)}）`);persistCurrentSessionSnapshot(snap,writeMsgId,ctx);updatePendingIndicators();schedulePurifyBurst();if(memRuntime.panelOpen)renderMemPortalFabAndPanel();addDiagLog('info',`记忆区已写回完整四级结构：${formatCountSummaryLine(snap)}`);return{ok:true,msgId:writeMsgId};}catch(err){const reason=String(err&&err.message?err.message:err);memRuntime.statusText=`写回失败：${reason}`;addDiagLog('warn','记忆区写回失败',reason);return{ok:false,reason};}finally{setMemFabBusy(false);}}
 async function memZoneHandleBeforeSendGate(req){const reqId=req&&req.reqId;const replyGate=(tail,hadOut,hadArc)=>{try{W.postMessage({type:BRIDGE_EVENT_TYPE,kind:'chat_before_send_ok',reqId,tail:tail||'',hadOut:Boolean(hadOut),hadArc:Boolean(hadArc)},'*');}catch(_){}};try{const ctx=getActiveChatContext();if(!ctx||!memZoneCfg.enabled||getEffectiveMemMode(ctx.momentId)!=='memory'){replyGate('',false,false);return;}
-memRuntime.beforeSendInFlight=true;hideMemCountdownBubble();const reqSid=String((req&&req.sessionId)||'').trim();const isBlankNewSend=Boolean(!reqSid&&(memRuntime.isNewBlankSession||memRuntime.activeSessionId||memRuntime.currentState.hasMemory||memRuntime.lastOrderedMessages.length>0));const isSwitchedSidSend=Boolean(reqSid&&memRuntime.activeSessionId&&reqSid!==memRuntime.activeSessionId);if(isBlankNewSend||isSwitchedSidSend){if(memRuntime.activeSessionId&&memRuntime.activeSessionId!==reqSid){memRuntime.lastClearedSessionId=memRuntime.activeSessionId;}
+memRuntime.beforeSendInFlight=true;hideMemCountdownBubble();const reqSid=String((req&&req.sessionId)||'').trim();const isRetalkReq=Boolean(req&&req.isRetalk);const mid=ctx.momentId;const pInfo=memRuntime.personaRuleByMoment.get(mid);if(isRetalkReq){let hadOut=false;let hadArc=false;try{const fetched=await fetchCurrentChatMessagesOrdered(ctx,reqSid||memRuntime.activeSessionId||'');const ordered=(fetched&&Array.isArray(fetched.ordered))?fetched.ordered:memRuntime.lastOrderedMessages.slice();if(fetched&&fetched.sessionId){memRuntime.activeSessionId=fetched.sessionId;memRuntime.isNewBlankSession=false;}
+if(ordered.length)memRuntime.lastOrderedMessages=ordered.slice();let lastUserIdx=-1;for(let i=ordered.length-1;i>=0;i--){if(ordered[i]&&ordered[i].role==='user'&&getMsgIdField(ordered[i])){lastUserIdx=i;break;}}
+if(lastUserIdx>=0){const lastUser=ordered[lastUserIdx];const lastUserId=getMsgIdField(lastUser);const rawUserText=String(lastUser.text||'');const stripped=stripInjectedUserTail(rawUserText);const baseUserText=stripped!==null?stripped:rawUserText;if(baseUserText.trim()){const priorMsgs=ordered.slice(0,lastUserIdx);const{records:priorRecords}=buildMemoryRecordsFromMessages(priorMsgs);const N=Math.max(3,Number(memZoneCfg.shortThreshold)||10);const M=Math.max(3,Number(memZoneCfg.longThreshold)||10);const priorState=computeStateFromRecords(priorRecords,N,M,Boolean(memZoneCfg.enablePermanent));let retalkTail='';if(!(pInfo&&pInfo.active)&&baseUserText.indexOf('【记忆区】')===-1){const outDir=buildMemOutputDirectiveText(null,mid);const banDir=buildMemBanDirectiveText(mid);if(outDir){retalkTail+='\n\n＄【记忆区输出指令】\n'+outDir;if(banDir)retalkTail+='\n'+banDir;hadOut=true;}}
+const candidateArc=priorState.hasMemory?buildArchiveInstructionIfNeeded(priorState):'';if(candidateArc&&baseUserText.indexOf('＄【重要指令：')===-1){let priorConfirmed=Boolean(priorState.latestRecord&&priorState.latestRecord.isConfirmed);if(!priorConfirmed&&priorState.latestRecord&&priorState.latestRecord.id){try{const patchTxt=buildFullMemoryAiContent(priorState.latestRecord.rawText,priorState,'',Boolean(memZoneCfg.enablePermanent));await apiEditSessionMessage(priorState.latestRecord.id,patchTxt);priorConfirmed=true;addDiagLog('info','记忆区：重说前已补写上一轮AI回复完整记忆区');}catch(ePrior){addDiagLog('warn','记忆区：重说前补写上一轮AI回复失败，跳过本轮归档防撞审核',String(ePrior&&ePrior.message?ePrior.message:ePrior));}}
+if(priorConfirmed){retalkTail+='\n\n'+candidateArc;hadArc=true;}}
+if(retalkTail){const nextUserText=baseUserText+retalkTail;if(rawUserText!==nextUserText){await apiEditSessionMessage(lastUserId,nextUserText);lastUser.text=nextUserText;}
+memRuntime.lastInjectedMeta={momentId:mid,sessionId:reqSid||memRuntime.activeSessionId||'',origQuery:baseUserText,hadOutput:hadOut,hadArchive:hadArc,isRetalk:true,ts:Date.now(),};addDiagLog('info','记忆区：重说前已为数据库用户消息临时补挂干净指令',`hadOut=${hadOut} | hadArc=${hadArc}`);}else if(stripped!==null&&stripped.length>0&&rawUserText!==stripped){await apiEditSessionMessage(lastUserId,stripped);lastUser.text=stripped;}}}}catch(retalkErr){addDiagLog('warn','记忆区：重说发前补挂指令异常',String(retalkErr&&retalkErr.message?retalkErr.message:retalkErr));}
+replyGate('',hadOut,hadArc);return;}
+const isBlankNewSend=Boolean(!reqSid&&(memRuntime.isNewBlankSession||memRuntime.activeSessionId||memRuntime.currentState.hasMemory||memRuntime.lastOrderedMessages.length>0));const isSwitchedSidSend=Boolean(reqSid&&memRuntime.activeSessionId&&reqSid!==memRuntime.activeSessionId);if(isBlankNewSend||isSwitchedSidSend){if(memRuntime.activeSessionId&&memRuntime.activeSessionId!==reqSid){memRuntime.lastClearedSessionId=memRuntime.activeSessionId;}
 memRuntime.activeSessionId=reqSid;resetMemSessionCaches();if(!reqSid){memRuntime.isNewBlankSession=true;memRuntime.statusText='新对话首轮发送中，等待 AI 输出【记忆区】...';}
 pushMemBridgeConfig();updatePendingIndicators();if(memRuntime.panelOpen)renderMemPortalFabAndPanel();addDiagLog('info',isBlankNewSend?'记忆区：检测到新对话首条消息，已自动清空旧记忆池':'记忆区：检测到切换会话，已重置记忆池');}else if(reqSid&&!memRuntime.activeSessionId){memRuntime.activeSessionId=reqSid;memRuntime.isNewBlankSession=false;}
 if(memRuntime.latestVariants.length>1&&memRuntime.lastOrderedMessages.length){const displayed=detectDisplayedVariantFromDom(memRuntime.latestVariants);if(displayed&&displayed.id!==memRuntime.activeVariantId){applyComputedStateAndRefreshUi(memRuntime.lastOrderedMessages,ctx,{forceResetDirty:true,allowCountdownPop:false,preferDomVariant:true});}}
 if(memRuntime.lastOrderedMessages.length){const latestUser=[...memRuntime.lastOrderedMessages].reverse().find((m)=>m&&m.role==='user'&&getMsgIdField(m));if(latestUser){const fallbackClean=stripInjectedUserTail(latestUser.text||'');if(fallbackClean!==null&&fallbackClean.length>0){try{await apiEditSessionMessage(getMsgIdField(latestUser),fallbackClean);latestUser.text=fallbackClean;addDiagLog('info','记忆区：发前兜底已补清上轮用户消息末尾指令');}catch(_){}}}}
-const needsFlush=Boolean((memZoneCfg.autoWrite&&memRuntime.currentState.needsWriteBack)||memRuntime.dirtyDraft);let writeOk=Boolean(memRuntime.currentState.latestRecord&&memRuntime.currentState.latestRecord.isConfirmed);if(needsFlush&&memRuntime.currentState.latestRecord){const res=await writeFullMemoryToLatestAiRow(memRuntime.currentState.latestRecord,snapshotMemDraft());writeOk=Boolean(res&&res.ok);}
-const mid=ctx.momentId;const pInfo=memRuntime.personaRuleByMoment.get(mid);const queryStr=String((req&&req.query)||'');let tail='';let hadOut=false;let hadArc=false;if(!(pInfo&&pInfo.active)&&queryStr.indexOf('【记忆区】')=== -1){const outDir=buildMemOutputDirectiveText(null,mid);const banDir=buildMemBanDirectiveText(mid);if(outDir){tail+='\n\n＄【记忆区输出指令】\n'+outDir;if(banDir)tail+='\n'+banDir;hadOut=true;}}
-const arcDir=buildArchiveInstructionIfNeeded(snapshotMemDraft(),!writeOk);if(arcDir&&queryStr.indexOf('＄【重要指令：')=== -1){tail+='\n\n'+arcDir;hadArc=true;}
+const snapBefore=snapshotMemDraft();const needsArchiveNow=Boolean(buildArchiveInstructionIfNeeded(snapBefore));let writeOk=Boolean(memRuntime.currentState.latestRecord&&memRuntime.currentState.latestRecord.isConfirmed);const needsFlush=Boolean((memZoneCfg.autoWrite&&memRuntime.currentState.needsWriteBack)||memRuntime.dirtyDraft||(needsArchiveNow&&!writeOk));if(needsFlush&&memRuntime.currentState.latestRecord){const res=await writeFullMemoryToLatestAiRow(memRuntime.currentState.latestRecord,snapBefore);writeOk=Boolean(res&&res.ok);}
+const queryStr=String((req&&req.query)||'');let tail='';let hadOut=false;let hadArc=false;if(!(pInfo&&pInfo.active)&&queryStr.indexOf('【记忆区】')===-1){const outDir=buildMemOutputDirectiveText(null,mid);const banDir=buildMemBanDirectiveText(mid);if(outDir){tail+='\n\n＄【记忆区输出指令】\n'+outDir;if(banDir)tail+='\n'+banDir;hadOut=true;}}
+const arcDir=buildArchiveInstructionIfNeeded(snapshotMemDraft());if(arcDir&&queryStr.indexOf('＄【重要指令：')===-1){if(writeOk){tail+='\n\n'+arcDir;hadArc=true;}else{addDiagLog('warn','记忆区：满条归档前上文写回未成功，本轮已跳过归档指令（防撞审核），下轮自动补归档');showMemPortalToast('上文记忆暂未落库，本轮先正常对话，下轮自动补归档','warn');}}
 replyGate(tail,hadOut,hadArc);}catch(_){replyGate('',false,false);}finally{memRuntime.beforeSendInFlight=false;}}
 function stripInjectedUserTail(userText){const s=String(userText||'');const idx1=s.indexOf('＄【记忆区输出指令】');const idx2=s.indexOf('＄【重要指令：');let cut=-1;if(idx1>=0)cut=idx1;if(idx2>=0&&(cut<0||idx2<cut))cut=idx2;if(cut<0)return null;return s.slice(0,cut).replace(/\s+$/,'');}
 function memZoneOnChatStarted(meta={}){const metaSid=String((meta&&meta.sessionId)||'').trim();const isRetalkStart=Boolean(meta&&meta.isRetalk);const activeStartCtx=getActiveChatContext();const activeStartMid=String((meta&&meta.momentId)||(activeStartCtx&&activeStartCtx.momentId)||'').trim();if(!isRetalkStart&&activeStartMid&&memRuntime.askCardMode==='entry'&&memRuntime.askCardMomentId===activeStartMid){hideMemCardAskBubble();if(!memZoneCfg.cardMemTypeByMoment[activeStartMid]){memZoneCfg.cardMemTypeByMoment[activeStartMid]='unsure';if(!memZoneCfg.presetByMoment[activeStartMid])memZoneCfg.presetByMoment[activeStartMid]='new_mem';scheduleSaveMemZoneCfg();pushMemBridgeConfig();}}else if(memRuntime.askCardMode){hideMemCardAskBubble();}
@@ -7502,7 +7514,8 @@ setMemFabBusy(true);memRuntime.streamSafetyTimer=setTimeout(()=>{memRuntime.stre
 function memZoneOnChatInjected(meta){memRuntime.lastInjectedMeta=meta?{...meta,ts:Date.now()}:null;}
 function memZoneOnChatWithdrawStarted(){clearMemScheduledTimers();hideMemCountdownBubble();memRuntime.dirtyDraft=false;memRuntime.lastShownPopSig='';memRuntime.lastObservedLatestDomSig='';}
 function memZoneOnChatWithdrawn(){clearMemScheduledTimers();hideMemCountdownBubble();memRuntime.dirtyDraft=false;memRuntime.lastShownPopSig='';memRuntime.lastObservedLatestDomSig='';const ctx=getActiveChatContext();if(!ctx||!memZoneCfg.enabled||getEffectiveMemMode(ctx.momentId)!=='memory')return;const runWithdrawSync=async()=>{if(memRuntime.isStreaming||memRuntime.busy)return;await hydrateCurrentChatMemoryState(ctx,{forceResetDirty:true,allowCountdownPop:false,skipPersonaCheck:true});addDiagLog('info','记忆区：检测到撤回，已实时同步回退记忆池');};memRuntime.withdrawTimers.push(setTimeout(()=>void runWithdrawSync(),180));memRuntime.withdrawTimers.push(setTimeout(()=>void runWithdrawSync(),700));}
-async function memZoneOnChatSettled(meta={}){clearTimeout(memRuntime.streamSafetyTimer);memRuntime.streamSafetyTimer=0;memRuntime.isStreaming=false;if(meta&&meta.failed){memRuntime.settleInFlight=false;setMemFabBusy(false);addDiagLog('warn','记忆区：本轮发消息请求未成功，已解除流式等待态');schedulePurifyRubiiBubbles(200);return;}
+async function memZoneOnChatSettled(meta={}){clearTimeout(memRuntime.streamSafetyTimer);memRuntime.streamSafetyTimer=0;memRuntime.isStreaming=false;if(meta&&meta.failed){memRuntime.settleInFlight=false;setMemFabBusy(false);addDiagLog('warn','记忆区：本轮发消息请求未成功，已解除流式等待态');const failCtx=getActiveChatContext();if(failCtx&&memZoneCfg.enabled&&getEffectiveMemMode(failCtx.momentId)==='memory'&&memRuntime.lastInjectedMeta&&(Date.now()-memRuntime.lastInjectedMeta.ts)<90000){const failSid=String((meta&&meta.sessionId)||failCtx.sessionId||memRuntime.activeSessionId||'').trim();void(async()=>{try{const fRes=await fetchCurrentChatMessagesOrdered(failCtx,failSid);const fOrd=(fRes&&Array.isArray(fRes.ordered))?fRes.ordered:[];const fLastU=[...fOrd].reverse().find((m)=>m&&m.role==='user'&&getMsgIdField(m));if(fLastU){const fClean=stripInjectedUserTail(fLastU.text||'');if(fClean!==null&&fClean.length>0){await apiEditSessionMessage(getMsgIdField(fLastU),fClean);fLastU.text=fClean;addDiagLog('info','记忆区：请求失败后已自动擦除用户消息末尾残留指令');}}}catch(_){}})();}
+schedulePurifyRubiiBubbles(200);return;}
 const ctx=getActiveChatContext();if(!ctx||!memZoneCfg.enabled){memRuntime.settleInFlight=false;setMemFabBusy(false);schedulePurifyRubiiBubbles(200);return;}
 if(getEffectiveMemMode(ctx.momentId)!=='memory'){memRuntime.settleInFlight=false;setMemFabBusy(false);schedulePurifyRubiiBubbles(250);return;}
 const myEpoch=memRuntime.streamEpoch;const isRetalk=Boolean(meta&&meta.isRetalk);const preId=memRuntime.preTurnLastAiId||'';const preBlockNorm=memRuntime.preTurnLastAiBlockNorm||'';const wasNewBlank=Boolean(memRuntime.isNewBlankSession);const clearedSidGuard=wasNewBlank?String(memRuntime.lastClearedSessionId||''):'';let sidHint=String((meta&&meta.sessionId)||ctx.sessionId||(wasNewBlank?'':memRuntime.activeSessionId)||'').trim();if(clearedSidGuard&&sidHint===clearedSidGuard)sidHint='';if(sidHint){memRuntime.activeSessionId=sidHint;memRuntime.isNewBlankSession=false;}
@@ -7511,7 +7524,7 @@ let fetched=null;try{fetched=await fetchCurrentChatMessagesOrdered(liveCtxNow,si
 continue;}
 if(memRuntime.isStreaming||memRuntime.streamEpoch!==myEpoch)return;if(clearedSidGuard&&fetched&&fetched.sessionId===clearedSidGuard){if(!isLastStep)continue;addDiagLog('warn','记忆区：新对话落地仍读到旧会话编号，已拦截防串入');break;}
 const ordered=(fetched&&Array.isArray(fetched.ordered))?fetched.ordered:[];if(fetched&&fetched.sessionId){memRuntime.activeSessionId=fetched.sessionId;memRuntime.isNewBlankSession=false;if(!sidHint)sidHint=fetched.sessionId;}
-if(!ordered.length)continue;memRuntime.lastOrderedMessages=ordered.slice();if(!userTailCleaned&&!isRetalk){const lastUser=[...ordered].reverse().find((m)=>m&&m.role==='user'&&getMsgIdField(m));if(lastUser){const cleanedUser=stripInjectedUserTail(lastUser.text||'');if(cleanedUser!==null&&cleanedUser.length>0){userTailCleaned=true;try{await apiEditSessionMessage(getMsgIdField(lastUser),cleanedUser);lastUser.text=cleanedUser;addDiagLog('info','记忆区：已清理本轮用户消息末尾指令');}catch(cleanErr){addDiagLog('warn','记忆区：清理用户指令尾巴失败',String(cleanErr&&cleanErr.message?cleanErr.message:cleanErr));}}}}
+if(!ordered.length)continue;memRuntime.lastOrderedMessages=ordered.slice();if(!userTailCleaned){const lastUser=[...ordered].reverse().find((m)=>m&&m.role==='user'&&getMsgIdField(m));if(lastUser){const cleanedUser=stripInjectedUserTail(lastUser.text||'');if(cleanedUser!==null&&cleanedUser.length>0){userTailCleaned=true;try{await apiEditSessionMessage(getMsgIdField(lastUser),cleanedUser);lastUser.text=cleanedUser;addDiagLog('info',isRetalk?'记忆区：重说完成后已清理用户消息临时指令':'记忆区：已清理本轮用户消息末尾指令');}catch(cleanErr){addDiagLog('warn','记忆区：清理用户指令尾巴失败',String(cleanErr&&cleanErr.message?cleanErr.message:cleanErr));}}}}
 if(memRuntime.isStreaming||memRuntime.streamEpoch!==myEpoch)return;const effPreview=resolveEffectiveOrderedMessages(ordered,true);const aiMsgs=effPreview.filter((m)=>m&&m.role!=='user'&&getMsgIdField(m));const lastAiPreview=aiMsgs.length?aiMsgs[aiMsgs.length-1]:null;const lastAiId=lastAiPreview?getMsgIdField(lastAiPreview):'';const lastAiParsed=lastAiPreview?parseMemoryBlockFromText(String(lastAiPreview.text||'')):{found:false};const lastAiBlockRaw=(lastAiParsed&&lastAiParsed.loc&&lastAiParsed.loc.rawBlock)?lastAiParsed.loc.rawBlock:String((lastAiPreview&&lastAiPreview.text)||'');const lastAiBlockNorm=memNormKey(lastAiBlockRaw);const isNewFloor=Boolean(lastAiId&&(!preId||lastAiId!==preId||(isRetalk&&lastAiBlockNorm&&lastAiBlockNorm!==preBlockNorm)));if(!isNewFloor&&!isLastStep)continue;if(isNewFloor&&!lastAiParsed.found&&!isLastStep)continue;if(isNewFloor&&lastAiParsed.found&&lastAiBlockNorm){const saved=memRuntime.writtenRecordMap.get(lastAiId);if(!(saved&&saved.normBlockText===lastAiBlockNorm)){memRuntime.freshUnwrittenMap.set(lastAiId,lastAiBlockNorm);}}
 const{computed,lastAi,popResult}=applyComputedStateAndRefreshUi(ordered,ctx,{forceResetDirty:true,allowCountdownPop:true,preferDomVariant:true,requireLastAiHasMem:true,});const finalAiId=lastAi?getMsgIdField(lastAi):'';const gotLatestMem=Boolean(isNewFloor&&computed.latestRecord&&computed.latestRecord.id===finalAiId);if(gotLatestMem){settledDone=true;if(!isRetalk)maybeTriggerRound1CardAsk(ctx.momentId);const popLabelMap={shown:'悬浮面板已弹出',panel_open:'记忆面板已展开（跳过悬浮气泡）',dup_sig:'本轮已弹过（跳过重复）',already_written:'判定已写回（跳过弹窗）',no_cm:'当前记忆为空（跳过弹窗）',not_last_ai:'最新回复无记忆块',no_mem:'无记忆块',};addDiagLog('info',`记忆区：第${stepIdx+1}次落地捕获成功 → ${popLabelMap[popResult]||popResult}`,`msg=${finalAiId.slice(-6)} | isRetalk=${isRetalk} | needsWB=${computed.needsWriteBack}`);break;}
 if(isLastStep){addDiagLog('warn',`记忆区：4次落地检查未弹出悬浮面板`,`isNewFloor=${isNewFloor} | foundMem=${Boolean(lastAiParsed.found)} | popResult=${popResult} | preId=${preId.slice(-6)} | curId=${finalAiId.slice(-6)}`);if(memRuntime.lastInjectedMeta&&(Date.now()-memRuntime.lastInjectedMeta.ts)<90000){showMemPortalToast('本轮 AI 未输出标准【记忆区】，已保留上轮记忆','warn');}
@@ -7901,8 +7914,7 @@ return{r:22,g:23,b:27,a:1};}
 function ensureLegibleOnSurface(fg,surfaceRgb,minRatio,isDarkSurface){const base=fg||(isDarkSurface?{r:242,g:244,b:248,a:1}:{r:46,g:40,b:38,a:1});const opaque={r:base.r,g:base.g,b:base.b,a:1};if(wcagContrastRatio(opaque,surfaceRgb)>=minRatio)return rgbaCss(opaque);const target=isDarkSurface?{r:255,g:255,b:255}:{r:28,g:24,b:22};for(let step=1;step<=10;step++){const t=step/10;const cand={r:Math.round(opaque.r+(target.r-opaque.r)*t),g:Math.round(opaque.g+(target.g-opaque.g)*t),b:Math.round(opaque.b+(target.b-opaque.b)*t),a:1,};if(wcagContrastRatio(cand,surfaceRgb)>=minRatio)return rgbaCss(cand);}
 return isDarkSurface?'#F4F6FA':'#26211F';}
 function deriveDarkGlassFromHue(seedRgba,backdropRgb){const base=seedRgba||{r:164,g:184,b:208};return{r:Math.max(16,Math.min(180,Math.round(base.r*0.45+backdropRgb.r*0.35))),g:Math.max(16,Math.min(180,Math.round(base.g*0.45+backdropRgb.g*0.35))),b:Math.max(16,Math.min(190,Math.round(base.b*0.45+backdropRgb.b*0.35))),a:0.18,};}
-function buildCardThemeObject(raw,chatBackdropRgb){if(!raw)return null;const summaryMode=raw.summaryMode||(raw.summaryOwnCard?'summary-card':'box');const bgImg=raw.bgImage&&/gradient/i.test(raw.bgImage)?raw.bgImage:'';const bgRgba=raw.bgRgba||extractFirstColorFromGradient(bgImg);const borderRgba=raw.borderRgba;const sumBgImg=raw.sumBgImage&&/gradient/i.test(raw.sumBgImage)?raw.sumBgImage:'';const sumBgRgba=raw.sumBgRgba||extractFirstColorFromGradient(sumBgImg);const sumBorderRgba=raw.sumBorderRgba;const accentSeed=raw.accentRgba||(raw.ornColor&&colorSaturation(raw.ornColor)>=0.12?raw.ornColor:null)||(raw.lineColor&&colorSaturation(raw.lineColor)>=0.12?raw.lineColor:null)||(sumBorderRgba&&colorSaturation(sumBorderRgba)>=0.12?sumBorderRgba:null)||(borderRgba&&colorSaturation(borderRgba)>=0.12?borderRgba:null)||raw.titleRgba||sumBgRgba||bgRgba;if(summaryMode==='box'&&!bgRgba&&!bgImg&&!borderRgba&&!accentSeed)return null;const isSummaryCard=summaryMode==='summary-card';const isFrameless=summaryMode==='frameless';const isUnderline=summaryMode==='underline';const isCentered=Boolean(raw.isCentered);const hidePlus=Boolean(isCentered||isFrameless||isUnderline||raw.hidePlus);let panelBgCss='';let panelSurfaceRgb=null;const forceFrostedGlass=Boolean(raw.frostedGlass);if(bgImg&&!forceFrostedGlass){panelBgCss=bgImg;panelSurfaceRgb=compositeRgbOver(bgRgba||{r:24,g:20,b:22,a:0.55},chatBackdropRgb);}else if(bgRgba&&bgRgba.a>=0.08){const capped=forceFrostedGlass?{...bgRgba,a:Math.min(0.24,Math.max(0.13,bgRgba.a))}
-:{...bgRgba,a:Math.min(0.46,bgRgba.a)};panelBgCss=rgbaCss(capped);panelSurfaceRgb=compositeRgbOver(capped,chatBackdropRgb);}else if(bgRgba&&bgRgba.a>0){const glass={r:Math.round(chatBackdropRgb.r*0.35+bgRgba.r*0.45),g:Math.round(chatBackdropRgb.g*0.35+bgRgba.g*0.45),b:Math.round(chatBackdropRgb.b*0.35+bgRgba.b*0.45),a:0.16,};panelBgCss=rgbaCss(glass);panelSurfaceRgb=compositeRgbOver(glass,chatBackdropRgb);}else if(sumBgRgba){const derivedPanel={r:Math.max(12,Math.round(sumBgRgba.r*0.72)),g:Math.max(12,Math.round(sumBgRgba.g*0.72)),b:Math.max(12,Math.round(sumBgRgba.b*0.72)),a:Math.min(0.32,Math.max(0.16,sumBgRgba.a*0.45)),};panelBgCss=rgbaCss(derivedPanel);panelSurfaceRgb=compositeRgbOver(derivedPanel,chatBackdropRgb);}else{const derived=deriveDarkGlassFromHue(accentSeed,chatBackdropRgb);panelBgCss=rgbaCss(derived);panelSurfaceRgb=compositeRgbOver(derived,chatBackdropRgb);}
+function buildCardThemeObject(raw,chatBackdropRgb){if(!raw)return null;const summaryMode=raw.summaryMode||(raw.summaryOwnCard?'summary-card':'box');const bgImg=raw.bgImage&&/gradient/i.test(raw.bgImage)?raw.bgImage:'';const bgRgba=raw.bgRgba||extractFirstColorFromGradient(bgImg);const borderRgba=raw.borderRgba;const sumBgImg=raw.sumBgImage&&/gradient/i.test(raw.sumBgImage)?raw.sumBgImage:'';const sumBgRgba=raw.sumBgRgba||extractFirstColorFromGradient(sumBgImg);const sumBorderRgba=raw.sumBorderRgba;const accentSeed=raw.accentRgba||(raw.ornColor&&colorSaturation(raw.ornColor)>=0.12?raw.ornColor:null)||(raw.lineColor&&colorSaturation(raw.lineColor)>=0.12?raw.lineColor:null)||(sumBorderRgba&&colorSaturation(sumBorderRgba)>=0.12?sumBorderRgba:null)||(borderRgba&&colorSaturation(borderRgba)>=0.12?borderRgba:null)||raw.titleRgba||sumBgRgba||bgRgba;if(summaryMode==='box'&&!bgRgba&&!bgImg&&!borderRgba&&!accentSeed)return null;const isSummaryCard=summaryMode==='summary-card';const isFrameless=summaryMode==='frameless';const isUnderline=summaryMode==='underline';const isCentered=Boolean(raw.isCentered);const hidePlus=Boolean(isCentered||isFrameless||isUnderline||raw.hidePlus);let panelBgCss='';let panelSurfaceRgb=null;const forceFrostedGlass=Boolean(raw.frostedGlass);if(bgImg&&!forceFrostedGlass){panelBgCss=bgImg;panelSurfaceRgb=compositeRgbOver(bgRgba||{r:24,g:20,b:22,a:0.55},chatBackdropRgb);}else if(bgRgba&&bgRgba.a>=0.08){const capped=forceFrostedGlass?{...bgRgba,a:Math.min(0.24,Math.max(0.13,bgRgba.a))}:{...bgRgba,a:Math.min(0.46,bgRgba.a)};panelBgCss=rgbaCss(capped);panelSurfaceRgb=compositeRgbOver(capped,chatBackdropRgb);}else if(bgRgba&&bgRgba.a>0){const glass={r:Math.round(chatBackdropRgb.r*0.35+bgRgba.r*0.45),g:Math.round(chatBackdropRgb.g*0.35+bgRgba.g*0.45),b:Math.round(chatBackdropRgb.b*0.35+bgRgba.b*0.45),a:0.16,};panelBgCss=rgbaCss(glass);panelSurfaceRgb=compositeRgbOver(glass,chatBackdropRgb);}else if(sumBgRgba){const derivedPanel={r:Math.max(12,Math.round(sumBgRgba.r*0.72)),g:Math.max(12,Math.round(sumBgRgba.g*0.72)),b:Math.max(12,Math.round(sumBgRgba.b*0.72)),a:Math.min(0.32,Math.max(0.16,sumBgRgba.a*0.45)),};panelBgCss=rgbaCss(derivedPanel);panelSurfaceRgb=compositeRgbOver(derivedPanel,chatBackdropRgb);}else{const derived=deriveDarkGlassFromHue(accentSeed,chatBackdropRgb);panelBgCss=rgbaCss(derived);panelSurfaceRgb=compositeRgbOver(derived,chatBackdropRgb);}
 const isDarkSurface=srgbRelLum(panelSurfaceRgb)<0.38;const borderW=Math.max(1,Math.min(2,Math.round(Number(raw.borderWidth)||1)));const useBorderRgba=borderRgba||sumBorderRgba||raw.lineColor||raw.ornColor;const borderCol=useBorderRgba?rgbaCss(useBorderRgba,Math.max(0.26,Math.min(0.84,useBorderRgba.a>=0.95?0.52:useBorderRgba.a))):rgbaCss(accentSeed||(isDarkSurface?{r:216,g:226,b:238}:{r:120,g:135,b:155}),0.34);const borderCss=`${borderW}px solid ${borderCol}`;const radNum=Number.isFinite(raw.radiusPx)?Math.max(4,Math.min(16,Math.round(raw.radiusPx))):(isUnderline?6:8);const radiusCss=`${radNum}px`;const sumSurfaceRgb=(isFrameless||isUnderline)?chatBackdropRgb:((isSummaryCard&&(sumBgRgba||sumBgImg))?compositeRgbOver(sumBgRgba||panelSurfaceRgb,chatBackdropRgb):panelSurfaceRgb);const isDarkSumSurface=srgbRelLum(sumSurfaceRgb)<0.38;const sumBgCss=isSummaryCard?(sumBgImg||(sumBgRgba?rgbaCss(sumBgRgba):panelBgCss)):((isFrameless||isUnderline)?'transparent':(raw.sumDistinctBg?(sumBgImg||rgbaCss(sumBgRgba)):'transparent'));const sumBorderW=Math.max(1,Math.min(2,Math.round(Number(raw.sumBorderWidth)||borderW)));const sumBorderCss=isSummaryCard?`${sumBorderW}px solid ${sumBorderRgba?rgbaCss(sumBorderRgba,Math.max(0.30,Math.min(0.92,sumBorderRgba.a))):borderCol}`:'none';const sumBorderBotCss=isUnderline?`${sumBorderW}px solid ${sumBorderRgba?rgbaCss(sumBorderRgba,Math.max(0.24,Math.min(0.85,sumBorderRgba.a))):borderCol}`:'none';const sumRadNum=Number.isFinite(raw.sumRadiusPx)?Math.max(4,Math.min(16,Math.round(raw.sumRadiusPx))):radNum;const sumRadiusCss=isSummaryCard?`${sumRadNum}px`:radiusCss;const sumShadowCss=(isSummaryCard&&raw.sumBoxShadow&&raw.sumBoxShadow!=='none'&&raw.sumBoxShadow.length<=120)?raw.sumBoxShadow:'none';const padV=Number.isFinite(raw.sumPadV)?Math.max(6,Math.min(14,Math.round(raw.sumPadV))):(isSummaryCard?10:8);const padH=Number.isFinite(raw.sumPadH)?Math.max(10,Math.min(18,Math.round(raw.sumPadH))):12;const sumPadCss=`${padV}px ${padH}px`;const sumSizeNum=Number.isFinite(raw.sumFontSize)?Math.max(11.5,Math.min(16,Number(raw.sumFontSize))):12.5;const sumSizeCss=`${Number(sumSizeNum.toFixed(1))}px`;const sumFontCss=(raw.sumFontFamily&&raw.sumFontFamily.length<=140)?raw.sumFontFamily:'inherit';const sumWeightCss=raw.sumFontWeight?String(raw.sumFontWeight):'700';const sumStyleCss=raw.sumFontStyle==='italic'?'italic':'normal';const sumLsCss=(raw.sumLetterSpacing&&raw.sumLetterSpacing!=='normal'&&raw.sumLetterSpacing.length<=24)?raw.sumLetterSpacing:(isCentered?'0.08em':'0.02em');const titleSeed=(raw.titleRgba&&colorSaturation(raw.titleRgba)>=0.08)?raw.titleRgba:((accentSeed&&colorSaturation(accentSeed)>=0.14&&raw.preferAccentTitle)?accentSeed:(raw.titleRgba||accentSeed));const titleColor=ensureLegibleOnSurface(titleSeed,sumSurfaceRgb,isFrameless?3.2:3.8,isDarkSumSurface);const accentColor=ensureLegibleOnSurface(accentSeed||raw.titleRgba,panelSurfaceRgb,3.6,isDarkSurface);const textColor=ensureLegibleOnSurface(raw.bodyRgba,panelSurfaceRgb,4.5,isDarkSurface);const mutedBase=parseCssRgbaStr(textColor,0.2)||(isDarkSurface?{r:235,g:238,b:245}:{r:60,g:56,b:54});const mutedColor=rgbaCss(mutedBase,0.70);let subBgCss='';let subBorderCss='';if(raw.subBgRgba||raw.subBorderRgba){subBgCss=raw.subBgRgba?rgbaCss(raw.subBgRgba):(isDarkSurface?'rgba(255, 255, 255, 0.06)':'rgba(0, 0, 0, 0.04)');subBorderCss=raw.subBorderRgba?`1px solid ${rgbaCss(raw.subBorderRgba,Math.max(0.24,Math.min(0.8,raw.subBorderRgba.a)))}`:`1px solid ${rgbaCss(useBorderRgba||accentSeed||{r:200,g:200,b:200},0.30)}`;}else if(accentSeed&&colorSaturation(accentSeed)>=0.12){subBgCss=rgbaCss(accentSeed,isDarkSurface?0.11:0.08);subBorderCss=`1px solid ${rgbaCss(accentSeed,isDarkSurface?0.30:0.24)}`;}else{subBgCss=isDarkSurface?'rgba(255, 255, 255, 0.06)':'rgba(0, 0, 0, 0.045)';subBorderCss=isDarkSurface?'1px solid rgba(255, 255, 255, 0.18)':'1px solid rgba(0, 0, 0, 0.12)';}
 const dividerColor=rgbaCss(useBorderRgba||accentSeed||mutedBase,0.28);const shadowCss=raw.boxShadow&&raw.boxShadow!=='none'&&raw.boxShadow.length<=120?raw.boxShadow:'none';const lineColorCss=raw.lineColor?rgbaCss(raw.lineColor,Math.max(0.35,Math.min(0.85,raw.lineColor.a))):rgbaCss(parseCssRgbaStr(titleColor,0.2)||accentSeed||{r:210,g:220,b:235},0.62);const ornColorCss=raw.ornColor?ensureLegibleOnSurface(raw.ornColor,sumSurfaceRgb,3.0,isDarkSumSurface):accentColor;const maxWNum=Number.isFinite(raw.maxWidthPx)&&raw.maxWidthPx>=200?Math.round(raw.maxWidthPx):0;const maxWCss=maxWNum?`min(100%, ${maxWNum}px)`:'100%';const narrowCentered=Boolean(isCentered&&maxWNum>0);const layout={summaryOwnCard:isSummaryCard,frameless:isFrameless,underline:isUnderline,centered:isCentered,hidePlus,narrowCentered,sideLines:Boolean(raw.sideLines),ornPre:String(raw.ornPre||''),ornSuf:String(raw.ornSuf||''),};const sig=`${raw.source}|${summaryMode}|${isCentered?1:0}|${layout.sideLines?1:0}|${layout.ornPre}|${layout.ornSuf}|${maxWCss}|${sumBgCss.slice(0,32)}|${panelBgCss.slice(0,32)}|${borderCss}|${titleColor}`;return{source:raw.source,sig,layout,vars:{'--rbh-mf-bg':panelBgCss,'--rbh-mf-border':borderCss,'--rbh-mf-radius':radiusCss,'--rbh-mf-shadow':shadowCss,'--rbh-mf-title':titleColor,'--rbh-mf-accent':accentColor,'--rbh-mf-text':textColor,'--rbh-mf-muted':mutedColor,'--rbh-mf-sub-bg':subBgCss,'--rbh-mf-sub-border':subBorderCss,'--rbh-mf-divider':dividerColor,'--rbh-mf-sum-bg':sumBgCss,'--rbh-mf-sum-border':sumBorderCss,'--rbh-mf-sum-border-bot':sumBorderBotCss,'--rbh-mf-sum-radius':sumRadiusCss,'--rbh-mf-sum-shadow':sumShadowCss,'--rbh-mf-sum-pad':sumPadCss,'--rbh-mf-sum-font':sumFontCss,'--rbh-mf-sum-size':sumSizeCss,'--rbh-mf-sum-weight':sumWeightCss,'--rbh-mf-sum-style':sumStyleCss,'--rbh-mf-sum-ls':sumLsCss,'--rbh-mf-line-color':lineColorCss,'--rbh-mf-line-w':`${Math.max(18,Math.min(48,Math.round(Number(raw.lineWidth)||28)))}px`,'--rbh-mf-line-h':`${Math.max(1,Math.min(2,Math.round(Number(raw.lineHeight)||1)))}px`,'--rbh-mf-orn-color':ornColorCss,'--rbh-mf-max-w':maxWCss,},};}
 function applyThemeToMemFoldHost(foldEl,theme){const detEl=getMemFoldDetailsEl(foldEl);if(!detEl)return;const sig=theme?theme.sig:'';if((detEl.getAttribute('data-rbh-mem-theme-sig')||'')===sig)return;detEl.setAttribute('data-rbh-mem-theme-sig',sig);const preEl=detEl.querySelector('.rbh-mem-fold-orn.is-pre');const sufEl=detEl.querySelector('.rbh-mem-fold-orn.is-suf');if(theme&&theme.vars){const lay=theme.layout||{};detEl.classList.add('is-card-themed');detEl.classList.toggle('is-summary-card',Boolean(lay.summaryOwnCard));detEl.classList.toggle('is-frameless-sum',Boolean(lay.frameless));detEl.classList.toggle('is-underline-sum',Boolean(lay.underline));detEl.classList.toggle('is-centered-sum',Boolean(lay.centered));detEl.classList.toggle('is-hide-plus',Boolean(lay.hidePlus));detEl.classList.toggle('is-narrow-centered',Boolean(lay.narrowCentered));detEl.classList.toggle('is-side-lines',Boolean(lay.sideLines));if(preEl)preEl.textContent=lay.ornPre||'';if(sufEl)sufEl.textContent=lay.ornSuf||'';for(const k of MEM_FOLD_VAR_KEYS){if(theme.vars[k])detEl.style.setProperty(k,theme.vars[k]);else detEl.style.removeProperty(k);}}else{detEl.classList.remove('is-card-themed','is-summary-card','is-frameless-sum','is-underline-sum','is-centered-sum','is-hide-plus','is-narrow-centered','is-side-lines');if(preEl)preEl.textContent='';if(sufEl)sufEl.textContent='';for(const k of MEM_FOLD_VAR_KEYS)detEl.style.removeProperty(k);}}
@@ -8662,7 +8674,7 @@ const MEM_PORTAL_CSS=`
     }
     @keyframes rbh-ask-levitate {
       0%, 100% { transform: translate3d(0, 0, 0); }
-      50% { transform: translate3d(0, -3.2px, 0); }
+      50% { transform: translate3d(0, -2.8px, 0); }
     }
     @keyframes rbh-ask-orbit-cw {
       from { transform: rotate(0deg); }
@@ -8672,43 +8684,88 @@ const MEM_PORTAL_CSS=`
       from { transform: rotate(360deg); }
       to { transform: rotate(0deg); }
     }
-    @keyframes rbh-ask-star-pulse {
-      0%, 100% { opacity: 0.62; transform: scale(0.90); filter: drop-shadow(0 0 3px rgba(212, 232, 255, 0.55)); }
-      50% { opacity: 1; transform: scale(1.12); filter: drop-shadow(0 0 8px rgba(228, 242, 255, 0.96)); }
+    @keyframes rbh-ask-river-flow {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -128; }
     }
-    @keyframes rbh-ask-dust-twinkle {
-      0%, 100% { opacity: 0.16; transform: scale(0.78); }
-      50% { opacity: 0.78; transform: scale(1.16); }
+    @keyframes rbh-ask-river-dust {
+      from { stroke-dashoffset: 0; }
+      to { stroke-dashoffset: -168; }
     }
-    @keyframes rbh-ask-sheen-sweep {
-      0%, 62% { transform: translateX(-145%) skewX(-22deg); opacity: 0; }
-      74% { opacity: 0.72; }
-      94%, 100% { transform: translateX(220%) skewX(-22deg); opacity: 0; }
+    @keyframes rbh-ask-river-gleam {
+      0% { stroke-dashoffset: 260; opacity: 0.15; }
+      25% { opacity: 0.85; }
+      75% { opacity: 0.72; }
+      100% { stroke-dashoffset: -260; opacity: 0.15; }
+    }
+    @keyframes rbh-ask-div-breathe {
+      0%, 6% { transform: scaleX(0.20); opacity: 0.44; }
+      44%, 56% { transform: scaleX(1); opacity: 0.96; }
+      94%, 100% { transform: scaleX(0.20); opacity: 0.44; }
+    }
+    @keyframes rbh-ask-div-star-pulse {
+      0%, 100% { opacity: 0.72; transform: scale(0.88); filter: drop-shadow(0 0 2.5px rgba(206, 228, 255, 0.45)); }
+      50% { opacity: 1; transform: scale(1.16); filter: drop-shadow(0 0 6.5px rgba(226, 240, 255, 0.92)); }
+    }
+    @keyframes rbh-ask-moon-fade-breathe {
+      0%, 100% { opacity: 0.16; transform: scale(0.95); filter: drop-shadow(0 0 1.5px rgba(212, 232, 255, 0.15)); }
+      46%, 54% { opacity: 0.98; transform: scale(1.03); filter: drop-shadow(0 0 5.5px rgba(226, 242, 255, 0.72)); }
+    }
+    @keyframes rbh-ask-moon-inner-star {
+      0%, 100% { opacity: 0.32; transform: scale(0.74) rotate(-8deg); }
+      55% { opacity: 1; transform: scale(1.18) rotate(12deg); }
+    }
+    @keyframes rbh-ask-bg-spark {
+      0%, 100% { opacity: 0.10; transform: scale(0.68); }
+      38% { opacity: 0.92; transform: scale(1.18); }
+      68% { opacity: 0.34; transform: scale(0.86); }
+    }
+    @keyframes rbh-ask-title-star-tw {
+      0%, 100% { opacity: 0.38; transform: scale(0.82) rotate(8deg); }
+      48% { opacity: 0.96; transform: scale(1.12) rotate(16deg); }
+    }
+    @keyframes rbh-ask-mid-tw-a {
+      0%, 100% { opacity: 0.24; transform: scale(0.76) rotate(-6deg); filter: drop-shadow(0 0 1px rgba(224, 236, 255, 0.18)); }
+      28% { opacity: 0.98; transform: scale(1.15) rotate(8deg); filter: drop-shadow(0 0 5px rgba(234, 244, 255, 0.85)); }
+      52% { opacity: 0.46; transform: scale(0.90) rotate(2deg); }
+      74% { opacity: 0.78; transform: scale(1.02) rotate(-2deg); }
+    }
+    @keyframes rbh-ask-mid-tw-b {
+      0%, 100% { opacity: 0.28; transform: scale(0.78) rotate(6deg); filter: drop-shadow(0 0 1px rgba(154, 198, 248, 0.22)); }
+      38% { opacity: 0.42; transform: scale(0.86) rotate(0deg); }
+      66% { opacity: 0.98; transform: scale(1.16) rotate(-9deg); filter: drop-shadow(0 0 5.5px rgba(172, 212, 255, 0.88)); }
+      86% { opacity: 0.56; transform: scale(0.94) rotate(2deg); }
     }
     @keyframes rbh-ask-aura-breathe {
       0%, 100% {
-        box-shadow: 0 14px 36px rgba(3, 7, 16, 0.50), 0 0 18px rgba(176, 212, 255, 0.13), inset 0 0 18px rgba(206, 230, 255, 0.05);
-        border-color: rgba(210, 230, 255, 0.30);
+        box-shadow:
+          0 12px 28px rgba(4, 8, 18, 0.46),
+          0 0 14px rgba(178, 208, 248, 0.10),
+          inset 0 0 18px rgba(188, 216, 252, 0.05);
+        border-color: rgba(222, 236, 255, 0.54);
       }
       50% {
-        box-shadow: 0 16px 40px rgba(3, 7, 16, 0.56), 0 0 26px rgba(190, 222, 255, 0.24), inset 0 0 24px rgba(216, 236, 255, 0.09);
-        border-color: rgba(226, 240, 255, 0.48);
+        box-shadow:
+          0 14px 32px rgba(4, 8, 18, 0.52),
+          0 0 22px rgba(188, 218, 255, 0.20),
+          inset 0 0 22px rgba(196, 222, 255, 0.09);
+        border-color: rgba(236, 245, 255, 0.74);
       }
-    }
-    @keyframes rbh-ask-opt-flash {
-      0% { opacity: 0; transform: scale(0.55); }
-      38% { opacity: 0.96; transform: scale(1.06); }
-      100% { opacity: 0; transform: scale(1.44); }
     }
     @keyframes rbh-ask-mote-rise {
       0% { opacity: 0; transform: translate3d(0, 2px, 0) scale(0.45); }
       35% { opacity: 0.96; transform: translate3d(var(--mx, 0px), -6px, 0) scale(1.10); }
       100% { opacity: 0; transform: translate3d(var(--mx2, 0px), -15px, 0) scale(0.40); }
     }
-    /* ── 进卡星盘月光漂浮卡片（2408 暗夜仪式质感 · 浅浅旋转星盘底纹 · 靠边吸附 · 雾散渐入渐出） ── */
+    /* ── 方向 B 精修 · 星夜薄纱双星仪星签（文字缩聚正中 · 右侧精密星座星盘 · 空心星月渐隐显呼吸 · 随机背景星光） ── */
     .rbh-mem-ask {
       position: fixed; z-index: 2147483645;
-      width: min(264px, calc(100vw - 24px));
+      width: min(224px, calc(100vw - 24px));
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-style: normal !important;
+      -webkit-font-smoothing: antialiased;
+      -webkit-text-size-adjust: 100% !important;
+      text-size-adjust: 100% !important;
       opacity: 0;
       filter: blur(4px);
       transform: translate3d(0, 8px, 0) scale(0.97);
@@ -8720,10 +8777,10 @@ const MEM_PORTAL_CSS=`
       will-change: opacity, transform, filter;
     }
     .rbh-mem-ask[data-dock="left"] {
-      transform: translate3d(-16px, 0, 0) scale(0.98);
+      transform: translate3d(-12px, 0, 0) scale(0.98);
     }
     .rbh-mem-ask[data-dock="right"] {
-      transform: translate3d(16px, 0, 0) scale(0.98);
+      transform: translate3d(12px, 0, 0) scale(0.98);
     }
     .rbh-mem-ask[data-vpos="above"][data-dock="free"] {
       transform: translate3d(0, -8px, 0) scale(0.97);
@@ -8742,100 +8799,92 @@ const MEM_PORTAL_CSS=`
       transition-duration: .30s;
     }
     .rbh-mem-ask.is-leaving[data-dock="left"] {
-      transform: translate3d(-12px, 0, 0) scale(0.985);
+      transform: translate3d(-10px, 0, 0) scale(0.985);
     }
     .rbh-mem-ask.is-leaving[data-dock="right"] {
-      transform: translate3d(12px, 0, 0) scale(0.985);
+      transform: translate3d(10px, 0, 0) scale(0.985);
     }
     .rbh-mem-ask[hidden] { display: none !important; }
     .rbh-mem-ask-shell {
       position: relative;
-      padding: 12px 13px 12px;
-      border-radius: 5px;
+      min-height: 108px;
+      padding: 12px 12px 13px;
+      border-radius: 12px;
       background:
-        radial-gradient(ellipse at 50% 8%, rgba(202, 228, 255, 0.14) 0%, rgba(16, 22, 36, 0.72) 48%, rgba(8, 11, 20, 0.84) 100%);
-      border: 1px solid rgba(212, 232, 255, 0.34);
-      backdrop-filter: blur(20px) saturate(135%);
-      -webkit-backdrop-filter: blur(20px) saturate(135%);
-      color: rgba(242, 248, 255, 0.94);
-      display: flex; flex-direction: column; gap: 8px;
-      animation: rbh-ask-levitate 5.8s ease-in-out infinite, rbh-ask-aura-breathe 4.8s ease-in-out infinite;
+        radial-gradient(ellipse at 14% 84%, rgba(56, 86, 138, 0.36) 0%, transparent 56%),
+        radial-gradient(ellipse at 88% 78%, rgba(62, 92, 144, 0.24) 0%, transparent 50%),
+        linear-gradient(164deg, rgba(20, 27, 42, 0.68) 0%, rgba(13, 18, 30, 0.74) 100%);
+      border: 0.85px dashed rgba(224, 238, 255, 0.56);
+      backdrop-filter: blur(18px) saturate(145%);
+      -webkit-backdrop-filter: blur(18px) saturate(145%);
+      color: #EAF2FD;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif !important;
+      display: flex; flex-direction: column; justify-content: center; gap: 2px;
+      animation: rbh-ask-levitate 6.2s ease-in-out infinite, rbh-ask-aura-breathe 5.4s ease-in-out infinite;
     }
-    /* 靠边吸附形态：紧贴屏幕边缘平滑探出，靠墙一侧转为极细月光磁吸线 */
-    .rbh-mem-ask[data-dock="left"] .rbh-mem-ask-shell {
-      border-left: none;
-      border-radius: 0 6px 6px 0;
-      padding-left: 15px;
-    }
-    .rbh-mem-ask[data-dock="right"] .rbh-mem-ask-shell {
-      border-right: none;
-      border-radius: 6px 0 0 6px;
-      padding-right: 15px;
-    }
+    /* 内层极细星轨线框（克制轻透，无塑料反光） */
     .rbh-mem-ask-shell::before {
-      content: ''; position: absolute; inset: 4px; border-radius: 3px;
-      border: 0.75px solid rgba(218, 236, 255, 0.14);
+      content: ''; position: absolute; inset: 3.5px; border-radius: 8.5px;
+      border: 0.55px solid rgba(212, 230, 255, 0.16);
       pointer-events: none; z-index: 1;
     }
-    .rbh-mem-ask[data-dock="left"] .rbh-mem-ask-shell::before {
-      left: 0; border-left: none; border-radius: 0 3px 3px 0;
+    /* 对角虚线框微星角饰 */
+    .rbh-ask-corner-star {
+      position: absolute; width: 6px; height: 6px; pointer-events: none; z-index: 3;
+      color: rgba(238, 246, 255, 0.92);
+      filter: drop-shadow(0 0 3px rgba(200, 224, 255, 0.72));
     }
-    .rbh-mem-ask[data-dock="right"] .rbh-mem-ask-shell::before {
-      right: 0; border-right: none; border-radius: 3px 0 0 3px;
-    }
-    /* 吸附边极细银白发光轨 */
-    .rbh-ask-dock-rail {
-      display: none; position: absolute; top: 8px; bottom: 8px; width: 1.5px; pointer-events: none; z-index: 2;
-      background: linear-gradient(180deg, transparent 0%, rgba(214, 234, 255, 0.68) 50%, transparent 100%);
-      box-shadow: 0 0 8px rgba(196, 226, 255, 0.55);
-    }
-    .rbh-mem-ask[data-dock="left"] .rbh-ask-dock-rail { display: block; left: 0; }
-    .rbh-mem-ask[data-dock="right"] .rbh-ask-dock-rail { display: block; right: 0; }
-    /* 浅浅星盘背景底纹 + 玻璃扫光层（裁切在壳内不溢出） */
+    .rbh-ask-corner-star.tl { top: -3px; left: 10px; }
+    .rbh-ask-corner-star.br { bottom: -3px; right: 10px; }
+    .rbh-ask-corner-star svg { width: 100%; height: 100%; display: block; }
+    .rbh-ask-dock-rail { display: none; }
+    /* 底层：左精密刻度罗盘星仪 + 右精密星座双月星盘 + 空心呼吸弯月 + 浅浅流动星河 + 随机闪烁星光 */
     .rbh-ask-bg-clip {
-      position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 0;
+      position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; z-index: 1;
     }
     .rbh-ask-bg-astro {
-      position: absolute; inset: -16px; width: calc(100% + 32px); height: calc(100% + 32px);
-      opacity: 0.44;
-      mask-image: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,1) 20%, rgba(0,0,0,0.45) 68%, rgba(0,0,0,0.08) 100%);
-      -webkit-mask-image: radial-gradient(ellipse at 50% 42%, rgba(0,0,0,1) 20%, rgba(0,0,0,0.45) 68%, rgba(0,0,0,0.08) 100%);
+      position: absolute; inset: 0; width: 100%; height: 100%; display: block;
     }
-    .rbh-ask-bg-ring-outer { transform-origin: 150px 105px; animation: rbh-ask-orbit-cw 64s linear infinite; }
-    .rbh-ask-bg-ring-inner { transform-origin: 150px 105px; animation: rbh-ask-orbit-ccw 44s linear infinite; }
-    .rbh-ask-bg-dust { animation: rbh-ask-dust-twinkle 4.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
-    .rbh-ask-bg-dust.d2 { animation-delay: 1.4s; animation-duration: 5.1s; }
-    .rbh-ask-bg-dust.d3 { animation-delay: 2.6s; animation-duration: 3.8s; }
-    .rbh-ask-bg-dust.d4 { animation-delay: 0.8s; animation-duration: 4.7s; }
-    .rbh-ask-sheen {
-      position: absolute; top: 0; bottom: 0; left: 0; width: 42%;
-      background: linear-gradient(90deg, transparent 0%, rgba(226, 240, 255, 0.085) 50%, transparent 100%);
-      animation: rbh-ask-sheen-sweep 7.2s ease-in-out infinite;
-    }
-    /* 极微圆角净面轮廓（无四角小方块） */
+    .rbh-ask-astro-o { transform-origin: 0 0; animation: rbh-ask-orbit-cw 58s linear infinite; }
+    .rbh-ask-astro-m { transform-origin: 0 0; animation: rbh-ask-orbit-ccw 36s linear infinite; }
+    .rbh-ask-astro-i { transform-origin: 0 0; animation: rbh-ask-orbit-cw 26s linear infinite; }
+    .rbh-ask-astro-moon { transform-origin: 0 0; animation: rbh-ask-moon-fade-breathe 5.6s ease-in-out infinite; }
+    .rbh-ask-astro-moon-star { transform-origin: 0 0; animation: rbh-ask-moon-inner-star 3.8s ease-in-out infinite -1.2s; }
+    .rbh-ask-mini-o { transform-origin: 0 0; animation: rbh-ask-orbit-ccw 54s linear infinite; }
+    .rbh-ask-mini-m { transform-origin: 0 0; animation: rbh-ask-orbit-cw 34s linear infinite; }
+    .rbh-ask-mini-i { transform-origin: 0 0; animation: rbh-ask-orbit-ccw 22s linear infinite; }
+    .rbh-ask-river-stream { animation: rbh-ask-river-flow 14s linear infinite; }
+    .rbh-ask-river-dust { animation: rbh-ask-river-dust 19s linear infinite; }
+    .rbh-ask-river-gleam { animation: rbh-ask-river-gleam 8.8s ease-in-out infinite; }
+    .rbh-ask-spark { transform-origin: 0 0; animation: rbh-ask-bg-spark 4.2s ease-in-out infinite; }
+    .rbh-ask-spark.sp1 { animation-duration: 2.9s; animation-delay: -0.4s; }
+    .rbh-ask-spark.sp2 { animation-duration: 3.7s; animation-delay: -1.8s; }
+    .rbh-ask-spark.sp3 { animation-duration: 4.5s; animation-delay: -3.1s; }
+    .rbh-ask-spark.sp4 { animation-duration: 5.3s; animation-delay: -0.9s; }
+    .rbh-ask-spark.sp5 { animation-duration: 6.1s; animation-delay: -2.6s; }
+    .rbh-ask-spark.sp6 { animation-duration: 6.8s; animation-delay: -4.2s; }
     .rbh-mem-ask-close {
-      position: absolute; top: 7px; right: 8px; z-index: 4;
-      width: 19px; height: 19px; border-radius: 4px; border: 0; padding: 0;
-      background: transparent; color: rgba(214, 230, 252, 0.56);
-      font-size: 13px; font-weight: 300; line-height: 1; cursor: pointer;
+      position: absolute; top: 5px; right: 5.5px; z-index: 4;
+      width: 17px; height: 17px; border-radius: 50%; border: 0; padding: 0;
+      background: transparent; color: rgba(196, 216, 244, 0.62);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+      font-size: 12.5px; font-weight: 300; line-height: 1; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
       touch-action: manipulation;
-      transition: color .18s ease, text-shadow .18s ease, transform .18s ease;
+      transition: color .18s ease, background .18s ease, transform .18s ease;
     }
     .rbh-mem-ask-close:hover {
       color: #ffffff;
-      text-shadow: 0 0 8px rgba(212, 234, 255, 0.92);
-      transform: scale(1.10);
+      background: rgba(214, 232, 255, 0.14);
+      transform: scale(1.08);
     }
-    .rbh-mem-ask-crest,
     .rbh-mem-ask-head,
     .rbh-mem-ask-sep,
-    .rbh-mem-ask-grid,
+    .rbh-mem-ask-row,
     .rbh-mem-ask-divider,
     .rbh-mem-ask-custom {
       position: relative; z-index: 2;
     }
-    /* 内容错落渐现（如 2408 卡片般呼吸层次感） */
     .rbh-ask-stagger {
       opacity: 0;
       transform: translate3d(0, 4px, 0);
@@ -8846,157 +8895,181 @@ const MEM_PORTAL_CSS=`
       opacity: 1;
       transform: translate3d(0, 0, 0);
     }
-    .rbh-mem-ask-crest {
-      width: 100%; height: 22px; display: flex; align-items: center; justify-content: center;
-      pointer-events: none; margin-top: -1px; margin-bottom: -3px;
-    }
-    .rbh-mem-ask-crest svg { width: 186px; height: 22px; overflow: visible; display: block; }
-    .rbh-ask-crest-orbit-o { transform-origin: 93px 11px; animation: rbh-ask-orbit-cw 34s linear infinite; }
-    .rbh-ask-crest-orbit-i { transform-origin: 93px 11px; animation: rbh-ask-orbit-ccw 24s linear infinite; }
-    .rbh-ask-crest-core { transform-origin: 93px 11px; animation: rbh-ask-star-pulse 3.2s ease-in-out infinite; }
+    /* 标题区（英文紧致缩小 + 主标题上下柔和留空 + 全层锁定字体） */
     .rbh-mem-ask-head {
-      display: flex; flex-direction: column; align-items: center; gap: 3px;
-      text-align: center; padding: 0 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 0;
+      text-align: center; padding: 0 22px;
     }
     .rbh-mem-ask-kicker {
-      font-size: 7.8px; font-weight: 500; letter-spacing: 2.2px; text-transform: uppercase;
-      color: rgba(204, 224, 250, 0.56); line-height: 1;
+      position: relative; display: inline-flex; align-items: center; gap: 3px;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: 10px !important; font-weight: 400 !important; letter-spacing: 1.25px; text-transform: uppercase;
+      color: rgba(190, 214, 242, 0.72); line-height: 1;
+      transform: scale(0.49); transform-origin: center center;
+      margin: -2px 0 1px;
+      white-space: nowrap;
+    }
+    .rbh-mem-ask-kicker-star {
+      width: 5px; height: 5px; display: inline-block; color: rgba(224, 238, 255, 0.80); flex: 0 0 5px;
+    }
+    .rbh-mem-ask-kicker-star svg { width: 100%; height: 100%; display: block; }
+    .rbh-mem-ask-title-wrap {
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      transform: scale(0.80); transform-origin: center center;
+      margin: 1.5px 0 1.5px;
+    }
+    .rbh-ask-title-star {
+      position: absolute; right: -13px; top: 3px; width: 9px; height: 9px;
+      pointer-events: none; z-index: 0; overflow: visible;
+    }
+    .rbh-ask-title-star-g {
+      transform-origin: 4.5px 4.5px;
+      animation: rbh-ask-title-star-tw 4.8s ease-in-out infinite;
     }
     .rbh-mem-ask-title {
-      font-size: 12px; font-weight: 500; letter-spacing: 0.9px; line-height: 1.35;
-      color: rgba(246, 251, 255, 0.96);
-      text-shadow: 0 0 12px rgba(190, 222, 255, 0.48);
+      position: relative; z-index: 1;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif !important;
+      font-size: 12px !important; font-weight: 500 !important; letter-spacing: 0.6px; line-height: 1.3;
+      color: rgba(248, 252, 255, 0.96);
+      text-shadow: 0 0 10px rgba(190, 218, 255, 0.22);
+      white-space: nowrap;
     }
+    /* 副标题：略下移并缩小，与主标题拉开轻盈呼吸留白 */
     .rbh-mem-ask-sub {
-      font-size: 9.2px; font-weight: 400; letter-spacing: 0.35px; line-height: 1.38;
-      color: rgba(196, 218, 244, 0.66);
+      position: relative; z-index: 1; display: inline-block;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif !important;
+      font-size: 10px !important; font-weight: 400 !important; letter-spacing: 0.4px; line-height: 1.15;
+      color: rgba(192, 210, 232, 0.60);
+      transform: scale(0.56); transform-origin: center top;
+      margin: 2.5px 0 -2px;
+      white-space: nowrap;
     }
+    /* 左右对称银蓝细呼吸分隔线（收窄至中轴宽度，完全不碰左右星盘） */
     .rbh-mem-ask-sep {
-      display: flex; align-items: center; justify-content: center; gap: 6px; margin: -1px 0 0;
-      pointer-events: none;
+      display: flex; align-items: center; justify-content: center; gap: 5px;
+      margin: 1px 42px 0; pointer-events: none;
     }
-    .rbh-mem-ask-sep::before,
-    .rbh-mem-ask-sep::after {
-      content: ''; flex: 1; height: 0.75px;
-      background: linear-gradient(90deg, transparent, rgba(208, 230, 255, 0.30));
+    .rbh-ask-sep-line {
+      flex: 1; height: 0.7px; border-radius: 99px;
+      animation: rbh-ask-div-breathe 6.0s cubic-bezier(0.45, 0.05, 0.55, 0.95) infinite;
+      will-change: transform, opacity;
     }
-    .rbh-mem-ask-sep::after {
-      background: linear-gradient(90deg, rgba(208, 230, 255, 0.30), transparent);
+    .rbh-ask-sep-line.is-l {
+      transform-origin: right center;
+      background: linear-gradient(90deg, rgba(186, 214, 248, 0) 0%, rgba(196, 222, 252, 0.72) 100%);
     }
-    .rbh-mem-ask-sep-dia {
-      width: 4px; height: 4px; transform: rotate(45deg);
-      border: 0.75px solid rgba(220, 236, 255, 0.62);
-      background: rgba(226, 240, 255, 0.20);
-      box-shadow: 0 0 5px rgba(198, 226, 255, 0.55);
+    .rbh-ask-sep-line.is-r {
+      transform-origin: left center;
+      background: linear-gradient(90deg, rgba(196, 222, 252, 0.72) 0%, rgba(186, 214, 248, 0) 100%);
     }
-    .rbh-mem-ask-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;
-      margin-top: 1px;
+    .rbh-ask-sep-star {
+      width: 7.5px; height: 7.5px; flex: 0 0 7.5px; display: block; overflow: visible;
+      animation: rbh-ask-div-star-pulse 6.0s ease-in-out infinite;
     }
-    .rbh-mem-ask-grid.cols-2 {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+    /* 单排编排选项：外层只负责入场动画，内层独立 scale(0.73) 彻底不被 stagger 覆盖，精准落进中轴留白区 */
+    .rbh-mem-ask-row {
+      display: flex; align-items: center; justify-content: center;
+      padding: 0;
+      margin: -3px 0 -3px;
+    }
+    .rbh-mem-ask-row-inner {
+      display: inline-flex; align-items: center; justify-content: center; gap: 2.5px;
+      transform: scale(0.73); transform-origin: center center;
+      white-space: nowrap;
     }
     .rbh-mem-ask-btn {
       position: relative; overflow: visible;
-      border: 0.75px solid rgba(210, 230, 255, 0.22);
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), rgba(190, 218, 252, 0.015));
-      color: rgba(238, 246, 255, 0.92);
-      border-radius: 4px; padding: 7px 4px 6px;
-      cursor: pointer; font-family: inherit; text-align: center;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+      border: 0; background: transparent;
+      padding: 5.5px 4.5px 6px; min-height: 26px;
+      cursor: pointer;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif !important;
+      display: inline-flex; align-items: baseline; justify-content: center; gap: 2px;
+      border-radius: 7px;
       touch-action: manipulation;
-      transition: background .22s ease, border-color .22s ease, box-shadow .24s ease, transform .18s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform .18s cubic-bezier(0.22, 1, 0.36, 1), background .20s ease;
     }
     .rbh-mem-ask-btn::before {
-      content: ''; position: absolute; inset: 0; border-radius: 4px; pointer-events: none;
-      background: radial-gradient(circle at 50% 40%, rgba(226, 242, 255, 0.26) 0%, rgba(172, 210, 255, 0.06) 54%, transparent 78%);
-      opacity: 0; transition: opacity .24s ease;
+      content: ''; position: absolute; inset: 0; border-radius: 7px; pointer-events: none;
+      background: radial-gradient(ellipse at 50% 52%, rgba(196, 222, 255, 0.20) 0%, transparent 78%);
+      opacity: 0; transition: opacity .22s ease;
     }
-    .rbh-mem-ask-btn:hover {
-      transform: translate3d(0, -1.5px, 0);
-      background: linear-gradient(180deg, rgba(204, 228, 255, 0.13), rgba(154, 196, 248, 0.05));
-      border-color: rgba(226, 240, 255, 0.56);
-      box-shadow: 0 4px 14px rgba(10, 18, 34, 0.35), 0 0 14px rgba(182, 218, 255, 0.24), inset 0 0 10px rgba(216, 236, 255, 0.09);
+    .rbh-mem-ask-btn:hover { transform: translate3d(0, -1px, 0); }
+    .rbh-mem-ask-btn:hover::before,
+    .rbh-mem-ask-btn.is-sparkling::before { opacity: 1; }
+    .rbh-mem-ask-btn:active { transform: translate3d(0, 0, 0) scale(0.95); }
+    .rbh-ask-opt-idx {
+      position: relative; z-index: 1;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-style: italic !important; font-size: 9px !important; font-weight: 400 !important; line-height: 1;
+      color: rgba(176, 202, 234, 0.76);
+      transition: color .18s ease;
     }
-    .rbh-mem-ask-btn:hover::before { opacity: 1; }
-    .rbh-mem-ask-btn:active { transform: translate3d(0, 0, 0) scale(0.965); }
-    .rbh-mem-ask-btn.is-accent {
-      border-color: rgba(212, 232, 255, 0.40);
-      background: linear-gradient(180deg, rgba(190, 220, 255, 0.10), rgba(144, 188, 242, 0.035));
-      box-shadow: inset 0 0 12px rgba(200, 228, 255, 0.07);
+    .rbh-mem-ask-btn.is-accent .rbh-ask-opt-idx { color: rgba(226, 238, 255, 0.90); }
+    .rbh-mem-ask-btn.is-rose .rbh-ask-opt-idx { color: rgba(188, 208, 236, 0.78); }
+    .rbh-mem-ask-btn-main {
+      position: relative; z-index: 1;
+      font-family: "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", serif !important;
+      font-size: 11px !important; font-weight: 400 !important; letter-spacing: 0.45px; line-height: 1.22;
+      color: rgba(238, 246, 255, 0.90);
+      padding-bottom: 2px;
+      border-bottom: 0.8px dashed rgba(184, 212, 246, 0.56);
+      transition: color .18s ease, border-color .18s ease, text-shadow .18s ease;
     }
-    .rbh-ask-opt-star {
-      width: 9.5px; height: 9.5px; display: block; margin-bottom: 1px;
-      color: rgba(224, 240, 255, 0.46);
-      transition: color .22s ease, filter .22s ease, transform .22s ease;
-      pointer-events: none;
+    .rbh-mem-ask-btn.is-accent .rbh-mem-ask-btn-main {
+      color: #ffffff; font-weight: 500 !important;
+      border-bottom: 0.9px dashed rgba(232, 242, 255, 0.80);
     }
-    .rbh-mem-ask-btn.is-accent .rbh-ask-opt-star { color: rgba(234, 245, 255, 0.82); }
-    .rbh-mem-ask-btn:hover .rbh-ask-opt-star,
-    .rbh-mem-ask-btn.is-sparkling .rbh-ask-opt-star {
+    .rbh-mem-ask-btn.is-rose .rbh-mem-ask-btn-main {
+      border-bottom: 0.8px dashed rgba(196, 216, 246, 0.58);
+    }
+    .rbh-mem-ask-btn:hover .rbh-mem-ask-btn-main,
+    .rbh-mem-ask-btn.is-sparkling .rbh-mem-ask-btn-main {
       color: #ffffff;
-      filter: drop-shadow(0 0 7px rgba(220, 238, 255, 0.98));
-      transform: scale(1.18) rotate(12deg);
+      border-bottom-style: solid;
+      border-bottom-color: rgba(236, 246, 255, 0.96);
+      text-shadow: 0 0 8px rgba(196, 224, 255, 0.65);
     }
-    .rbh-mem-ask-btn.is-sparkling {
-      border-color: rgba(238, 248, 255, 0.88);
-      background: linear-gradient(180deg, rgba(218, 238, 255, 0.22), rgba(166, 208, 255, 0.10));
-      box-shadow: 0 0 20px rgba(198, 228, 255, 0.48), inset 0 0 16px rgba(232, 245, 255, 0.24);
+    /* 文字之间不规律缓慢闪烁的银蓝双星 */
+    .rbh-ask-mid-star {
+      width: 7.5px; height: 7.5px; flex: 0 0 7.5px; display: inline-flex; align-items: center; justify-content: center;
+      pointer-events: none; align-self: center; margin-bottom: 1.5px;
     }
-    .rbh-mem-ask-btn.is-sparkling::after {
-      content: ''; position: absolute; inset: -4px; border-radius: 7px; pointer-events: none;
-      background: radial-gradient(circle at 50% 50%, rgba(242, 250, 255, 0.44) 0%, rgba(178, 216, 255, 0.14) 54%, transparent 78%);
-      animation: rbh-ask-opt-flash .30s ease-out forwards;
-    }
+    .rbh-ask-mid-star svg { width: 7.5px; height: 7.5px; overflow: visible; display: block; }
+    .rbh-ask-mid-star.s1 svg { color: #E2EEFF; animation: rbh-ask-mid-tw-a 3.9s ease-in-out infinite; }
+    .rbh-ask-mid-star.s2 svg { color: #9EC8F8; animation: rbh-ask-mid-tw-b 5.3s ease-in-out infinite 0.9s; }
     .rbh-ask-mote {
-      position: absolute; top: 36%; left: 50%; width: 7.5px; height: 7.5px;
-      margin: -3.75px 0 0 -3.75px; pointer-events: none; color: #F2F9FF;
-      filter: drop-shadow(0 0 5px rgba(210, 234, 255, 0.96));
+      position: absolute; top: 45%; left: 50%; width: 7.5px; height: 7.5px;
+      margin: -3.75px 0 0 -3.75px; pointer-events: none; color: #DCEBFF;
+      filter: drop-shadow(0 0 4px rgba(196, 224, 255, 0.92));
       animation: rbh-ask-mote-rise .36s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
-    .rbh-mem-ask-btn-main { font-size: 11px; font-weight: 550; letter-spacing: 0.7px; line-height: 1.25; }
-    .rbh-mem-ask-btn-sub { font-size: 8.6px; font-weight: 400; letter-spacing: 0.2px; line-height: 1.2; color: rgba(198, 220, 246, 0.66); white-space: nowrap; }
+    .rbh-ask-mote.is-gold {
+      color: #A6CEFA;
+      filter: drop-shadow(0 0 4px rgba(154, 202, 252, 0.88));
+    }
     .rbh-mem-ask-divider {
-      height: 1px; width: 100%; margin-top: 0;
-      background: linear-gradient(90deg, transparent 0%, rgba(206, 228, 255, 0.24) 50%, transparent 100%);
+      height: 0.75px; width: 100%; margin-top: 1px;
+      background: linear-gradient(90deg, transparent 0%, rgba(198, 220, 248, 0.28) 50%, transparent 100%);
     }
     .rbh-mem-ask-custom {
-      display: flex; align-items: center; justify-content: center; gap: 4px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: center; gap: 5px; flex-wrap: wrap;
+      padding-top: 1px;
     }
     .rbh-mem-ask-chip {
-      border: 0.75px solid rgba(206, 228, 255, 0.25); background: rgba(255, 255, 255, 0.035);
-      color: rgba(226, 240, 255, 0.86); border-radius: 3px;
-      padding: 2px 7px; font-size: 9px; font-weight: 500; letter-spacing: 0.35px; cursor: pointer; font-family: inherit;
-      max-width: 110px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+      border: 0.7px dashed rgba(206, 226, 252, 0.42); background: rgba(255, 255, 255, 0.08);
+      color: rgba(232, 242, 255, 0.90); border-radius: 999px;
+      padding: 2px 7.5px; font-size: 8.5px !important; font-weight: 500 !important; letter-spacing: 0.25px; cursor: pointer;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif !important;
+      max-width: 112px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
       touch-action: manipulation;
       transition: background .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
     .rbh-mem-ask-chip:hover,
     .rbh-mem-ask-chip.is-sparkling {
-      background: rgba(186, 218, 255, 0.16);
-      border-color: rgba(224, 240, 255, 0.62);
-      box-shadow: 0 0 10px rgba(180, 216, 255, 0.28);
-    }
-    @media (max-width: 640px) {
-      .rbh-mem-ask {
-        left: 50% !important; right: auto !important; top: 58px !important; bottom: auto !important;
-        width: min(292px, calc(100vw - 26px));
-        transform: translate3d(-50%, -6px, 0) scale(0.975);
-      }
-      .rbh-mem-ask.is-visible {
-        transform: translate3d(-50%, 0, 0) scale(1);
-      }
-      .rbh-mem-ask.is-leaving {
-        transform: translate3d(-50%, -5px, 0) scale(0.98);
-      }
-      .rbh-mem-ask[data-dock="left"] .rbh-mem-ask-shell,
-      .rbh-mem-ask[data-dock="right"] .rbh-mem-ask-shell {
-        border: 1px solid rgba(212, 232, 255, 0.34);
-        border-radius: 5px;
-        padding: 12px 13px 12px;
-      }
-      .rbh-mem-ask[data-dock="left"] .rbh-ask-dock-rail,
-      .rbh-mem-ask[data-dock="right"] .rbh-ask-dock-rail { display: none; }
+      background: rgba(196, 222, 255, 0.20);
+      border-style: solid;
+      border-color: rgba(226, 240, 255, 0.78);
+      box-shadow: 0 0 8px rgba(176, 208, 248, 0.26);
     }
 
     .rbh-mem-block-bar {
@@ -9138,14 +9211,13 @@ if(memRuntime.panelOpen){hideMemCountdownBubble();hideMemCardAskBubble();if(memR
 renderMemPortalFabAndPanel();return;}
 const rc=fabEl.getBoundingClientRect();const vw=W.innerWidth||390;const vh=W.innerHeight||720;const clampedLeft=Math.max(6,Math.min(vw-52,rc.left));const EDGE_MAGNET=28;let finalLeft=clampedLeft;if(clampedLeft<=EDGE_MAGNET)finalLeft=10;else if((vw-(clampedLeft+46))<=EDGE_MAGNET)finalLeft=Math.max(10,vw-56);const snapTop=Math.max(46,Math.min(vh-64,rc.top));memZoneCfg.fabPos={left:Math.round(finalLeft),top:Math.round(snapTop)};applyMemFabPosition(fabEl);scheduleSaveMemZoneCfg();qtState.nebulaDragging=false;const askElDrag=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-ask');if(askElDrag&&!askElDrag.hidden)positionMemFloatingBox(askElDrag);if(memRuntime.panelOpen){if(!memRuntime.panelManualPos)positionMemFloatingBox(memRuntime.portalShadow.querySelector('#rbh-mem-panel'));}else{wakeNebulaCapsule({fast:true,stayMs:9000});}};fabEl.addEventListener('pointerup',endDrag);fabEl.addEventListener('pointercancel',endDrag);fabEl.addEventListener('pointerenter',(e)=>{if(e.pointerType!=='mouse')return;qtState.nebulaHovered=true;wakeNebulaCapsule({fast:true,keepLit:true});});fabEl.addEventListener('pointerleave',(e)=>{if(e.pointerType!=='mouse')return;qtState.nebulaHovered=false;const cap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-capsule');const tone=getCurrentNebulaAlertTone();if(cap&&!cap.hidden&&tone==='ok'){scheduleNebulaFadeOut(cap,1200);}});W.addEventListener('resize',()=>{applyMemFabPosition(fabEl);if(memRuntime.portalShadow){const pn=memRuntime.portalShadow.querySelector('#rbh-mem-panel');if(pn&&!pn.hidden)positionMemFloatingBox(pn);const pop=memRuntime.portalShadow.querySelector('#rbh-mem-pop');if(pop&&!pop.hidden)positionMemFloatingBox(pop);const ask=memRuntime.portalShadow.querySelector('#rbh-mem-ask');if(ask&&!ask.hidden)positionMemFloatingBox(ask);}});}
 function bindMemPanelDrag(panelEl){if(!panelEl||panelEl.__rbhDragBound)return;panelEl.__rbhDragBound=true;let dragging=false;let moved=false;let activePid=null;let sx=0;let sy=0;let initL=0;let initT=0;panelEl.addEventListener('pointerdown',(e)=>{if(e.button!==undefined&&e.button!==0)return;const t=e.target;if(!t||!t.closest)return;const head=t.closest('[data-mem-drag]');if(!head)return;if(t.closest('button, a, input, textarea, select, [data-portal-tab]'))return;e.preventDefault();dragging=true;moved=false;activePid=e.pointerId;sx=e.clientX;sy=e.clientY;const rc=panelEl.getBoundingClientRect();initL=rc.left;initT=rc.top;try{panelEl.setPointerCapture(e.pointerId);}catch(_){}});const onMove=(e)=>{if(!dragging||(activePid!==null&&e.pointerId!==activePid))return;const dx=e.clientX-sx;const dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<4)return;moved=true;const vw=W.innerWidth||390;const vh=W.innerHeight||720;const bw=panelEl.offsetWidth||Math.min(392,vw-20);const maxL=Math.max(4,vw-bw-4);const maxT=Math.max(6,vh-54);const nextL=Math.max(4,Math.min(maxL,initL+dx));const nextT=Math.max(6,Math.min(maxT,initT+dy));panelEl.style.left=`${Math.round(nextL)}px`;panelEl.style.top=`${Math.round(nextT)}px`;panelEl.style.right='auto';panelEl.style.bottom='auto';memRuntime.panelManualPos={left:Math.round(nextL),top:Math.round(nextT)};};const onEnd=(e)=>{if(!dragging||(activePid!==null&&e.pointerId!==activePid))return;dragging=false;const pid=activePid;activePid=null;try{panelEl.releasePointerCapture(pid);}catch(_){}};panelEl.addEventListener('pointermove',onMove);panelEl.addEventListener('pointerup',onEnd);panelEl.addEventListener('pointercancel',onEnd);}
-function positionMemFloatingBox(boxEl){if(!boxEl||!memRuntime.portalShadow)return;const vw=W.innerWidth||390;const vh=W.innerHeight||720;if((boxEl.id==='rbh-mem-pop'||boxEl.id==='rbh-mem-ask')&&vw<=640){if(boxEl.id==='rbh-mem-ask'){boxEl.dataset.dock='free';boxEl.dataset.vpos='below';}
-boxEl.style.left='';boxEl.style.top='';boxEl.style.right='';boxEl.style.bottom='';return;}
-const bw=boxEl.offsetWidth||Math.min(360,vw-20);const bh=boxEl.offsetHeight||280;if(boxEl.id==='rbh-mem-panel'&&memRuntime.panelManualPos){const clampedL=Math.max(4,Math.min(Math.max(4,vw-bw-4),memRuntime.panelManualPos.left));const clampedT=Math.max(6,Math.min(Math.max(6,vh-54),memRuntime.panelManualPos.top));memRuntime.panelManualPos={left:Math.round(clampedL),top:Math.round(clampedT)};boxEl.style.left=`${Math.round(clampedL)}px`;boxEl.style.top=`${Math.round(clampedT)}px`;boxEl.style.right='auto';boxEl.style.bottom='auto';return;}
-if(vw<=640){boxEl.style.left=`${Math.max(10,Math.round((vw-bw)/2))}px`;boxEl.style.top=`${Math.max(52,Math.min(vh-bh-76,Math.round((vh-bh)/2)))}px`;boxEl.style.right='auto';boxEl.style.bottom='auto';return;}
-const fabEl=memRuntime.portalShadow.querySelector('#rbh-mem-fab');const rc=fabEl?fabEl.getBoundingClientRect():{left:vw-62,right:vw-16,top:vh-178,bottom:vh-132};if(boxEl.id==='rbh-mem-ask'){const capEl=memRuntime.portalShadow.querySelector('#rbh-mem-capsule');const capPos=(capEl&&capEl.dataset&&capEl.dataset.pos)?capEl.dataset.pos:'bottom';const capVisible=Boolean(capEl&&!capEl.hidden&&capEl.offsetHeight>0);const capRc=capVisible?capEl.getBoundingClientRect():null;const anchorBottom=(capRc&&capPos==='bottom')?Math.max(rc.bottom,capRc.bottom):(capPos==='top'?rc.bottom:(rc.bottom+24));const anchorTop=(capRc&&capPos==='top')?Math.min(rc.top,capRc.top):rc.top;let top=anchorBottom+10;let vpos='below';if(top+bh>vh-14){top=Math.max(46,anchorTop-bh-12);vpos='above';}
-boxEl.dataset.vpos=vpos;const nearLeft=rc.left<=68;const nearRight=(vw-rc.right)<=68;if(nearLeft){boxEl.dataset.dock='left';boxEl.style.left='0px';boxEl.style.right='auto';}else if(nearRight){boxEl.dataset.dock='right';boxEl.style.left='auto';boxEl.style.right='0px';}else{boxEl.dataset.dock='free';const fabCenterX=(rc.left+rc.right)/2;const freeLeft=Math.max(10,Math.min(vw-bw-10,fabCenterX-bw/2));boxEl.style.left=`${Math.round(freeLeft)}px`;boxEl.style.right='auto';}
+function positionMemFloatingBox(boxEl){if(!boxEl||!memRuntime.portalShadow)return;const vw=W.innerWidth||390;const vh=W.innerHeight||720;if(boxEl.id==='rbh-mem-pop'&&vw<=640){boxEl.style.left='';boxEl.style.top='';boxEl.style.right='';boxEl.style.bottom='';return;}
+const bw=boxEl.offsetWidth||(boxEl.id==='rbh-mem-ask'?226:Math.min(360,vw-20));const bh=boxEl.offsetHeight||(boxEl.id==='rbh-mem-ask'?108:280);if(boxEl.id==='rbh-mem-ask'){const fabEl=memRuntime.portalShadow.querySelector('#rbh-mem-fab');const rc=fabEl?fabEl.getBoundingClientRect():{left:vw-62,right:vw-16,top:vh-178,bottom:vh-132};const capEl=memRuntime.portalShadow.querySelector('#rbh-mem-capsule');const capPos=(capEl&&capEl.dataset&&capEl.dataset.pos)?capEl.dataset.pos:'bottom';const capVisible=Boolean(capEl&&!capEl.hidden&&capEl.offsetHeight>0);const capRc=capVisible?capEl.getBoundingClientRect():null;const anchorBottom=(capRc&&capPos==='bottom')?Math.max(rc.bottom,capRc.bottom):(capPos==='top'?rc.bottom:(rc.bottom+20));const anchorTop=(capRc&&capPos==='top')?Math.min(rc.top,capRc.top):rc.top;const bottomSafe=vw<=640?78:16;const topSafe=vw<=640?52:46;let top=anchorBottom+10;let vpos='below';if(top+bh>vh-bottomSafe){top=Math.max(topSafe,anchorTop-bh-10);vpos='above';}
+boxEl.dataset.vpos=vpos;const nearLeft=rc.left<=72;const nearRight=(vw-rc.right)<=72;if(nearLeft){boxEl.dataset.dock='left';const padLeft=Math.max(10,Math.min(20,Math.round(rc.left)));boxEl.style.left=`${padLeft}px`;boxEl.style.right='auto';}else if(nearRight){boxEl.dataset.dock='right';const padRight=Math.max(10,Math.min(20,Math.round(vw-rc.right)));boxEl.style.left='auto';boxEl.style.right=`${padRight}px`;}else{boxEl.dataset.dock='free';const fabCenterX=(rc.left+rc.right)/2;const freeLeft=Math.max(10,Math.min(vw-bw-10,fabCenterX-bw/2));boxEl.style.left=`${Math.round(freeLeft)}px`;boxEl.style.right='auto';}
 boxEl.style.top=`${Math.round(top)}px`;boxEl.style.bottom='auto';return;}
-const placeLeft=rc.left>bw+18;const left=placeLeft?(rc.left-bw-10):Math.min(vw-bw-10,rc.right+10);const top=Math.max(46,Math.min(vh-bh-16,rc.bottom-bh));boxEl.style.left=`${Math.max(8,Math.round(left))}px`;boxEl.style.top=`${Math.round(top)}px`;boxEl.style.right='auto';boxEl.style.bottom='auto';}
+if(boxEl.id==='rbh-mem-panel'&&memRuntime.panelManualPos){const clampedL=Math.max(4,Math.min(Math.max(4,vw-bw-4),memRuntime.panelManualPos.left));const clampedT=Math.max(6,Math.min(Math.max(6,vh-54),memRuntime.panelManualPos.top));memRuntime.panelManualPos={left:Math.round(clampedL),top:Math.round(clampedT)};boxEl.style.left=`${Math.round(clampedL)}px`;boxEl.style.top=`${Math.round(clampedT)}px`;boxEl.style.right='auto';boxEl.style.bottom='auto';return;}
+if(vw<=640){boxEl.style.left=`${Math.max(10,Math.round((vw-bw)/2))}px`;boxEl.style.top=`${Math.max(52,Math.min(vh-bh-76,Math.round((vh-bh)/2)))}px`;boxEl.style.right='auto';boxEl.style.bottom='auto';return;}
+const fabEl=memRuntime.portalShadow.querySelector('#rbh-mem-fab');const rc=fabEl?fabEl.getBoundingClientRect():{left:vw-62,right:vw-16,top:vh-178,bottom:vh-132};const placeLeft=rc.left>bw+18;const left=placeLeft?(rc.left-bw-10):Math.min(vw-bw-10,rc.right+10);const top=Math.max(46,Math.min(vh-bh-16,rc.bottom-bh));boxEl.style.left=`${Math.max(8,Math.round(left))}px`;boxEl.style.top=`${Math.round(top)}px`;boxEl.style.right='auto';boxEl.style.bottom='auto';}
 function updateMemPortalVisibility(){const sh=ensureMemPortal();const fabEl=sh.querySelector('#rbh-mem-fab');const panelEl=sh.querySelector('#rbh-mem-panel');const ctx=getActiveChatContext();const shouldShow=Boolean(ctx&&memZoneCfg.enabled);if(fabEl){fabEl.hidden=!shouldShow;if(shouldShow)applyMemFabPosition(fabEl);}
 if(!shouldShow){memRuntime.panelOpen=false;memRuntime.panelManualPos=null;if(panelEl)panelEl.hidden=true;memRuntime.banGuideHaloMid='';hideMemCountdownBubble();hideMemCardAskBubble(true);if(!ctx)hideActionPortalToast();}
 updateMemFabPendingDot();updateQuickToolCapsuleUI();}
@@ -9162,146 +9234,297 @@ if(memRuntime.countdownVisible||memRuntime.panelOpen){memRuntime.pendingRound1As
 clearTimeout(memRuntime.round1AskTimer);memRuntime.round1AskTimer=setTimeout(()=>{memRuntime.round1AskTimer=0;const cNow=getActiveChatContext();if(!cNow||cNow.momentId!==mid||!memZoneCfg.enabled||getEffectiveMemMode(mid)!=='memory')return;if(memRuntime.countdownVisible||memRuntime.panelOpen||memRuntime.isStreaming){memRuntime.pendingRound1AskMid=mid;return;}
 if(memZoneCfg.cardMemTypeByMoment[mid]!=='unsure')return;showMemCardAskBubble('round1',mid);},550);}
 async function applyCardAskSelection(mid,choice,customPresetId=''){const targetMid=String(mid||(getActiveChatContext()&&getActiveChatContext().momentId)||'').trim();if(!targetMid)return;hideMemCardAskBubble();memRuntime.pendingRound1AskMid='';if(choice==='custom'&&customPresetId){const pr=getAllMemPresets().find((x)=>x.id===customPresetId);if(!pr)return;memZoneCfg.presetByMoment[targetMid]=pr.id;memZoneCfg.cardMemTypeByMoment[targetMid]=pr.cardType==='builtin'?'builtin':'none';await saveMemZoneCfgNow();pushMemBridgeConfig();await syncPersonaDirectiveForMoment(targetMid,{enable:true,userConfirmed:true,forceReplace:true});if(memRuntime.panelOpen)renderMemPortalFabAndPanel();return;}
-if(choice==='none'){memZoneCfg.presetByMoment[targetMid]='new_mem';memZoneCfg.cardMemTypeByMoment[targetMid]='none';await saveMemZoneCfgNow();pushMemBridgeConfig();const res=await syncPersonaDirectiveForMoment(targetMid,{enable:true,userConfirmed:true,forceReplace:true});if(res&&res.unsupported&&!res.notified){showMemPortalToast('本卡已选用「新建记忆区」· 即时附带','ok');}else if(res&&res.alreadyPresent){showMemPortalToast('本卡已记住无自带记忆区，保持「新建记忆区」','ok');}
-if(memRuntime.panelOpen)renderMemPortalFabAndPanel();return;}
-if(choice==='unsure'){memZoneCfg.presetByMoment[targetMid]='new_mem';memZoneCfg.cardMemTypeByMoment[targetMid]='unsure';await saveMemZoneCfgNow();pushMemBridgeConfig();const res=await syncPersonaDirectiveForMoment(targetMid,{enable:true,userConfirmed:true,forceReplace:true,silent:true});if(res&&res.changed){showMemRefreshToast('先用「新建记忆区」（首轮后再问），刷新生效');}else{showMemPortalToast('先用「新建记忆区」，第 1 轮回复后再帮你确认','ok');}
-if(memRuntime.panelOpen)renderMemPortalFabAndPanel();return;}
-if(choice==='builtin'){memZoneCfg.presetByMoment[targetMid]='replace_mem';memZoneCfg.cardMemTypeByMoment[targetMid]='builtin';await saveMemZoneCfgNow();pushMemBridgeConfig();hideMemCountdownBubble();memRuntime.activePortalView='memory';memRuntime.panelOpen=true;memRuntime.banGuideHaloMid=targetMid;renderMemPortalFabAndPanel();setTimeout(()=>{try{const bar=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('.rbh-mem-block-bar');if(bar&&typeof bar.scrollIntoView==='function'){bar.scrollIntoView({behavior:'smooth',block:'nearest'});}}catch(_){}},60);const res=await syncPersonaDirectiveForMoment(targetMid,{enable:true,userConfirmed:true,forceReplace:true});if(res&&res.unsupported&&!res.notified){showMemPortalToast('已切「替换原卡记忆区」· 可点下方开关禁用原卡','ok');}
-if(memRuntime.panelOpen)renderMemPortalFabAndPanel();}}
-function showMemCardAskBubble(mode='entry',momentId=''){const ctx=getActiveChatContext();const mid=String(momentId||(ctx&&ctx.momentId)||'').trim();if(!mid||!memZoneCfg.enabled||getEffectiveMemMode(mid)!=='memory')return;if(memRuntime.panelOpen||memRuntime.countdownVisible)return;const sh=ensureMemPortal();const askEl=sh.querySelector('#rbh-mem-ask');if(!askEl)return;clearTimeout(memRuntime.askHideTimer);memRuntime.askHideTimer=0;memRuntime.askCardMode=mode;memRuntime.askCardMomentId=mid;const isRound1=mode==='round1';const customs=Array.isArray(memZoneCfg.customPresets)?memZoneCfg.customPresets:[];const starMiniSvg='<svg class="rbh-ask-opt-star" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1 L9.45 6.55 L15 8 L9.45 9.45 L8 15 L6.55 9.45 L1 8 L6.55 6.55 Z" fill="currentColor"/></svg>';const bgAstrolabeSvg=`
+if(choice==='none'){memZoneCfg.presetByMoment[targetMid]='new_mem';memZoneCfg.cardMemTypeByMoment[targetMid]='none';await saveMemZoneCfgNow();pushMemBridgeConfig();await syncPersonaDirectiveForMoment(targetMid,{enable:true,userConfirmed:true,forceReplace:true});if(memRuntime.panelOpen)renderMemPortalFabAndPanel();return;}
+if(choice==='unsure'){memZoneCfg.presetByMoment[targetMid]='new_mem';memZoneCfg.cardMemTypeByMoment[targetMid]='unsure';await saveMemZoneCfgNow();pushMemBridgeConfig();await syncPersonaDirectiveForMoment(targetMid,{enable:true,userConfirmed:true,forceReplace:true});if(memRuntime.panelOpen)renderMemPortalFabAndPanel();return;}
+if(choice==='builtin'){memZoneCfg.presetByMoment[targetMid]='replace_mem';memZoneCfg.cardMemTypeByMoment[targetMid]='builtin';memRuntime.banGuideHaloMid=targetMid;await saveMemZoneCfgNow();pushMemBridgeConfig();await syncPersonaDirectiveForMoment(targetMid,{enable:true,userConfirmed:true,forceReplace:true});if(memRuntime.panelOpen)renderMemPortalFabAndPanel();}}
+function showMemCardAskBubble(mode='entry',momentId=''){const ctx=getActiveChatContext();const mid=String(momentId||(ctx&&ctx.momentId)||'').trim();if(!mid||!memZoneCfg.enabled||getEffectiveMemMode(mid)!=='memory')return;if(memRuntime.panelOpen||memRuntime.countdownVisible)return;const sh=ensureMemPortal();const askEl=sh.querySelector('#rbh-mem-ask');if(!askEl)return;clearTimeout(memRuntime.askHideTimer);memRuntime.askHideTimer=0;memRuntime.askCardMode=mode;memRuntime.askCardMomentId=mid;const isRound1=mode==='round1';const customs=Array.isArray(memZoneCfg.customPresets)?memZoneCfg.customPresets:[];const bgAstrolabeSvg=`
       <div class="rbh-ask-bg-clip" aria-hidden="true">
-        <svg class="rbh-ask-bg-astro" viewBox="0 0 300 210" preserveAspectRatio="xMidYMid slice">
+        <svg class="rbh-ask-bg-astro" viewBox="0 0 224 106" preserveAspectRatio="xMidYMid slice">
           <defs>
-            <radialGradient id="rbhAskAstroMist" cx="50%" cy="46%" r="54%">
-              <stop offset="0%" stop-color="#D6EAFF" stop-opacity="0.16"/>
-              <stop offset="55%" stop-color="#9CC4F4" stop-opacity="0.05"/>
-              <stop offset="100%" stop-color="#9CC4F4" stop-opacity="0"/>
+            <linearGradient id="rbhAskAstroFadeL" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="40%" stop-color="#ffffff" stop-opacity="0.72"/>
+              <stop offset="60%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <mask id="rbhAskAstroMaskL">
+              <rect x="0" y="0" width="224" height="106" fill="url(#rbhAskAstroFadeL)"/>
+            </mask>
+            <linearGradient id="rbhAskAstroFadeR" x1="100%" y1="50%" x2="0%" y2="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="1"/>
+              <stop offset="28%" stop-color="#ffffff" stop-opacity="0.82"/>
+              <stop offset="44%" stop-color="#ffffff" stop-opacity="0"/>
+            </linearGradient>
+            <mask id="rbhAskAstroMaskR">
+              <rect x="0" y="0" width="224" height="106" fill="url(#rbhAskAstroFadeR)"/>
+            </mask>
+            <radialGradient id="rbhAskLeftGlow" cx="10%" cy="84%" r="50%">
+              <stop offset="0%" stop-color="#9AC6F8" stop-opacity="0.16"/>
+              <stop offset="62%" stop-color="#9AC6F8" stop-opacity="0.04"/>
+              <stop offset="100%" stop-color="#9AC6F8" stop-opacity="0"/>
             </radialGradient>
-          </defs>
-          <circle cx="150" cy="105" r="96" fill="url(#rbhAskAstroMist)"/>
-          <g stroke="rgba(218,236,255,0.22)" fill="none">
-            <line x1="150" y1="8" x2="150" y2="202" stroke-width="0.55" stroke-dasharray="2 5" opacity="0.55"/>
-            <line x1="34" y1="105" x2="266" y2="105" stroke-width="0.55" stroke-dasharray="2 5" opacity="0.45"/>
-            <circle cx="150" cy="105" r="88" stroke-width="0.6" opacity="0.42"/>
-            <circle cx="150" cy="105" r="46" stroke-width="0.55" opacity="0.38"/>
-          </g>
-          <g class="rbh-ask-bg-ring-outer" fill="none" stroke="rgba(222,238,255,0.34)">
-            <circle cx="150" cy="105" r="76" stroke-width="0.7" stroke-dasharray="2.4 4.2"/>
-            <circle cx="150" cy="105" r="64" stroke-width="0.55" stroke-dasharray="14 9 3 9" opacity="0.65"/>
-            <line x1="150" y1="22" x2="150" y2="30" stroke-width="0.8"/>
-            <line x1="150" y1="180" x2="150" y2="188" stroke-width="0.8"/>
-            <line x1="67" y1="105" x2="75" y2="105" stroke-width="0.8"/>
-            <line x1="225" y1="105" x2="233" y2="105" stroke-width="0.8"/>
-            <circle cx="150" cy="29" r="1.4" fill="#EFF7FF" stroke="none" opacity="0.85"/>
-            <circle cx="226" cy="105" r="1.1" fill="#CFE4FF" stroke="none" opacity="0.72"/>
-            <polygon points="96,51 98.5,53.5 96,56 93.5,53.5" fill="rgba(226,240,255,0.45)" stroke="none"/>
-            <polygon points="204,154 206.5,156.5 204,159 201.5,156.5" fill="rgba(226,240,255,0.45)" stroke="none"/>
-          </g>
-          <g class="rbh-ask-bg-ring-inner" fill="none" stroke="rgba(216,235,255,0.28)">
-            <circle cx="150" cy="105" r="54" stroke-width="0.65" stroke-dasharray="1.4 3.4"/>
-            <polygon points="150,56 184,105 150,154 116,105" stroke-width="0.55" opacity="0.52"/>
-            <polygon points="116,71 184,71 184,139 116,139" stroke-width="0.48" opacity="0.34"/>
-            <circle cx="150" cy="159" r="1.2" fill="#E6F2FF" stroke="none" opacity="0.8"/>
-          </g>
-          <g fill="#EAF4FF">
-            <circle class="rbh-ask-bg-dust" cx="56" cy="48" r="1.1"/>
-            <circle class="rbh-ask-bg-dust d2" cx="244" cy="54" r="1.0"/>
-            <circle class="rbh-ask-bg-dust d3" cx="68" cy="166" r="0.95"/>
-            <circle class="rbh-ask-bg-dust d4" cx="236" cy="158" r="1.15"/>
-          </g>
-        </svg>
-        <span class="rbh-ask-sheen"></span>
-      </div>
-    `;const crestSvg=`
-      <div class="rbh-mem-ask-crest rbh-ask-stagger" style="--st-d:30ms;" aria-hidden="true">
-        <svg viewBox="0 0 186 22">
-          <defs>
-            <linearGradient id="rbhAskLineL" x1="0%" y1="50%" x2="100%" y2="50%">
-              <stop offset="0%" stop-color="#D8EAFF" stop-opacity="0"/>
-              <stop offset="100%" stop-color="#DCEEFF" stop-opacity="0.65"/>
+            <radialGradient id="rbhAskRightGlow" cx="90%" cy="72%" r="36%">
+              <stop offset="0%" stop-color="#9EC8F8" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="#9EC8F8" stop-opacity="0"/>
+            </radialGradient>
+            <radialGradient id="rbhAskMoonMist" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#D8EAFF" stop-opacity="0.22"/>
+              <stop offset="65%" stop-color="#B8D6FA" stop-opacity="0.06"/>
+              <stop offset="100%" stop-color="#B8D6FA" stop-opacity="0"/>
+            </radialGradient>
+            <linearGradient id="rbhAskRiverLine" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0"/>
+              <stop offset="18%" stop-color="#DCEBFF" stop-opacity="0.38"/>
+              <stop offset="50%" stop-color="#ffffff" stop-opacity="0.62"/>
+              <stop offset="82%" stop-color="#DCEBFF" stop-opacity="0.36"/>
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
             </linearGradient>
-            <linearGradient id="rbhAskLineR" x1="0%" y1="50%" x2="100%" y2="50%">
-              <stop offset="0%" stop-color="#DCEEFF" stop-opacity="0.65"/>
-              <stop offset="100%" stop-color="#D8EAFF" stop-opacity="0"/>
+            <linearGradient id="rbhAskRiverBlue" x1="0%" y1="50%" x2="100%" y2="50%">
+              <stop offset="0%" stop-color="#9BC4F6" stop-opacity="0"/>
+              <stop offset="22%" stop-color="#9BC4F6" stop-opacity="0.28"/>
+              <stop offset="55%" stop-color="#C8E0FC" stop-opacity="0.36"/>
+              <stop offset="84%" stop-color="#9BC4F6" stop-opacity="0.24"/>
+              <stop offset="100%" stop-color="#9BC4F6" stop-opacity="0"/>
             </linearGradient>
           </defs>
-          <line x1="6" y1="11" x2="71" y2="11" stroke="url(#rbhAskLineL)" stroke-width="0.7"/>
-          <line x1="115" y1="11" x2="180" y2="11" stroke="url(#rbhAskLineR)" stroke-width="0.7"/>
-          <polygon points="50,8.5 52.5,11 50,13.5 47.5,11" fill="none" stroke="rgba(222,238,255,0.62)" stroke-width="0.75"/>
-          <polygon points="136,8.5 138.5,11 136,13.5 133.5,11" fill="none" stroke="rgba(222,238,255,0.62)" stroke-width="0.75"/>
-          <circle cx="36" cy="11" r="0.9" fill="rgba(224,240,255,0.52)"/>
-          <circle cx="150" cy="11" r="0.9" fill="rgba(224,240,255,0.52)"/>
-          <g class="rbh-ask-crest-orbit-o">
-            <circle cx="93" cy="11" r="9.2" fill="none" stroke="rgba(218,236,255,0.44)" stroke-width="0.68" stroke-dasharray="1.6 2.6"/>
-            <circle cx="93" cy="1.8" r="0.95" fill="#F4F9FF" opacity="0.92"/>
-            <circle cx="102.2" cy="11" r="0.7" fill="#CFE4FF" opacity="0.76"/>
+          <rect x="0" y="0" width="224" height="106" fill="url(#rbhAskLeftGlow)"/>
+          <rect x="0" y="0" width="224" height="106" fill="url(#rbhAskRightGlow)"/>
+
+          <!-- 左侧 · 精密 36 刻度天文仪 + 左下精细八芒罗盘星核（三层异向旋转） -->
+          <g mask="url(#rbhAskAstroMaskL)">
+            <g transform="translate(20, 86)">
+              <g class="rbh-ask-astro-o" fill="none" stroke="rgba(226, 238, 255, 0.54)">
+                <circle cx="0" cy="0" r="84" stroke-width="0.50" opacity="0.44"/>
+                <circle cx="0" cy="0" r="77" stroke-width="0.66" stroke-dasharray="2.4 3.4"/>
+                <line x1="74.4" y1="5.2" x2="80.4" y2="5.6" stroke-width="0.6" opacity="0.86"/><line x1="74.1" y1="18.5" x2="76.8" y2="19.2" stroke-width="0.42" opacity="0.4"/><line x1="69.8" y1="31.1" x2="72.4" y2="32.2" stroke-width="0.42" opacity="0.4"/><line x1="61.8" y1="41.7" x2="66.8" y2="45.1" stroke-width="0.6" opacity="0.86"/><line x1="55.0" y1="53.1" x2="57.0" y2="55.0" stroke-width="0.42" opacity="0.4"/><line x1="44.9" y1="61.8" x2="46.6" y2="64.1" stroke-width="0.42" opacity="0.4"/><line x1="32.7" y1="67.1" x2="35.3" y2="72.4" stroke-width="0.6" opacity="0.86"/><line x1="21.1" y1="73.4" x2="21.8" y2="76.1" stroke-width="0.42" opacity="0.4"/><line x1="8.0" y1="76.0" x2="8.3" y2="78.8" stroke-width="0.42" opacity="0.4"/><line x1="-5.2" y1="74.4" x2="-5.6" y2="80.4" stroke-width="0.6" opacity="0.86"/><line x1="-18.5" y1="74.1" x2="-19.2" y2="76.8" stroke-width="0.42" opacity="0.4"/><line x1="-31.1" y1="69.8" x2="-32.2" y2="72.4" stroke-width="0.42" opacity="0.4"/><line x1="-41.7" y1="61.8" x2="-45.1" y2="66.8" stroke-width="0.6" opacity="0.86"/><line x1="-53.1" y1="55.0" x2="-55.0" y2="57.0" stroke-width="0.42" opacity="0.4"/><line x1="-61.8" y1="44.9" x2="-64.1" y2="46.6" stroke-width="0.42" opacity="0.4"/><line x1="-67.1" y1="32.7" x2="-72.4" y2="35.3" stroke-width="0.6" opacity="0.86"/><line x1="-73.4" y1="21.1" x2="-76.1" y2="21.8" stroke-width="0.42" opacity="0.4"/><line x1="-76.0" y1="8.0" x2="-78.8" y2="8.3" stroke-width="0.42" opacity="0.4"/><line x1="-74.4" y1="-5.2" x2="-80.4" y2="-5.6" stroke-width="0.6" opacity="0.86"/><line x1="-74.1" y1="-18.5" x2="-76.8" y2="-19.2" stroke-width="0.42" opacity="0.4"/><line x1="-69.8" y1="-31.1" x2="-72.4" y2="-32.2" stroke-width="0.42" opacity="0.4"/><line x1="-61.8" y1="-41.7" x2="-66.8" y2="-45.1" stroke-width="0.6" opacity="0.86"/><line x1="-55.0" y1="-53.1" x2="-57.0" y2="-55.0" stroke-width="0.42" opacity="0.4"/><line x1="-44.9" y1="-61.8" x2="-46.6" y2="-64.1" stroke-width="0.42" opacity="0.4"/><line x1="-32.7" y1="-67.1" x2="-35.3" y2="-72.4" stroke-width="0.6" opacity="0.86"/><line x1="-21.1" y1="-73.4" x2="-21.8" y2="-76.1" stroke-width="0.42" opacity="0.4"/><line x1="-8.0" y1="-76.0" x2="-8.3" y2="-78.8" stroke-width="0.42" opacity="0.4"/><line x1="5.2" y1="-74.4" x2="5.6" y2="-80.4" stroke-width="0.6" opacity="0.86"/><line x1="18.5" y1="-74.1" x2="19.2" y2="-76.8" stroke-width="0.42" opacity="0.4"/><line x1="31.1" y1="-69.8" x2="32.2" y2="-72.4" stroke-width="0.42" opacity="0.4"/><line x1="41.7" y1="-61.8" x2="45.1" y2="-66.8" stroke-width="0.6" opacity="0.86"/><line x1="53.1" y1="-55.0" x2="55.0" y2="-57.0" stroke-width="0.42" opacity="0.4"/><line x1="61.8" y1="-44.9" x2="64.1" y2="-46.6" stroke-width="0.42" opacity="0.4"/><line x1="67.1" y1="-32.7" x2="72.4" y2="-35.3" stroke-width="0.6" opacity="0.86"/><line x1="73.4" y1="-21.1" x2="76.1" y2="-21.8" stroke-width="0.42" opacity="0.4"/><line x1="76.0" y1="-8.0" x2="78.8" y2="-8.3" stroke-width="0.42" opacity="0.4"/>
+                <circle cx="65.8" cy="-41.6" r="1.55" fill="#ffffff" stroke="rgba(196,220,252,0.86)" stroke-width="0.52"/>
+                <circle cx="78.8" cy="-17.8" r="2.0" fill="none" stroke="rgba(232,242,255,0.78)" stroke-width="0.55"/>
+                <circle cx="35.8" cy="-68.2" r="1.25" fill="#ffffff" stroke="none" opacity="0.88"/>
+              </g>
+              <g class="rbh-ask-astro-m" fill="none" stroke="rgba(198, 220, 248, 0.40)">
+                <circle cx="0" cy="0" r="61" stroke-width="0.55" stroke-dasharray="10 4.5 1.8 4.5"/>
+                <circle cx="0" cy="0" r="57.5" stroke-width="0.42" opacity="0.52"/>
+                <polygon points="0,-57 57,0 0,57 -57,0" stroke-width="0.46" opacity="0.58"/>
+                <rect x="-40.3" y="-40.3" width="80.6" height="80.6" stroke-width="0.42" opacity="0.50"/>
+                <circle cx="51.2" cy="-21.8" r="1.15" fill="#ffffff" stroke="rgba(196,220,252,0.72)" stroke-width="0.48"/>
+              </g>
+              <g fill="none">
+                <ellipse cx="0" cy="0" rx="82" ry="32" transform="rotate(-30)" stroke="rgba(218, 234, 255, 0.40)" stroke-width="0.52"/>
+                <ellipse cx="0" cy="0" rx="70" ry="24" transform="rotate(22)" stroke="rgba(186, 212, 246, 0.28)" stroke-width="0.48" stroke-dasharray="2.2 3.2"/>
+              </g>
+              <!-- 左下精细八向罗盘星核（彻底替换空洞圆） -->
+              <g class="rbh-ask-astro-i" fill="none" stroke="rgba(216, 232, 252, 0.54)">
+                <circle cx="0" cy="0" r="41" stroke-width="0.52" stroke-dasharray="2.0 3.2" opacity="0.72"/>
+                <circle cx="0" cy="0" r="24.2" stroke-width="0.52" stroke-dasharray="1.4 2.0" opacity="0.80"/>
+                <circle cx="0" cy="0" r="19.5" stroke-width="0.48" opacity="0.68"/>
+                <line x1="19.4" y1="0.0" x2="24.0" y2="0.0" stroke-width="0.48" opacity="0.72"/><line x1="20.5" y1="5.5" x2="22.2" y2="6.0" stroke-width="0.36" opacity="0.38"/><line x1="18.4" y1="10.6" x2="19.9" y2="11.5" stroke-width="0.36" opacity="0.38"/><line x1="13.7" y1="13.7" x2="17.0" y2="17.0" stroke-width="0.48" opacity="0.72"/><line x1="10.6" y1="18.4" x2="11.5" y2="19.9" stroke-width="0.36" opacity="0.38"/><line x1="5.5" y1="20.5" x2="6.0" y2="22.2" stroke-width="0.36" opacity="0.38"/><line x1="0.0" y1="19.4" x2="0.0" y2="24.0" stroke-width="0.48" opacity="0.72"/><line x1="-5.5" y1="20.5" x2="-6.0" y2="22.2" stroke-width="0.36" opacity="0.38"/><line x1="-10.6" y1="18.4" x2="-11.5" y2="19.9" stroke-width="0.36" opacity="0.38"/><line x1="-13.7" y1="13.7" x2="-17.0" y2="17.0" stroke-width="0.48" opacity="0.72"/><line x1="-18.4" y1="10.6" x2="-19.9" y2="11.5" stroke-width="0.36" opacity="0.38"/><line x1="-20.5" y1="5.5" x2="-22.2" y2="6.0" stroke-width="0.36" opacity="0.38"/><line x1="-19.4" y1="0.0" x2="-24.0" y2="0.0" stroke-width="0.48" opacity="0.72"/><line x1="-20.5" y1="-5.5" x2="-22.2" y2="-6.0" stroke-width="0.36" opacity="0.38"/><line x1="-18.4" y1="-10.6" x2="-19.9" y2="-11.5" stroke-width="0.36" opacity="0.38"/><line x1="-13.7" y1="-13.7" x2="-17.0" y2="-17.0" stroke-width="0.48" opacity="0.72"/><line x1="-10.6" y1="-18.4" x2="-11.5" y2="-19.9" stroke-width="0.36" opacity="0.38"/><line x1="-5.5" y1="-20.5" x2="-6.0" y2="-22.2" stroke-width="0.36" opacity="0.38"/><line x1="-0.0" y1="-19.4" x2="-0.0" y2="-24.0" stroke-width="0.48" opacity="0.72"/><line x1="5.5" y1="-20.5" x2="6.0" y2="-22.2" stroke-width="0.36" opacity="0.38"/><line x1="10.6" y1="-18.4" x2="11.5" y2="-19.9" stroke-width="0.36" opacity="0.38"/><line x1="13.7" y1="-13.7" x2="17.0" y2="-17.0" stroke-width="0.48" opacity="0.72"/><line x1="18.4" y1="-10.6" x2="19.9" y2="-11.5" stroke-width="0.36" opacity="0.38"/><line x1="20.5" y1="-5.5" x2="22.2" y2="-6.0" stroke-width="0.36" opacity="0.38"/>
+                <circle cx="0" cy="0" r="11.5" stroke-width="0.45" opacity="0.52"/>
+                <polygon points="0,-16.5 2.4,-2.4 16.5,0 2.4,2.4 0,16.5 -2.4,2.4 -16.5,0 -2.4,-2.4" fill="rgba(222,238,255,0.14)" stroke="rgba(232,244,255,0.78)" stroke-width="0.52"/>
+                <polygon points="10.2,-10.2 1.6,-1.6 10.2,10.2 1.6,1.6 -10.2,10.2 -1.6,1.6 -10.2,-10.2 -1.6,-1.6" stroke="rgba(212,230,252,0.52)" stroke-width="0.44"/>
+                <circle cx="0" cy="0" r="1.4" fill="#ffffff" stroke="none"/>
+              </g>
+            </g>
           </g>
-          <g class="rbh-ask-crest-orbit-i">
-            <polygon points="93,5.2 98.8,11 93,16.8 87.2,11" fill="none" stroke="rgba(226,240,255,0.52)" stroke-width="0.68"/>
-            <circle cx="93" cy="11" r="6.2" fill="none" stroke="rgba(210,232,255,0.28)" stroke-width="0.55"/>
+
+          <!-- 左上空心星月（图2风格圆润弯月 · 纯空心银丝 + 月怀微星 + 细虚线小光环 + 5.6s 渐隐渐显呼吸） -->
+          <g transform="translate(36, 43)">
+            <g class="rbh-ask-astro-moon">
+              <circle cx="0" cy="0" r="15.5" fill="url(#rbhAskMoonMist)"/>
+              <circle cx="0" cy="0" r="12.6" fill="none" stroke="rgba(226, 240, 255, 0.34)" stroke-width="0.5" stroke-dasharray="0.9 2.2"/>
+              <g transform="rotate(-16)">
+                <path d="M 3.3,-8.0 A 8.4,8.4 0 1,0 4.6,7.4 A 6.0,6.0 0 1,1 3.3,-8.0 Z" fill="none" stroke="rgba(244, 250, 255, 0.92)" stroke-width="0.82" stroke-linejoin="round"/>
+                <g transform="translate(3.6, -1.0)">
+                  <path class="rbh-ask-astro-moon-star" d="M0,-2.6 L0.6,-0.6 L2.6,0 L0.6,0.6 L0,2.6 L-0.6,0.6 L-2.6,0 L-0.6,-0.6 Z" fill="#ffffff"/>
+                </g>
+              </g>
+            </g>
           </g>
-          <path class="rbh-ask-crest-core" d="M93 6.1 L94.2 9.8 L97.9 11 L94.2 12.2 L93 15.9 L91.8 12.2 L88.1 11 L91.8 9.8 Z" fill="#F6FAFF"/>
+
+          <!-- 右侧 · 丰富精密星盘（按效果图密度重构：外圈小月相与星珠 + 星座折线连星 + 36刻度环 + 双倾斜椭圆 + 放射星核，三层异向慢旋） -->
+          <g mask="url(#rbhAskAstroMaskR)">
+            <g transform="translate(194, 72)" fill="none">
+              <!-- 外环（逆时针 54s）：虚线轨 + 4中空行星节点 + 4迷你月相 -->
+              <g class="rbh-ask-mini-o" stroke="rgba(214, 232, 255, 0.44)">
+                <circle cx="0" cy="0" r="39" stroke-width="0.52" opacity="0.58"/>
+                <circle cx="0" cy="0" r="35" stroke-width="0.58" stroke-dasharray="2.4 2.8"/>
+                <circle cx="0" cy="-35" r="2.1" fill="rgba(16,22,36,0.75)" stroke="rgba(228,240,255,0.72)" stroke-width="0.55"/>
+                <circle cx="35" cy="0" r="1.9" fill="rgba(16,22,36,0.75)" stroke="rgba(228,240,255,0.70)" stroke-width="0.52"/>
+                <circle cx="0" cy="35" r="2.1" fill="rgba(16,22,36,0.75)" stroke="rgba(228,240,255,0.72)" stroke-width="0.55"/>
+                <circle cx="-35" cy="0" r="1.9" fill="rgba(16,22,36,0.75)" stroke="rgba(228,240,255,0.70)" stroke-width="0.52"/>
+                <!-- 4 处微缩月相点缀 -->
+                <path d="M 24.8,-26.6 A 2.1,2.1 0 1,0 24.8,-22.4 A 1.5,1.5 0 1,1 24.8,-26.6 Z" fill="rgba(232,244,255,0.68)" stroke="none"/>
+                <path d="M -24.8,-26.6 A 2.1,2.1 0 1,0 -24.8,-22.4 A 1.5,1.5 0 1,1 -24.8,-26.6 Z" fill="rgba(232,244,255,0.68)" stroke="none"/>
+                <path d="M -24.8,22.4 A 2.1,2.1 0 1,1 -24.8,26.6 A 1.5,1.5 0 1,0 -24.8,22.4 Z" fill="rgba(232,244,255,0.65)" stroke="none"/>
+                <circle cx="24.8" cy="24.8" r="1.6" fill="rgba(224,238,255,0.52)" stroke="rgba(232,244,255,0.76)" stroke-width="0.45"/>
+              </g>
+              <!-- 中环（顺时针 34s）：36 细密刻度盘 + 两组精细星座折线连星 -->
+              <g class="rbh-ask-mini-m" stroke="rgba(208, 228, 252, 0.44)">
+                <circle cx="0" cy="0" r="29" stroke-width="0.48" opacity="0.66"/>
+                <circle cx="0" cy="0" r="24.2" stroke-width="0.45" opacity="0.58"/>
+                <line x1="23.3" y1="2.0" x2="27.9" y2="2.4" stroke-width="0.48" opacity="0.78"/><line x1="24.3" y1="6.5" x2="26.1" y2="7.0" stroke-width="0.35" opacity="0.38"/><line x1="22.8" y1="10.6" x2="24.5" y2="11.4" stroke-width="0.35" opacity="0.38"/><line x1="19.2" y1="13.4" x2="22.9" y2="16.1" stroke-width="0.48" opacity="0.78"/><line x1="17.8" y1="17.8" x2="19.1" y2="19.1" stroke-width="0.35" opacity="0.38"/><line x1="14.5" y1="20.6" x2="15.5" y2="22.1" stroke-width="0.35" opacity="0.38"/><line x1="9.9" y1="21.2" x2="11.8" y2="25.4" stroke-width="0.48" opacity="0.78"/><line x1="6.5" y1="24.3" x2="7.0" y2="26.1" stroke-width="0.35" opacity="0.38"/><line x1="2.2" y1="25.1" x2="2.4" y2="26.9" stroke-width="0.35" opacity="0.38"/><line x1="-2.0" y1="23.3" x2="-2.4" y2="27.9" stroke-width="0.48" opacity="0.78"/><line x1="-6.5" y1="24.3" x2="-7.0" y2="26.1" stroke-width="0.35" opacity="0.38"/><line x1="-10.6" y1="22.8" x2="-11.4" y2="24.5" stroke-width="0.35" opacity="0.38"/><line x1="-13.4" y1="19.2" x2="-16.1" y2="22.9" stroke-width="0.48" opacity="0.78"/><line x1="-17.8" y1="17.8" x2="-19.1" y2="19.1" stroke-width="0.35" opacity="0.38"/><line x1="-20.6" y1="14.5" x2="-22.1" y2="15.5" stroke-width="0.35" opacity="0.38"/><line x1="-21.2" y1="9.9" x2="-25.4" y2="11.8" stroke-width="0.48" opacity="0.78"/><line x1="-24.3" y1="6.5" x2="-26.1" y2="7.0" stroke-width="0.35" opacity="0.38"/><line x1="-25.1" y1="2.2" x2="-26.9" y2="2.4" stroke-width="0.35" opacity="0.38"/><line x1="-23.3" y1="-2.0" x2="-27.9" y2="-2.4" stroke-width="0.48" opacity="0.78"/><line x1="-24.3" y1="-6.5" x2="-26.1" y2="-7.0" stroke-width="0.35" opacity="0.38"/><line x1="-22.8" y1="-10.6" x2="-24.5" y2="-11.4" stroke-width="0.35" opacity="0.38"/><line x1="-19.2" y1="-13.4" x2="-22.9" y2="-16.1" stroke-width="0.48" opacity="0.78"/><line x1="-17.8" y1="-17.8" x2="-19.1" y2="-19.1" stroke-width="0.35" opacity="0.38"/><line x1="-14.5" y1="-20.6" x2="-15.5" y2="-22.1" stroke-width="0.35" opacity="0.38"/><line x1="-9.9" y1="-21.2" x2="-11.8" y2="-25.4" stroke-width="0.48" opacity="0.78"/><line x1="-6.5" y1="-24.3" x2="-7.0" y2="-26.1" stroke-width="0.35" opacity="0.38"/><line x1="-2.2" y1="-25.1" x2="-2.4" y2="-26.9" stroke-width="0.35" opacity="0.38"/><line x1="2.0" y1="-23.3" x2="2.4" y2="-27.9" stroke-width="0.48" opacity="0.78"/><line x1="6.5" y1="-24.3" x2="7.0" y2="-26.1" stroke-width="0.35" opacity="0.38"/><line x1="10.6" y1="-22.8" x2="11.4" y2="-24.5" stroke-width="0.35" opacity="0.38"/><line x1="13.4" y1="-19.2" x2="16.1" y2="-22.9" stroke-width="0.48" opacity="0.78"/><line x1="17.8" y1="-17.8" x2="19.1" y2="-19.1" stroke-width="0.35" opacity="0.38"/><line x1="20.6" y1="-14.5" x2="22.1" y2="-15.5" stroke-width="0.35" opacity="0.38"/><line x1="21.2" y1="-9.9" x2="25.4" y2="-11.8" stroke-width="0.48" opacity="0.78"/><line x1="24.3" y1="-6.5" x2="26.1" y2="-7.0" stroke-width="0.35" opacity="0.38"/><line x1="25.1" y1="-2.2" x2="26.9" y2="-2.4" stroke-width="0.35" opacity="0.38"/>
+                <!-- 星座折线 1（左上象限） -->
+                <polyline points="-28,-10 -22,-20 -14,-25 -8,-18 -2,-28" stroke="rgba(224,238,255,0.52)" stroke-width="0.46"/>
+                <circle cx="-28" cy="-10" r="0.95" fill="#ffffff" stroke="none"/>
+                <circle cx="-22" cy="-20" r="1.15" fill="#ffffff" stroke="none"/>
+                <circle cx="-14" cy="-25" r="0.85" fill="#ffffff" stroke="none"/>
+                <circle cx="-8" cy="-18" r="0.9" fill="#ffffff" stroke="none"/>
+                <circle cx="-2" cy="-28" r="1.05" fill="#ffffff" stroke="none"/>
+                <!-- 星座折线 2（右下象限） -->
+                <polyline points="12,-28 22,-20 29,-8 21,6 28,16 14,27" stroke="rgba(224,238,255,0.48)" stroke-width="0.44"/>
+                <circle cx="12" cy="-28" r="0.9" fill="#ffffff" stroke="none"/>
+                <circle cx="22" cy="-20" r="1.1" fill="#ffffff" stroke="none"/>
+                <circle cx="29" cy="-8" r="0.85" fill="#ffffff" stroke="none"/>
+                <circle cx="21" cy="6" r="0.95" fill="#ffffff" stroke="none"/>
+                <circle cx="28" cy="16" r="0.9" fill="#ffffff" stroke="none"/>
+                <circle cx="14" cy="27" r="1.0" fill="#ffffff" stroke="none"/>
+                <!-- 星座折线 3（左下象限） -->
+                <polyline points="-26,12 -18,22 -9,28 -2,21" stroke="rgba(224,238,255,0.46)" stroke-width="0.44"/>
+                <circle cx="-26" cy="12" r="0.9" fill="#ffffff" stroke="none"/>
+                <circle cx="-18" cy="22" r="1.1" fill="#ffffff" stroke="none"/>
+                <circle cx="-9" cy="28" r="0.9" fill="#ffffff" stroke="none"/>
+              </g>
+              <!-- 双倾斜立体椭圆星轨 -->
+              <ellipse cx="0" cy="0" rx="37" ry="13.5" transform="rotate(-26)" stroke="rgba(220, 236, 255, 0.44)" stroke-width="0.50"/>
+              <ellipse cx="0" cy="0" rx="31.5" ry="10.5" transform="rotate(20)" stroke="rgba(196, 220, 252, 0.34)" stroke-width="0.44" stroke-dasharray="1.8 2.4"/>
+              <!-- 内核（逆时针 22s）：多层同心微环 + 八向放射星线 + 中心微星点 -->
+              <g class="rbh-ask-mini-i" stroke="rgba(222, 238, 255, 0.48)">
+                <circle cx="0" cy="0" r="17.5" stroke-width="0.52" stroke-dasharray="1.8 2.4"/>
+                <circle cx="0" cy="0" r="11.5" stroke-width="0.48" opacity="0.72"/>
+                <circle cx="0" cy="0" r="6.2" stroke-width="0.44" opacity="0.66"/>
+                <line x1="0" y1="-17.5" x2="0" y2="17.5" stroke-width="0.38" opacity="0.50"/>
+                <line x1="-17.5" y1="0" x2="17.5" y2="0" stroke-width="0.38" opacity="0.50"/>
+                <line x1="-12.4" y1="-12.4" x2="12.4" y2="12.4" stroke-width="0.36" opacity="0.42"/>
+                <line x1="12.4" y1="-12.4" x2="-12.4" y2="12.4" stroke-width="0.36" opacity="0.42"/>
+                <circle cx="0" cy="0" r="1.4" fill="#ffffff" stroke="none"/>
+              </g>
+            </g>
+          </g>
+          <!-- 右侧外围两枚轻透镂空星饰（呼应参考图） -->
+          <g transform="translate(178, 25) rotate(12)" fill="none">
+            <path class="rbh-ask-spark sp3" d="M0,-4.6 L1.05,-1.05 L4.6,0 L1.05,1.05 L0,4.6 L-1.05,1.05 L-4.6,0 L-1.05,-1.05 Z" stroke="rgba(226,240,255,0.68)" stroke-width="0.55" stroke-linejoin="round"/>
+          </g>
+          <g transform="translate(206, 93) rotate(-14)" fill="none">
+            <path class="rbh-ask-spark sp5" d="M0,-5.4 L1.3,-1.3 L5.4,0 L1.3,1.3 L0,5.4 L-1.3,1.3 L-5.4,0 L-1.3,-1.3 Z" stroke="rgba(222,238,255,0.52)" stroke-width="0.52" stroke-linejoin="round"/>
+          </g>
+
+          <!-- 浅浅流动星河（保留原有动效 · 极轻流动微尘丝） -->
+          <g fill="none" stroke-linecap="round">
+            <path d="M 8,70 C 62,51 140,54 216,43" stroke="url(#rbhAskRiverBlue)" stroke-width="0.62" stroke-dasharray="1.8 8.8 0.7 7.0" class="rbh-ask-river-dust"/>
+            <path d="M 8,67 C 62,48 140,51 216,40" stroke="url(#rbhAskRiverLine)" stroke-width="0.65" stroke-dasharray="1.0 7.2 6.5 9.2 0.9 8.0" class="rbh-ask-river-stream"/>
+            <path d="M 10,65 C 64,46 142,49 214,38" stroke="url(#rbhAskRiverLine)" stroke-width="0.95" stroke-dasharray="0.4 11.8 0.6 14.4 0.8 10.8" opacity="0.78" class="rbh-ask-river-dust"/>
+            <path d="M 8,67 C 62,48 140,51 216,40" stroke="url(#rbhAskRiverLine)" stroke-width="1.25" stroke-dasharray="18 220" class="rbh-ask-river-gleam"/>
+          </g>
+
+          <!-- 随机背景星光闪烁点缀（14 颗错拍微尘与针尖微星，全部避开中轴文字） -->
+          <g fill="#EAF3FF" stroke="none">
+            <g transform="translate(60, 18)"><circle class="rbh-ask-spark sp1" cx="0" cy="0" r="0.85"/></g>
+            <g transform="translate(86, 13)"><circle class="rbh-ask-spark sp4" cx="0" cy="0" r="0.65"/></g>
+            <g transform="translate(148, 15)"><circle class="rbh-ask-spark sp2" cx="0" cy="0" r="0.80"/></g>
+            <g transform="translate(166, 12)"><circle class="rbh-ask-spark sp6" cx="0" cy="0" r="0.60"/></g>
+            <g transform="translate(24, 24)"><circle class="rbh-ask-spark sp5" cx="0" cy="0" r="0.75"/></g>
+            <g transform="translate(56, 54)"><circle class="rbh-ask-spark sp3" cx="0" cy="0" r="0.70"/></g>
+            <g transform="translate(162, 46)"><circle class="rbh-ask-spark sp1" cx="0" cy="0" r="0.78"/></g>
+            <g transform="translate(195, 34)"><circle class="rbh-ask-spark sp4" cx="0" cy="0" r="0.82"/></g>
+            <g transform="translate(65, 92)"><circle class="rbh-ask-spark sp2" cx="0" cy="0" r="0.75"/></g>
+            <g transform="translate(154, 94)"><circle class="rbh-ask-spark sp6" cx="0" cy="0" r="0.72"/></g>
+            <g transform="translate(114, 96)"><circle class="rbh-ask-spark sp3" cx="0" cy="0" r="0.60"/></g>
+            <g transform="translate(48, 72)">
+              <path class="rbh-ask-spark sp4" d="M0,-2.6 L0.55,-0.55 L2.6,0 L0.55,0.55 L0,2.6 L-0.55,0.55 L-2.6,0 L-0.55,-0.55 Z" fill="#DCEBFF"/>
+            </g>
+            <g transform="translate(156, 32)">
+              <path class="rbh-ask-spark sp2" d="M0,-2.3 L0.5,-0.5 L2.3,0 L0.5,0.5 L0,2.3 L-0.5,0.5 L-2.3,0 L-0.5,-0.5 Z" fill="#FFFFFF"/>
+            </g>
+            <g transform="translate(168, 60)">
+              <path class="rbh-ask-spark sp5" d="M0,-2.1 L0.45,-0.45 L2.1,0 L0.45,0.45 L0,2.1 L-0.45,0.45 L-2.1,0 L-0.45,-0.45 Z" fill="#B8D8FC"/>
+            </g>
+          </g>
         </svg>
       </div>
-    `;const bodyInner=!isRound1?`
-      <div class="rbh-mem-ask-head rbh-ask-stagger" style="--st-d:70ms;">
-        <div class="rbh-mem-ask-kicker">MEMORY · ORBIT</div>
-        <div class="rbh-mem-ask-title">这张卡自带记忆区吗？</div>
-        <div class="rbh-mem-ask-sub">本卡独立记住模板 · 随时可在月亮面板切换</div>
+    `;const cornerStarSvg='<svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0.5 L6.05 3.95 L9.5 5 L6.05 6.05 L5 9.5 L3.95 6.05 L0.5 5 L3.95 3.95 Z" fill="currentColor"/></svg>';const kickerStarSvg='<span class="rbh-mem-ask-kicker-star" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M5 0.6 L6.0 4.0 L9.4 5 L6.0 6.0 L5 9.4 L4.0 6.0 L0.6 5 L4.0 4.0 Z" fill="currentColor"/></svg></span>';const titleStarSvg=`
+      <svg class="rbh-ask-title-star" viewBox="0 0 14 14" aria-hidden="true">
+        <g class="rbh-ask-title-star-g">
+          <path d="M7 1.8 L8.1 5.9 L12.2 7 L8.1 8.1 L7 12.2 L5.9 8.1 L1.8 7 L5.9 5.9 Z" fill="none" stroke="rgba(222, 238, 255, 0.72)" stroke-width="0.72" stroke-linejoin="round"/>
+        </g>
+      </svg>
+    `;const divStarSvg=`
+      <svg class="rbh-ask-sep-star" viewBox="0 0 14 14" aria-hidden="true">
+        <path d="M7 1 L8.2 5.8 L13 7 L8.2 8.2 L7 13 L5.8 8.2 L1 7 L5.8 5.8 Z" fill="#E6F1FF"/>
+        <circle cx="7" cy="7" r="1.25" fill="#ffffff"/>
+      </svg>
+    `;const midStar1='<span class="rbh-ask-mid-star s1" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 0.8 L7.1 4.9 L11.2 6 L7.1 7.1 L6 11.2 L4.9 7.1 L0.8 6 L4.9 4.9 Z" fill="currentColor"/></svg></span>';const midStar2='<span class="rbh-ask-mid-star s2" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M6 0.8 L7.1 4.9 L11.2 6 L7.1 7.1 L6 11.2 L4.9 7.1 L0.8 6 L4.9 4.9 Z" fill="currentColor"/></svg></span>';const bodyInner=!isRound1?`
+      <div class="rbh-mem-ask-head rbh-ask-stagger" style="--st-d:55ms;">
+        <div class="rbh-mem-ask-kicker">${kickerStarSvg}<span>MEMORY · ORBIT</span>${kickerStarSvg}</div>
+        <div class="rbh-mem-ask-title-wrap">
+          <div class="rbh-mem-ask-title">这张卡自带记忆区吗？</div>
+          ${titleStarSvg}
+        </div>
+        <div class="rbh-mem-ask-sub">后续可在设置面板切换</div>
       </div>
-      <div class="rbh-mem-ask-sep rbh-ask-stagger" style="--st-d:105ms;" aria-hidden="true"><span class="rbh-mem-ask-sep-dia"></span></div>
-      <div class="rbh-mem-ask-grid">
-        <button type="button" class="rbh-mem-ask-btn rbh-ask-stagger" style="--st-d:130ms;" data-ask-choice="none">
-          ${starMiniSvg}
-          <span class="rbh-mem-ask-btn-main">没有</span>
-          <span class="rbh-mem-ask-btn-sub">新建记忆区</span>
-        </button>
-        <button type="button" class="rbh-mem-ask-btn is-accent rbh-ask-stagger" style="--st-d:175ms;" data-ask-choice="builtin">
-          ${starMiniSvg}
-          <span class="rbh-mem-ask-btn-main">有</span>
-          <span class="rbh-mem-ask-btn-sub">替换·去禁用</span>
-        </button>
-        <button type="button" class="rbh-mem-ask-btn rbh-ask-stagger" style="--st-d:220ms;" data-ask-choice="unsure">
-          ${starMiniSvg}
-          <span class="rbh-mem-ask-btn-main">不确定</span>
-          <span class="rbh-mem-ask-btn-sub">首轮后再问</span>
-        </button>
+      <div class="rbh-mem-ask-sep rbh-ask-stagger" style="--st-d:95ms;" aria-hidden="true">
+        <span class="rbh-ask-sep-line is-l"></span>
+        ${divStarSvg}
+        <span class="rbh-ask-sep-line is-r"></span>
+      </div>
+      <div class="rbh-mem-ask-row rbh-ask-stagger" style="--st-d:140ms;">
+        <div class="rbh-mem-ask-row-inner">
+          <button type="button" class="rbh-mem-ask-btn is-accent" data-ask-choice="builtin">
+            <span class="rbh-ask-opt-idx">01.</span>
+            <span class="rbh-mem-ask-btn-main">有</span>
+          </button>
+          ${midStar1}
+          <button type="button" class="rbh-mem-ask-btn is-rose" data-ask-choice="none">
+            <span class="rbh-ask-opt-idx">02.</span>
+            <span class="rbh-mem-ask-btn-main">没有</span>
+          </button>
+          ${midStar2}
+          <button type="button" class="rbh-mem-ask-btn" data-ask-choice="unsure">
+            <span class="rbh-ask-opt-idx">03.</span>
+            <span class="rbh-mem-ask-btn-main">不确定</span>
+          </button>
+        </div>
       </div>
       ${customs.length?`
-        <div class="rbh-mem-ask-divider rbh-ask-stagger" style="--st-d:250ms;"></div>
-        <div class="rbh-mem-ask-custom rbh-ask-stagger" style="--st-d:270ms;">
-          <span style="font-size:8.8px;color:rgba(196,216,242,0.60);letter-spacing:0.4px;">自定义</span>
+        <div class="rbh-mem-ask-divider rbh-ask-stagger" style="--st-d:190ms;"></div>
+        <div class="rbh-mem-ask-custom rbh-ask-stagger" style="--st-d:215ms;">
           ${customs.slice(0,4).map((cp)=>`<button type="button" class="rbh-mem-ask-chip" data-ask-custom="${escHtml(cp.id)}" title="${escHtml(cp.name)}">${escHtml(cp.name)}</button>`).join('')}
         </div>
       `:''}
     `:`
-      <div class="rbh-mem-ask-head rbh-ask-stagger" style="--st-d:70ms;">
-        <div class="rbh-mem-ask-kicker">ROUND I · CHECK</div>
-        <div class="rbh-mem-ask-title">刚才回复里有原卡记忆区吗？</div>
-        <div class="rbh-mem-ask-sub">选「有」自动切替换模板，并亮起禁用提醒</div>
+      <div class="rbh-mem-ask-head rbh-ask-stagger" style="--st-d:55ms;">
+        <div class="rbh-mem-ask-kicker">${kickerStarSvg}<span>MEMORY · ORBIT</span>${kickerStarSvg}</div>
+        <div class="rbh-mem-ask-title-wrap">
+          <div class="rbh-mem-ask-title">刚才回复有原卡记忆区吗？</div>
+          ${titleStarSvg}
+        </div>
+        <div class="rbh-mem-ask-sub">后续可在设置面板切换</div>
       </div>
-      <div class="rbh-mem-ask-sep rbh-ask-stagger" style="--st-d:105ms;" aria-hidden="true"><span class="rbh-mem-ask-sep-dia"></span></div>
-      <div class="rbh-mem-ask-grid cols-2">
-        <button type="button" class="rbh-mem-ask-btn rbh-ask-stagger" style="--st-d:140ms;" data-ask-choice="none">
-          ${starMiniSvg}
-          <span class="rbh-mem-ask-btn-main">没有</span>
-          <span class="rbh-mem-ask-btn-sub">保持新建·不再问</span>
-        </button>
-        <button type="button" class="rbh-mem-ask-btn is-accent rbh-ask-stagger" style="--st-d:190ms;" data-ask-choice="builtin">
-          ${starMiniSvg}
-          <span class="rbh-mem-ask-btn-main">有</span>
-          <span class="rbh-mem-ask-btn-sub">切替换·去禁用</span>
-        </button>
+      <div class="rbh-mem-ask-sep rbh-ask-stagger" style="--st-d:95ms;" aria-hidden="true">
+        <span class="rbh-ask-sep-line is-l"></span>
+        ${divStarSvg}
+        <span class="rbh-ask-sep-line is-r"></span>
+      </div>
+      <div class="rbh-mem-ask-row rbh-ask-stagger" style="--st-d:140ms;">
+        <div class="rbh-mem-ask-row-inner">
+          <button type="button" class="rbh-mem-ask-btn is-accent" data-ask-choice="builtin">
+            <span class="rbh-ask-opt-idx">01.</span>
+            <span class="rbh-mem-ask-btn-main">有</span>
+          </button>
+          ${midStar2}
+          <button type="button" class="rbh-mem-ask-btn is-rose" data-ask-choice="none">
+            <span class="rbh-ask-opt-idx">02.</span>
+            <span class="rbh-mem-ask-btn-main">没有</span>
+          </button>
+        </div>
       </div>
     `;askEl.innerHTML=`
       <div class="rbh-mem-ask-shell">
+        <span class="rbh-ask-corner-star tl" aria-hidden="true">${cornerStarSvg}</span>
+        <span class="rbh-ask-corner-star br" aria-hidden="true">${cornerStarSvg}</span>
         ${bgAstrolabeSvg}
         <span class="rbh-ask-dock-rail" aria-hidden="true"></span>
         <button type="button" class="rbh-mem-ask-close" data-ask-close aria-label="关闭">×</button>
-        ${crestSvg}
         ${bodyInner}
       </div>
-    `;askEl.classList.remove('is-visible','is-leaving');askEl.hidden=false;positionMemFloatingBox(askEl);requestAnimationFrame(()=>{requestAnimationFrame(()=>{if(memRuntime.askCardMomentId===mid&&!askEl.hidden){askEl.classList.add('is-visible');}});});let picked=false;const spawnOptionStarlight=(btnEl)=>{if(!btnEl)return;btnEl.classList.add('is-sparkling');const offsets=[[-13,-18,0],[-4,-7,35],[5,8,20],[14,19,55]];offsets.forEach(([mx,mx2,delayMs])=>{const sp=document.createElement('span');sp.className='rbh-ask-mote';sp.style.setProperty('--mx',`${mx}px`);sp.style.setProperty('--mx2',`${mx2}px`);if(delayMs)sp.style.animationDelay=`${delayMs}ms`;sp.innerHTML='<svg viewBox="0 0 12 12" style="width:100%;height:100%;display:block;"><path d="M6 0.5 L7.2 4.8 L11.5 6 L7.2 7.2 L6 11.5 L4.8 7.2 L0.5 6 L4.8 4.8 Z" fill="currentColor"/></svg>';btnEl.appendChild(sp);setTimeout(()=>sp.remove(),420);});};askEl.querySelector('[data-ask-close]')?.addEventListener('click',()=>{if(picked)return;picked=true;if(isRound1){memZoneCfg.cardMemTypeByMoment[mid]='none';scheduleSaveMemZoneCfg();}else{memRuntime.dismissedEntryAskMids.add(mid);}
+    `;askEl.classList.remove('is-visible','is-leaving');askEl.hidden=false;positionMemFloatingBox(askEl);requestAnimationFrame(()=>{requestAnimationFrame(()=>{if(memRuntime.askCardMomentId===mid&&!askEl.hidden){askEl.classList.add('is-visible');}});});let picked=false;const spawnOptionStarlight=(btnEl)=>{if(!btnEl)return;btnEl.classList.add('is-sparkling');const offsets=[[-14,-20,0,true],[-5,-8,35,false],[5,9,20,true],[14,20,55,false]];offsets.forEach(([mx,mx2,delayMs,isGold])=>{const sp=document.createElement('span');sp.className=isGold?'rbh-ask-mote is-gold':'rbh-ask-mote';sp.style.setProperty('--mx',`${mx}px`);sp.style.setProperty('--mx2',`${mx2}px`);if(delayMs)sp.style.animationDelay=`${delayMs}ms`;sp.innerHTML='<svg viewBox="0 0 12 12" style="width:100%;height:100%;display:block;"><path d="M6 0.5 L7.2 4.8 L11.5 6 L7.2 7.2 L6 11.5 L4.8 7.2 L0.5 6 L4.8 4.8 Z" fill="currentColor"/></svg>';btnEl.appendChild(sp);setTimeout(()=>sp.remove(),420);});};askEl.querySelector('[data-ask-close]')?.addEventListener('click',()=>{if(picked)return;picked=true;if(isRound1){memZoneCfg.cardMemTypeByMoment[mid]='none';scheduleSaveMemZoneCfg();}else{memRuntime.dismissedEntryAskMids.add(mid);}
 hideMemCardAskBubble();});askEl.querySelectorAll('[data-ask-choice]').forEach((btn)=>{btn.onclick=()=>{if(picked)return;picked=true;const choice=btn.dataset.askChoice;spawnOptionStarlight(btn);setTimeout(()=>void applyCardAskSelection(mid,choice),210);};});askEl.querySelectorAll('[data-ask-custom]').forEach((btn)=>{btn.onclick=()=>{if(picked)return;picked=true;const cid=btn.dataset.askCustom;spawnOptionStarlight(btn);setTimeout(()=>void applyCardAskSelection(mid,'custom',cid),210);};});}
 function showMemCountdownBubble(currentMemText,msgId){if(!memZoneCfg.enabled||!getActiveChatContext()||memRuntime.panelOpen)return;const sh=ensureMemPortal();const popEl=sh.querySelector('#rbh-mem-pop');if(!popEl)return;cancelAnimationFrame(memRuntime.countdownRaf);const secTotal=Math.max(5,Math.min(30,Number(memZoneCfg.popupSeconds)||10));const totalMs=secTotal*1000;memRuntime.countdownTotalMs=totalMs;memRuntime.countdownRemainMs=totalMs;memRuntime.countdownVisible=true;memRuntime.countdownMsgId=String(msgId||'');memRuntime.countdownHoverPaused=false;const snap=snapshotMemDraft();popEl.style.setProperty('--rbh-mem-dur',`${secTotal}s`);popEl.classList.remove('is-paused');popEl.innerHTML=`
       <div class="rbh-mem-pop-head">
@@ -9385,7 +9608,7 @@ probing=true;if(mask.isConnected)renderDlg();try{const hit=await resolveActivePl
 if(hit.kind==='custom'){activeCloudId=hit.platPersonaId;selectedKey=`cloud:${hit.platPersonaId}`;if(!silent)showMemPortalToast(`已锁定当前使用人设「${hit.platTitle}」`,'ok');}else{unsupportedKind=hit.kind==='global'?'global':'default';selectedKey='';if(!silent){showMemPortalToast(`当前为「${unsupportedKind==='global'?'全局人设':'时刻默认人设'}」，不支持直接写入回忆`,'warn');}}}}catch(_){}finally{probing=false;if(mask.isConnected)renderDlg();}};mask.addEventListener('click',(e)=>{if(e.target===mask)mask.remove();});sh.appendChild(mask);renderDlg();void probeActiveMaskForWriteModal(true);}
 function getActiveTabTextValue(tab){if(tab==='cm')return String(memRuntime.draft.cm||'');if(tab==='stm')return numberMemLines(memRuntime.draft.stm||[]);if(tab==='ltm')return numberMemLines(memRuntime.draft.ltm||[]);if(tab==='pm')return numberMemLines(memRuntime.draft.pm||[]);return'';}
 function applyEditorTextToActiveTab(tab,rawVal){if(tab==='cm')memRuntime.draft.cm=String(rawVal||'');else if(tab==='stm')memRuntime.draft.stm=parseEditorTierLines(rawVal);else if(tab==='ltm')memRuntime.draft.ltm=parseEditorTierLines(rawVal);else if(tab==='pm')memRuntime.draft.pm=parseEditorTierLines(rawVal);memRuntime.dirtyDraft=true;memRuntime.statusText='已修改草稿（点「立即写回」生效，或发下条前自动写回）';pushMemBridgeConfig();updateMemFabPendingDot();}
-function ensureQuickToolLiveData(){syncQuickToolFromNative(true);if(!state.currentUser)void syncCurrentUserSnapshot(true);const stale=!state.modelsLoaded||(Date.now()-Number(state.modelsFetchedAt||0))>20000;if(stale&&!state.modelsLoading)void loadModelsList(true);const active=getActiveChatMomentInfo();const mid=active?active.momentId:'';if(!state.officialInstLoading&&state.officialInstLoadedMomentId!== (mid||'__global__')){void loadOfficialInstructionsList(true);}}
+function ensureQuickToolLiveData(){syncQuickToolFromNative(true);if(!state.currentUser)void syncCurrentUserSnapshot(true);const stale=!state.modelsLoaded||(Date.now()-Number(state.modelsFetchedAt||0))>20000;if(stale&&!state.modelsLoading)void loadModelsList(true);const active=getActiveChatMomentInfo();const mid=active?active.momentId:'';if(!state.officialInstLoading&&state.officialInstLoadedMomentId!==(mid||'__global__')){void loadOfficialInstructionsList(true);}}
 function renderQuickToolInstructionsListOnly(panelEl){const listBox=panelEl&&panelEl.querySelector('#qt-inst-list');if(!listBox)return;const kw=String(qtState.instSearch||'').trim().toLowerCase();const terms=kw?kw.split(/[\s,，、]+/).filter(Boolean):[];const rawFiltered=(state.officialInstructions||[]).filter((it)=>{if(!terms.length)return true;const hay=`${it.name} ${it.text}`.toLowerCase();return terms.every((t)=>hay.includes(t));});const list=rawFiltered.slice().sort((a,b)=>{const rankOf=(x)=>(state.officialInstGlobalId===x.id?0:(state.officialInstStoryId===x.id?1:2));return rankOf(a)-rankOf(b);});if(state.officialInstLoading&&!state.officialInstructions.length){listBox.innerHTML='<div style="text-align:center;padding:16px 8px;font-size:11px;color:#557CAB;">正在同步短指令...</div>';return;}
 if(!list.length){listBox.innerHTML=`<div style="text-align:center;padding:14px 8px;font-size:10.5px;color:#8E8784;">${terms.length?'无匹配的短指令':'暂无短指令，点右上角「+ 新建」即可创建'}</div>`;return;}
 listBox.innerHTML=list.map((it)=>{const isGlobal=state.officialInstGlobalId===it.id;const isStory=state.officialInstStoryId===it.id;const tok=estimateRubiiTokens(it.text);const preview=String(it.text||'').replace(/\s+/g,' ').trim();return`
@@ -10145,7 +10368,7 @@ const psChunkSize=160*1024;const psMinChunk=48*1024;const psInline=48*1024;const
 async function psBlob(c,id){if(!/^[0-9a-f]{40}$/.test(id))throw Error('云端文件编号异常');const cached=psBlobCache.get(c.repo+'|'+id);if(cached)return cached;const b=await psHttp(c,'/git/blobs/'+id);if(b.sha!==id||b.size>24000000||!b.content)throw Error('云端文件读取不完整');const text=psUtf(psDecode(b.content.replace(/\s+/g,'')));psCache(c,id,text);return text;}
 async function psRemote(conf,ref=''){if(!/^[a-z0-9-]+\/[a-z0-9_.-]+$/i.test(conf.repo)||/\/\.{1,2}$/.test(conf.repo))throw Error('请填写 用户名/仓库名');const meta=await psHttp(conf,'');if(meta.private!==true||meta.full_name.toLowerCase()!==conf.repo||meta.fork)throw Error('只支持独立私有仓库');const f=await psHttp(conf,'/contents/'+PS_FILE+(ref?'?ref='+encodeURIComponent(ref):''));if(!f)return{sha:'',packet:null};if(f.type!=='file'||!/^\w{40}$/.test(f.sha)||f.size>24000000)throw Error('云端文件格式或大小异常');const raw=f.content?psUtf(psDecode(f.content.replace(/\s+/g,''))):await psBlob(conf,f.sha);psCache(conf,f.sha,raw);return{sha:f.sha,packet:JSON.parse(raw)};}
 async function psPut(c,file,text,prev,label,adaptive=false,commitMsg='Encrypted sync'){const path='/contents/'+file;const content=psB64(text);let binary=false;for(let attempt=0;attempt<2;attempt++){try{const r=await psHttp(c,path,{message:commitMsg||'Encrypted sync',content,...(prev?{sha:prev}:{})},label+(attempt?' · 重试':''),binary);return r&&r.content?r.content.sha:'';}catch(e){if(!e.retry&&!e.httpCode&&!/^GitHub (409|422)/.test(e.message))throw e;psSay('正在核对云端写入…','busy');const f=await psHttp(c,path);if(f&&f.sha!==prev){const saved=f.content?psUtf(psDecode(f.content.replace(/\s+/g,''))):await psBlob(c,f.sha);if(saved===text)return f.sha;throw Error('GitHub 409 · 其他设备已更新，请重新合并');}
-if(((f&&f.sha)||'')!== (prev||'')||attempt)throw e;if(e.httpCode&&e.canRetry){if(adaptive&&text.length>psMinChunk){e.shrink=true;throw e;}
+if(((f&&f.sha)||'')!==(prev||'')||attempt)throw e;if(e.httpCode&&e.canRetry){if(adaptive&&text.length>psMinChunk){e.shrink=true;throw e;}
 if(e.httpCode!==400)throw e;binary=true;}else if(!e.retry){throw e;}
 await sleep(1200);}}}
 function psDelta(a,b){const ops=[];function walk(x,y,p){if(x===y)return;if(x&&y&&typeof x==='object'&&typeof y==='object'&&!Array.isArray(x)&&!Array.isArray(y)&&p.length<5){for(const k of new Set([...Object.keys(x),...Object.keys(y)])){if(!psHasOwn(y,k))ops.push([[...p,k]]);else if(!psHasOwn(x,k))ops.push([[...p,k],y[k]]);else walk(x[k],y[k],[...p,k]);}}else if(!psEq(x,y)){ops.push([p,y]);}}
@@ -10203,7 +10426,7 @@ const baseItems=base.stores&&base.stores[k]&&base.stores[k].type===l.type?base.s
 const gpRemap=Object.create(null);const gpPack=out.stores[SHARED_GLOBAL_PROMPTS_KEY];if(gpPack&&gpPack.type==='list'&&gpPack.items){const seenGp=new Map();for(const[id,item]of Object.entries(gpPack.items)){if(!item||typeof item!=='object')continue;const fp=`${String(item.name||'').trim()}\n${String(item.content||'').trim()}`;const prevId=seenGp.get(fp);if(!prevId){seenGp.set(fp,id);}else{const prev=gpPack.items[prevId];if((Number(item.updatedAt)||0)>(Number(prev&&prev.updatedAt)||0)){gpRemap[prevId]=id;delete gpPack.items[prevId];seenGp.set(fp,id);}else{gpRemap[id]=prevId;delete gpPack.items[id];}}}}
 const psPersonaFp=(m)=>JSON.stringify(psPersonaComparableObj(m,false));const psPersonaSameIdentity=(a,b)=>{const aMid=String(a.momentId||'').trim();const bMid=String(b.momentId||'').trim();if(aMid&&bMid&&aMid!==bMid)return{match:false,exact:false};if(psPersonaFp(a)===psPersonaFp(b))return{match:true,exact:true};if(aMid&&bMid&&aMid===bMid){const aPlatId=a.platformBindings&&a.platformBindings[aMid]?String(a.platformBindings[aMid].personaId||''):'';const bPlatId=b.platformBindings&&b.platformBindings[bMid]?String(b.platformBindings[bMid].personaId||''):'';if(aPlatId&&bPlatId&&aPlatId===bPlatId)return{match:true,exact:false};}
 return{match:false,exact:false};};for(const[sk,pack]of Object.entries(out.stores)){if(!pack||pack.type!=='list'||!pack.items)continue;if(!sk.endsWith('_personas_v1#list')&&sk!==SHARED_PERSONA_TEMPLATES_KEY)continue;const bindKey=sk.endsWith('_personas_v1#list')?sk.replace(/_personas_v1#list$/,'_personas_v1#bindings'):'';const bindItems=bindKey&&out.stores[bindKey]&&out.stores[bindKey].type==='map'?out.stores[bindKey].items:null;const boundIds=new Set(bindItems?Object.values(bindItems).map(String):[]);const pRemap=Object.create(null);const keptIds=[];for(const[id,item]of Object.entries(pack.items)){if(!item||typeof item!=='object')continue;if(item.globalPromptId&&gpRemap[item.globalPromptId])item.globalPromptId=gpRemap[item.globalPromptId];let matchedIdx=-1;let matchedExact=false;for(let ki=0;ki<keptIds.length;ki++){const prev=pack.items[keptIds[ki]];if(!prev)continue;const res=psPersonaSameIdentity(prev,item);if(res.match){matchedIdx=ki;matchedExact=res.exact;break;}}
-if(matchedIdx=== -1){keptIds.push(id);continue;}
+if(matchedIdx===-1){keptIds.push(id);continue;}
 const dupId=keptIds[matchedIdx];const prev=pack.items[dupId];const curTime=Number(item.updatedAt)||0;const prevTime=Number(prev&&prev.updatedAt)||0;const curHasMid=item.momentId?1:0;const prevHasMid=prev&&prev.momentId?1:0;const keepCur=curTime>prevTime||(curTime===prevTime&&curHasMid>prevHasMid)||(curTime===prevTime&&curHasMid===prevHasMid&&boundIds.has(id)&&!boundIds.has(dupId));const winnerId=keepCur?id:dupId;const loserId=keepCur?dupId:id;const winner=keepCur?item:prev;const loser=keepCur?prev:item;if(!winner.momentId&&loser.momentId){winner.momentId=loser.momentId;winner.momentTitle=loser.momentTitle||'';winner.characterId=loser.characterId||'';winner.characterName=loser.characterName||'';winner.isDraft=false;}
 if(loser.platformBindings&&typeof loser.platformBindings==='object'){winner.platformBindings={...loser.platformBindings,...(winner.platformBindings||{})};}
 if(!matchedExact){const cid=JSON.stringify(['stores',sk,winnerId]);const copies=out.conflicts[cid]||[];if(!copies.some((x)=>psEq(x.value,loser)))copies.push({at:Date.now(),value:loser});out.conflicts[cid]=copies;}
