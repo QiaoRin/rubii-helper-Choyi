@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Rubii小助手ᗜ×ᗜ
 // @namespace    local.choyi.rubii.helper
-// @version      5.0.8
+// @version      5.0.9
 // @author       Choyi
 // @description  Rubii 多账号管理与每日静默签到、角色总览与选模型一键SayHi、按作者与角色三层整理、网页当前页快藏、官方收藏夹管理与历史存档整理。作者 Choyi，禁止二传二改，仅限交流学习使用。
 // @updateURL    https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js
@@ -23,10 +23,10 @@
 // @noframes
 // ==/UserScript==
 // 作者：Choyi | 禁止二传二改，仅限交流学习使用
-(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV508';const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V508__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,98,105,105];
-const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'5.0.8';const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';
+(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV509';const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V509__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,98,105,105];
+const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'5.0.9';const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';
 const UPDATE_CHECK_KEY='rbh_cloud_update_check_v1';const UPDATE_CHECK_INTERVAL_MS=30*60*1000;const DEFAULT_RUBII_MODELS=[{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-plus',baseModel:'rubii-plus',name:'布丁',baseName:'布丁',label:'',price:1.0,fixPrice:2.0,per1k:0.1,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-pro',baseModel:'rubii-pro',name:'马卡龙',baseName:'马卡龙',label:'',price:2.0,fixPrice:4.0,per1k:0.2,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultra',baseModel:'rubii-ultra',name:'芭菲',baseName:'芭菲',label:'',price:3.0,fixPrice:6.0,per1k:0.3,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultimate',baseModel:'rubii-ultimate',name:'舒芙蕾',baseName:'舒芙蕾',label:'',price:5.0,fixPrice:10.0,per1k:0.5,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},];
-const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v5.0.8',date:'2026-12-21',items:['新增番外×指令库（支持 Word 模板导入导出、快捷随发与一键填入）','人设编辑与短指令支持跨库多选插入及 Part 3 拖拽排序联动，优化星云动效与提示时长',],},{version:'v5.0.7',date:'2026-12-19',items:['升级进卡星月询问卡片视觉与动效，优化记忆区归档与重说总结',],},{version:'v5.0.6',date:'2026-12-18',items:['修复记忆区含自定义尾部标识时的折叠排版顺序',],},{version:'v5.0.5',date:'2026-12-18',items:['新增进卡记忆区星盘询问卡片，优化月亮面板切换体验',],},{version:'v5.0.4',date:'2026-12-18',items:['记忆区折叠栏自动适配对话页配色，修复人设库搜索与分组收起',],},];
+const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v5.0.9',date:'2026-12-21',items:['所有放大编辑框的字数与 Token 统计统一改为骑框胶囊，顶栏排版更清爽','顶部对话轮数提醒恢复为 5.2 秒显示',],},{version:'v5.0.8',date:'2026-12-21',items:['新增番外×指令库，人设与短指令支持跨库多选插入及 Part 3 拖拽联动',],},{version:'v5.0.7',date:'2026-12-19',items:['升级进卡星月询问卡片视觉与动效，优化记忆区归档与重说总结',],},{version:'v5.0.6',date:'2026-12-18',items:['修复记忆区含自定义尾部标识时的折叠排版顺序',],},{version:'v5.0.5',date:'2026-12-18',items:['新增进卡记忆区星盘询问卡片，优化月亮面板切换体验',],},];
 const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();
 }catch(_){}
 return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,(c)=>{const r=(Math.random()*16)|0;const v=c==='x'?r:((r&0x3)|0x8);return v.toString(16);});}
@@ -5187,8 +5187,12 @@ st.textContent=`
         height: min(82vh, 680px); height: min(82dvh, 680px);
         display: flex; flex-direction: column;
       }
+      #rbh-pv-portal .rbh-exp-editor-wrap {
+        position: relative; flex: 1 1 0%; min-height: 0; margin-top: 6px;
+        display: flex; flex-direction: column;
+      }
       #rbh-pv-portal .rbh-ta-big {
-        width: 100%; flex: 1 1 0%; min-height: 0; padding: 10px 12px; resize: none;
+        width: 100%; flex: 1 1 0%; min-height: 0; padding: 14px 12px 10px; resize: none;
         border-radius: 13px; border: 1px solid #C5D5E8; background: #ffffff; color: #3E3431;
         font-size: 13px; line-height: 1.65; outline: none;
         overflow-y: auto; overflow-x: hidden;
@@ -5218,7 +5222,7 @@ st.textContent=`
         border-color: #84A9D6; box-shadow: 0 0 0 2px rgba(132, 169, 214, 0.18);
       }
       #rbh-pv-portal .rbh-hc-editor.is-big {
-        flex: 1 1 0%; min-height: 0; border-radius: 13px; padding: 11px 13px;
+        flex: 1 1 0%; min-height: 0; border-radius: 13px; padding: 14px 13px 11px;
         font-size: 13px; line-height: 1.68;
       }
       #rbh-pv-portal .rbh-hc-editor:empty::before {
@@ -6519,8 +6523,8 @@ const portal=ensurePortal();clearTimeout(roundBubbleTimer);clearTimeout(roundBub
       <span class="rbh-rb-star" aria-hidden="true">${ico('starBadge')}</span>
       <span class="rbh-rb-txt">当前对话 <b style="color:#4E76A8;">${rNum}</b> 轮</span>
     `;portal.appendChild(b);syncPortalToastOffset(portal);if(typeof syncModelAlertBubbleTopOffset==='function')setTimeout(()=>syncModelAlertBubbleTopOffset(),40);const scheduleHide=(ms)=>{clearTimeout(roundBubbleTimer);clearTimeout(roundBubbleRemoveTimer);roundBubbleTimer=setTimeout(()=>{b.classList.add('is-hiding');b.classList.remove('show');syncPortalToastOffset(portal);if(typeof syncModelAlertBubbleTopOffset==='function')syncModelAlertBubbleTopOffset();
-roundBubbleRemoveTimer=setTimeout(()=>b.remove(),800);},ms);};b.addEventListener('pointerenter',(e)=>{if(e.pointerType!=='mouse')return;clearTimeout(roundBubbleTimer);clearTimeout(roundBubbleRemoveTimer);});b.addEventListener('pointerleave',(e)=>{if(e.pointerType!=='mouse')return;scheduleHide(1500);});requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));
-scheduleHide(3000);}
+roundBubbleRemoveTimer=setTimeout(()=>b.remove(),800);},ms);};b.addEventListener('pointerenter',(e)=>{if(e.pointerType!=='mouse')return;clearTimeout(roundBubbleTimer);clearTimeout(roundBubbleRemoveTimer);});b.addEventListener('pointerleave',(e)=>{if(e.pointerType!=='mouse')return;scheduleHide(2800);});requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('show')));
+scheduleHide(5200);}
 function getActiveChatContext(){const mChat=location.pathname.match(/\/chat\/([^/?#]*?)__([a-f0-9]{16,36})/i);if(!mChat)return null;const slugName=(()=>{try{return decodeURIComponent(mChat[1]||'');}catch(_){return mChat[1]||'';}})();const momentId=mChat[2];const sessionId=new URLSearchParams(location.search).get('sessionId')||'';const hitSess=(sessionId?state.sessions.find((s)=>s.sessionId===sessionId):null)||state.sessions.find((s)=>s.momentId===momentId)||null;
 const mObj=state.momentsMap.get(momentId)||null;const characterId=(hitSess&&hitSess.characterId)||(mObj&&mObj.characterId)||'';const characterName=(hitSess&&hitSess.characterName)||(mObj&&mObj.charName)||slugName||'当前角色';return{momentId,sessionId,slugName,characterId,characterName,visitKey:`${momentId}|${sessionId}`};}
 function applyActiveSessionMetaToCache(ctx,meta){if(!ctx||!meta)return null;const rounds=Number(meta.rounds!=null?meta.rounds:(meta.roundCount||0))||0;const resolvedSid=String(meta.sessionId||ctx.sessionId||'').trim();const latestTs=Number(meta.lastResponseTs||0)||parseDateTimestamp(meta.lastAt||meta.lastResponseAt||'');let targetSess=resolvedSid?state.sessions.find((s)=>s.sessionId===resolvedSid):null;
@@ -7343,7 +7347,6 @@ const portal=ensurePortal();portal.querySelectorAll('.rbh-mask.ta-expand-mask').
         <div class="rbh-d-head" style="flex-wrap:wrap;row-gap:6px;">
           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:100px;">${escHtml(title)}</span>
           <div style="display:flex;align-items:center;gap:5px;flex:0 0 auto;flex-wrap:wrap;">
-            <span id="ta-hc-cnt" style="font-size:10.5px;color:#4E76A8;font-weight:750;font-variant-numeric:tabular-nums;">0 字</span>
             ${opts.allowInsertDirective?'<button type="button" class="rbh-d-btn" id="ta-hc-ins-dir" style="padding:2.5px 9px;font-size:10.5px;color:#3F6EA3;border-color:#B5CEE8;background:#F2F8FE;">+ 插入指令</button>':''}
             <button type="button" class="rbh-hc-mode-btn" id="ta-hc-mode-btn">隐藏/解锁线索 (0)</button>
             <button type="button" class="rbh-d-btn" id="ta-hc-copy" style="padding:2.5px 9px;font-size:10.5px;">${ico('copy')}<span>复制</span></button>
@@ -7351,14 +7354,17 @@ const portal=ensurePortal();portal.querySelectorAll('.rbh-mask.ta-expand-mask').
           </div>
         </div>
         <div class="rbh-hc-stat-row" id="ta-hc-stat" hidden></div>
-        <div id="ta-hc-host" style="flex:1 1 0%;min-height:0;display:flex;flex-direction:column;"></div>
+        <div class="rbh-exp-editor-wrap">
+          <span class="rbh-pe-tok-rider" id="ta-hc-cnt">约 0 tok · 0 字</span>
+          <div id="ta-hc-host" style="flex:1 1 0%;min-height:0;display:flex;flex-direction:column;"></div>
+        </div>
         <div id="ta-hc-foot" style="display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-shrink:0;touch-action:manipulation;">
           <button type="button" class="rbh-d-btn" data-close>取消</button>
           <button type="button" class="rbh-d-btn primary" id="ta-hc-save">${ico('check')}<span>完成填回</span></button>
         </div>
       </div>
     `;portal.appendChild(mask);const cntEl=mask.querySelector('#ta-hc-cnt');const modeBtn=mask.querySelector('#ta-hc-mode-btn');const statEl=mask.querySelector('#ta-hc-stat');const hostEl=mask.querySelector('#ta-hc-host');const copyBtn=mask.querySelector('#ta-hc-copy');const initSig=JSON.stringify({t:initVal,c:initClues});let richEd=null;const refreshHeaderStats=()=>{if(!richEd)return;
-const curText=richEd.getValue();const curClues=richEd.getClues();const maskedRes=renderTextWithHiddenClues(curText,curClues);const maskedStr=maskedRes.text;const tok=estimateRubiiTokens(maskedStr);cntEl.textContent=`约 ${tok.toLocaleString('zh-CN')} tok · ${maskedStr.length.toLocaleString('zh-CN')} 字`;const isMask=richEd.getMaskMode();const hiddenN=curClues.filter((c)=>!c.unlocked).length;
+const curText=richEd.getValue();const curClues=richEd.getClues();const maskedRes=renderTextWithHiddenClues(curText,curClues);const maskedStr=maskedRes.text;const tok=estimateRubiiTokens(maskedStr);cntEl.textContent=`约 ${tok.toLocaleString('zh-CN')} tok · ${maskedStr.length.toLocaleString('zh-CN')} 字`;cntEl.classList.toggle('is-warn',tok>20000);const isMask=richEd.getMaskMode();const hiddenN=curClues.filter((c)=>!c.unlocked).length;
 const unlockedN=curClues.filter((c)=>c.unlocked).length;modeBtn.classList.toggle('is-on',isMask);modeBtn.textContent=`隐藏/解锁线索 (${hiddenN})`;if(statEl){statEl.hidden=!isMask;statEl.textContent=`已隐藏 ${hiddenN} · 已解锁 ${unlockedN}`;}
 copyBtn.title=isMask?'复制替换遮罩后的打码成品':'复制完整真实原文';};richEd=mountHiddenClueRichEditor(hostEl,{initialValue:initVal,initialClues:initClues,initialMaskMode:false,placeholder,isBig:true,allowEditBubble:true,getPersonaRef:()=>{const base=getPersonaRef();return{...(base||{}),hiddenClues:richEd?richEd.getClues():initClues};},onChange:()=>refreshHeaderStats(),});refreshHeaderStats();mask.querySelector('#ta-hc-ins-dir')?.addEventListener('click',()=>{appendCrossLibDirectivesToTarget({richEd,targetLabel:title,getPersonaRef,onAfter:()=>refreshHeaderStats()});
 });modeBtn.onclick=()=>{const nextMask=!richEd.getMaskMode();richEd.setMaskMode(nextMask);refreshHeaderStats();if(nextMask){showPortalToast('已切至打码预览模式，直接划选文字可新增隐藏','ok',{duration:2800});}};copyBtn.onclick=async()=>{const curText=richEd.getValue();const curClues=richEd.getClues();const isMask=richEd.getMaskMode();const outStr=isMask?renderTextWithHiddenClues(curText,curClues).text:curText;
@@ -7387,20 +7393,23 @@ const portal=ensurePortal();portal.querySelectorAll('.rbh-mask.ta-expand-mask').
         <div class="rbh-d-head">
           <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1;min-width:0;">${escHtml(title)}</span>
           <div style="display:flex;align-items:center;gap:6px;flex:0 0 auto;">
-            <span id="ta-big-cnt" style="font-size:10.5px;color:#4E76A8;font-weight:750;font-variant-numeric:tabular-nums;">0 字</span>
             ${(opts.allowInsertDirective&&!readOnly)?'<button type="button" class="rbh-d-btn" id="ta-big-ins-dir" style="padding:2.5px 9px;font-size:10.5px;color:#3F6EA3;border-color:#B5CEE8;background:#F2F8FE;">+ 插入指令</button>':''}
             <button type="button" class="rbh-d-btn" id="ta-big-copy" style="padding:2.5px 9px;font-size:10.5px;">${ico('copy')}<span>复制</span></button>
             <button type="button" class="rbh-d-close" data-close aria-label="关闭">${ico('close')}</button>
           </div>
         </div>
-        <textarea class="rbh-ta-big" id="ta-big-inp" placeholder="${escHtml(placeholder)}" ${maxLength>0?`maxlength="${maxLength}"`:''} ${readOnly?'readonly':''}></textarea>
+        <div class="rbh-exp-editor-wrap">
+          <span class="rbh-pe-tok-rider" id="ta-big-cnt">约 0 tok · 0 字</span>
+          <textarea class="rbh-ta-big" id="ta-big-inp" placeholder="${escHtml(placeholder)}" ${maxLength>0?`maxlength="${maxLength}"`:''} ${readOnly?'readonly':''}></textarea>
+        </div>
         <div id="ta-big-foot" style="display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-shrink:0;touch-action:manipulation;">
           <button type="button" class="rbh-d-btn" data-close>取消</button>
           ${readOnly?'':`<button type="button" class="rbh-d-btn primary" id="ta-big-save">${ico('check')}<span>完成填回</span></button>`}
         </div>
       </div>
     `;portal.appendChild(mask);const ta=mask.querySelector('#ta-big-inp');const cnt=mask.querySelector('#ta-big-cnt');const footEl=mask.querySelector('#ta-big-foot');ta.value=initVal;const updateCnt=()=>{const len=ta.value.length;const tok=estimateRubiiTokens(ta.value);cnt.textContent=maxLength>0?`${len}/${maxLength} 字`:`约 ${tok.toLocaleString('zh-CN')} tok · ${len.toLocaleString('zh-CN')} 字`;
-};updateCnt();ta.addEventListener('input',updateCnt);const isTouchEnv=Boolean((W.matchMedia&&W.matchMedia('(pointer: coarse)').matches)||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||''));ta.scrollTop=0;if(!isTouchEnv&&!readOnly){setTimeout(()=>{try{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);}catch(_){}},30);}
+cnt.classList.toggle('is-warn',(maxLength>0&&len>maxLength)||tok>20000);};updateCnt();ta.addEventListener('input',updateCnt);const isTouchEnv=Boolean((W.matchMedia&&W.matchMedia('(pointer: coarse)').matches)||/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||''));ta.scrollTop=0;if(!isTouchEnv&&!readOnly){setTimeout(()=>{try{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length);
+}catch(_){}},30);}
 let confirmingDrop=false;const tryClose=()=>{if(readOnly||ta.value===initVal){mask.remove();return;}
 if(confirmingDrop)return;confirmingDrop=true;const cfMask=document.createElement('div');cfMask.className='rbh-mask pe-unsaved-mask';cfMask.style.zIndex='2147483647';cfMask.innerHTML=`
         <div class="rbh-dialog" style="width:min(360px,90vw);padding:16px;gap:12px;">
@@ -11815,6 +11824,24 @@ const MEM_PORTAL_CSS=`
       border: 1px solid rgba(182,206,236,0.95); box-shadow: 0 18px 46px rgba(42,60,88,0.32);
       display: flex; flex-direction: column; gap: 9px; color: #3E3431;
     }
+    .rbh-exp-editor-wrap {
+      position: relative; flex: 1 1 0%; min-height: 0; margin-top: 6px;
+      display: flex; flex-direction: column;
+    }
+    .rbh-mp-tok-rider {
+      position: absolute; top: -10px; right: 12px; z-index: 2;
+      padding: 1.5px 9px; border-radius: 999px;
+      background: linear-gradient(135deg, #88AEE2, #6D96D2);
+      color: #FFFFFF; font-size: 10px; font-weight: 800; line-height: 1.38;
+      border: 1.5px solid rgba(255, 255, 255, 0.96);
+      box-shadow: 0 2px 7px rgba(84, 120, 174, 0.28);
+      pointer-events: none; white-space: nowrap; letter-spacing: 0.1px;
+      font-variant-numeric: tabular-nums;
+    }
+    .rbh-mp-tok-rider.is-warn {
+      background: linear-gradient(135deg, #E8A856, #D2872C);
+      box-shadow: 0 2px 7px rgba(210, 135, 44, 0.34);
+    }
     /* 顶部通知已统一接入 #rbh-pv-portal 海盐星光毛玻璃 Toast（自动避让对话轮数气泡） */
 
 
@@ -11869,13 +11896,17 @@ function openMemShadowExpandedEditor(title,initialVal,onSave){const sh=ensureMem
           <span>${escHtml(title||'放大编辑')}</span>
           <button type="button" class="rbh-pvp-close" data-exp-close>×</button>
         </div>
-        <textarea class="rbh-mem-panel-ta" id="rbh-exp-ta" style="flex:1 1 auto;height:auto;max-height:none;padding:10px 12px;font-size:12.5px;">${escHtml(initialVal||'')}</textarea>
+        <div class="rbh-exp-editor-wrap">
+          <span class="rbh-mp-tok-rider" id="rbh-exp-cnt">约 0 tok · 0 字</span>
+          <textarea class="rbh-mem-panel-ta" id="rbh-exp-ta" style="flex:1 1 auto;height:auto;max-height:none;padding:14px 12px 10px;font-size:12.5px;">${escHtml(initialVal||'')}</textarea>
+        </div>
         <div style="display:flex;justify-content:flex-end;gap:7px;">
           <button type="button" class="rbh-pvp-btn" data-exp-close>取消</button>
           <button type="button" class="rbh-pvp-btn primary" id="rbh-exp-save">确认</button>
         </div>
       </div>
-    `;sh.appendChild(mask);const ta=mask.querySelector('#rbh-exp-ta');mask.querySelectorAll('[data-exp-close]').forEach((b)=>{b.onclick=()=>mask.remove();});mask.querySelector('#rbh-exp-save').onclick=()=>{const v=ta?ta.value:'';mask.remove();if(typeof onSave==='function')onSave(v);};}
+    `;sh.appendChild(mask);const ta=mask.querySelector('#rbh-exp-ta');const expCnt=mask.querySelector('#rbh-exp-cnt');const syncExpCnt=()=>{if(!ta||!expCnt)return;const v=ta.value||'';const tok=estimateRubiiTokens(v);expCnt.textContent=`约 ${tok.toLocaleString('zh-CN')} tok · ${v.length.toLocaleString('zh-CN')} 字`;expCnt.classList.toggle('is-warn',tok>20000);};syncExpCnt();if(ta)ta.addEventListener('input',syncExpCnt);
+mask.querySelectorAll('[data-exp-close]').forEach((b)=>{b.onclick=()=>mask.remove();});mask.querySelector('#rbh-exp-save').onclick=()=>{const v=ta?ta.value:'';mask.remove();if(typeof onSave==='function')onSave(v);};}
 function setMemFabBusy(flag){memRuntime.busy=Boolean(flag);const sh=memRuntime.portalShadow;const fabEl=sh&&sh.querySelector('#rbh-mem-fab');if(fabEl)fabEl.classList.toggle('is-busy',memRuntime.busy);}
 function updatePendingIndicators(){const sh=memRuntime.portalShadow;if(!sh)return;const ctx=getActiveChatContext();const isMemoryMode=Boolean(ctx&&getEffectiveMemMode(ctx.momentId)==='memory');const snap=snapshotMemDraft();const N=Math.max(3,Number(memZoneCfg.shortThreshold)||10);const M=Math.max(3,Number(memZoneCfg.longThreshold)||10);const pmOn=Boolean(memZoneCfg.enablePermanent);
 const stmFull=snap.stm.length>=N;const ltmFull=pmOn&&snap.ltm.length>=M;const pendingArchive=isMemoryMode&&(stmFull||ltmFull);const fabEl=sh.querySelector('#rbh-mem-fab');if(fabEl){fabEl.classList.toggle('has-pending',pendingArchive);fabEl.classList.toggle('is-busy',memRuntime.busy);fabEl.title=!memZoneCfg.enabled?'快捷工具（切模型 · 记忆增强 · 短指令）':(!isMemoryMode?'快捷工具 / 归档工具（不注入记忆指令）':`快捷工具 / 记忆区（${formatCountSummaryLine(snap)}）`);
