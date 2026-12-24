@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Rubii小助手ᗜ×ᗜ
 // @namespace    local.choyi.rubii.helper
-// @version      6.0.7
+// @version      6.0.8
 // @author       Choyi
 // @description  Rubii 多账号管理与每日静默签到、角色总览与选模型一键SayHi、按作者与角色三层整理、网页当前页快藏、官方收藏夹管理与历史存档整理。作者 Choyi，禁止二传二改，仅限交流学习使用。
 // @updateURL    https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js
@@ -24,13 +24,13 @@
 // @noframes
 // ==/UserScript==
 // 作者：Choyi | 禁止二传二改，仅限交流学习使用
-(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV607';const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V607__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,
-98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'6.0.7';const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';
+(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV608';const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V608__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,
+98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'6.0.8';const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';
 const UPDATE_CHECK_KEY='rbh_cloud_update_check_v1';const UPDATE_CHECK_INTERVAL_MS=30*60*1000;const DEFAULT_RUBII_MODELS=[{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-plus',baseModel:'rubii-plus',name:'布丁',baseName:'布丁',label:'',price:1.0,fixPrice:2.0,per1k:0.1,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,
 model:'rubii-pro',baseModel:'rubii-pro',name:'马卡龙',baseName:'马卡龙',label:'',price:2.0,fixPrice:4.0,per1k:0.2,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultra',baseModel:'rubii-ultra',name:'芭菲',baseName:'芭菲',label:'',price:3.0,fixPrice:6.0,per1k:0.3,thinking:false,isPlus:true,isFree:false,offer:'',
 requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultimate',baseModel:'rubii-ultimate',name:'舒芙蕾',baseName:'舒芙蕾',label:'',price:5.0,fixPrice:10.0,per1k:0.5,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},];const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,
-20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v6.0.7',date:'2026-12-24',items:['修复人设与缓存意外清空及同步弹窗被遮挡问题，美化滚动条并优化记忆区读取与显示',],},{version:'v6.0.6',date:'2026-12-23',items:['手机端线索模式改为点起点→点终点选区，气泡紧贴文字下方弹出',],},{version:'v6.0.5',date:'2026-12-23',items:['优化古风时辰识别与防误判，修复线索编辑划选与弹窗排版',],},{version:'v6.0.4',date:'2026-12-23',items:['新增古风时辰吸色虚线标注与磨砂轻气泡，小月亮快捷面板新增并排开关',
-],},{version:'v6.0.3',date:'2026-12-22',items:['共享人设库升级为可搜索「复制到时刻」，对话页自动置顶当前角色与时刻',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();
+20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v6.0.8',date:'2026-12-24',items:['升级本地防丢预警、防清理保护与双通道全量备份恢复，Word 导出统一升级为 .docx',],},{version:'v6.0.7',date:'2026-12-24',items:['修复人设与缓存意外清空及同步弹窗被遮挡问题，美化滚动条并优化记忆区读取与显示',],},{version:'v6.0.6',date:'2026-12-23',items:['手机端线索模式改为点起点→点终点选区，气泡紧贴文字下方弹出',],},{version:'v6.0.5',date:'2026-12-23',items:['优化古风时辰识别与防误判，修复线索编辑划选与弹窗排版',
+],},{version:'v6.0.4',date:'2026-12-23',items:['新增古风时辰吸色虚线标注与磨砂轻气泡，小月亮快捷面板新增并排开关',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();
 }catch(_){}
 return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,(c)=>{const r=(Math.random()*16)|0;const v=c==='x'?r:((r&0x3)|0x8);return v.toString(16);});}
 const SVG_ICONS={back:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',close:'<svg class="rbh-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',resize:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
@@ -85,25 +85,52 @@ for(const st of[W.localStorage,W.sessionStorage]){if(!st)continue;try{for(let i=
 return authToken;}
 function storageKey(name){return`rbh_${accountScope}_${name}`;}
 function hasGmVaultSupport(){return(typeof GM!=='undefined'&&typeof GM.setValue==='function'&&typeof GM.getValue==='function')||(typeof GM_setValue==='function'&&typeof GM_getValue==='function');}
-const IDB_DB_NAME='rbh_persist_vault_v1';const IDB_STORE_NAME='kv';const STORAGE_WARN_PREF_KEY='rbh_storage_warn_pref_v1';const storageHealth={gmOk:hasGmVaultSupport(),idbOk:false,idbChecked:false,};let idbOpenPromise=null;function openPersistIdb(){if(idbOpenPromise)return idbOpenPromise;idbOpenPromise=new Promise((resolve)=>{try{const idbFactory=W.indexedDB||(typeof indexedDB!=='undefined'?indexedDB:null);if(!idbFactory||typeof idbFactory.open!=='function'){storageHealth.idbOk=false;
-storageHealth.idbChecked=true;resolve(null);return;}
+const IDB_DB_NAME='rbh_persist_vault_v1';const IDB_STORE_NAME='kv';const STORAGE_WARN_PREF_KEY='rbh_storage_warn_pref_v1';const BACKUP_REMIND_KEY='rbh_backup_remind_v1';const BACKUP_REMIND_INTERVAL_MS=14*24*60*60*1000;const BACKUP_SNOOZE_MS=3*24*60*60*1000;const storageHealth={gmOk:hasGmVaultSupport(),idbOk:false,idbChecked:false,persisted:null,persistChecked:false,quotaBytes:0,quotaUsageBytes:0,quotaRemainBytes:0,quotaRatio:0,
+quotaLow:false,quotaCheckedAt:0,writeErrorCount:0,lastWriteError:'',lastWriteErrorAt:0,quotaExceeded:false,};let lastStorageAlertToastAt=0;let lastQuotaLowToastAt=0;let quotaEstimateInFlight=null;function isQuotaErrorObj(err){if(!err)return false;const name=String(err.name||'');const msg=String(err.message||err||'');return name==='QuotaExceededError'||name==='NS_ERROR_DOM_QUOTA_REACHED'||Number(err.code)===22||Number(err.code)===1014||/quota|storage.*full|exceeded|磁盘空间|空间不足/i.test(msg);
+}
+function reportStorageWriteIssue(source,errObj,isQuota=false){const quotaHit=Boolean(isQuota||isQuotaErrorObj(errObj));const detail=String((errObj&&errObj.message)||errObj||(quotaHit?'浏览器存储空间已满':'本地写入失败')).slice(0,140);storageHealth.writeErrorCount++;storageHealth.lastWriteError=quotaHit?'浏览器存储空间已满（QuotaExceededError）':`本地保存异常：${detail}`;storageHealth.lastWriteErrorAt=Date.now();if(quotaHit){storageHealth.quotaExceeded=true;
+storageHealth.quotaLow=true;}
+addDiagLog('error',`本地存储写入异常（${source}）`,detail);if(typeof updateGuideWarnDot==='function')updateGuideWarnDot();const now=Date.now();if(uiReady&&(now-lastStorageAlertToastAt)>25000){lastStorageAlertToastAt=now;const tip=quotaHit?'浏览器本地空间已满！刚刚的改动可能未保存，请立即「清理临时缓存」或导出全量备份':'本地存储写入失败！刚刚的改动可能未保存，建议立即导出全量备份防丢失';if(typeof showToast==='function')showToast(tip,'err');if(state.view==='home'&&typeof renderHomeView==='function')renderHomeView();
+}}
+async function refreshBrowserStorageEstimate(force=false){const now=Date.now();if(!force&&storageHealth.quotaCheckedAt&&(now-storageHealth.quotaCheckedAt)<20000)return storageHealth;if(quotaEstimateInFlight)return quotaEstimateInFlight;quotaEstimateInFlight=(async()=>{try{const nav=W.navigator||(typeof navigator!=='undefined'?navigator:null);if(nav&&nav.storage&&typeof nav.storage.estimate==='function'){const est=await nav.storage.estimate();
+const usage=Math.max(0,Number(est&&est.usage)||0);const quota=Math.max(0,Number(est&&est.quota)||0);storageHealth.quotaUsageBytes=usage;storageHealth.quotaBytes=quota;storageHealth.quotaRemainBytes=quota>0?Math.max(0,quota-usage):0;storageHealth.quotaRatio=quota>0?(usage/quota):0;const prevLow=storageHealth.quotaLow;storageHealth.quotaLow=Boolean(storageHealth.quotaExceeded||(quota>0&&(storageHealth.quotaRatio>=0.80||(quota>=80*1024*1024&&storageHealth.quotaRemainBytes<50*1024*1024))));
+storageHealth.quotaCheckedAt=Date.now();if(typeof updateGuideWarnDot==='function')updateGuideWarnDot();if(storageHealth.quotaLow&&!prevLow&&uiReady&&(Date.now()-lastQuotaLowToastAt)>120000){lastQuotaLowToastAt=Date.now();const pctStr=Math.round(storageHealth.quotaRatio*100);if(typeof showToast==='function'){showToast(`浏览器本地空间告急（已用 ${pctStr}% · 剩余约 ${formatBytesReadable(storageHealth.quotaRemainBytes)}），建议清理临时缓存或全量备份`,
+'warn');}
+if(state.view==='home'&&typeof renderHomeView==='function')renderHomeView();}}}catch(_){}finally{quotaEstimateInFlight=null;}
+return storageHealth;})();return quotaEstimateInFlight;}
+async function requestBrowserStoragePersist(){if(storageHealth.persistChecked)return storageHealth.persisted;try{const nav=W.navigator||(typeof navigator!=='undefined'?navigator:null);if(nav&&nav.storage){let granted=false;if(typeof nav.storage.persisted==='function'){granted=Boolean(await nav.storage.persisted());}
+if(!granted&&typeof nav.storage.persist==='function'){granted=Boolean(await nav.storage.persist());}
+storageHealth.persisted=granted;}else{storageHealth.persisted=null;}}catch(_){storageHealth.persisted=null;}finally{storageHealth.persistChecked=true;}
+return storageHealth.persisted;}
+let idbOpenPromise=null;function openPersistIdb(){if(idbOpenPromise)return idbOpenPromise;idbOpenPromise=new Promise((resolve)=>{try{const idbFactory=W.indexedDB||(typeof indexedDB!=='undefined'?indexedDB:null);if(!idbFactory||typeof idbFactory.open!=='function'){storageHealth.idbOk=false;storageHealth.idbChecked=true;resolve(null);return;}
 let settled=false;const done=(db)=>{if(settled)return;settled=true;storageHealth.idbOk=Boolean(db);storageHealth.idbChecked=true;if(!db)idbOpenPromise=null;resolve(db);};const tid=setTimeout(()=>done(null),3000);const req=idbFactory.open(IDB_DB_NAME,1);req.onupgradeneeded=()=>{try{const db=req.result;if(!db.objectStoreNames.contains(IDB_STORE_NAME)){db.createObjectStore(IDB_STORE_NAME);}}catch(_){}};req.onsuccess=()=>{clearTimeout(tid);
 const db=req.result;try{db.onclose=()=>{idbOpenPromise=null;};}catch(_){}
 done(db);};req.onerror=()=>{clearTimeout(tid);done(null);};req.onblocked=()=>{clearTimeout(tid);done(null);};}catch(_){storageHealth.idbOk=false;storageHealth.idbChecked=true;idbOpenPromise=null;resolve(null);}});return idbOpenPromise;}
 async function idbGetRaw(key){const db=await openPersistIdb();if(!db)return undefined;return new Promise((resolve)=>{try{const tx=db.transaction(IDB_STORE_NAME,'readonly');const req=tx.objectStore(IDB_STORE_NAME).get(String(key));req.onsuccess=()=>resolve(req.result===undefined?undefined:req.result);req.onerror=()=>resolve(undefined);}catch(_){resolve(undefined);}});}
-async function idbSetRaw(key,valStr){const db=await openPersistIdb();if(!db)return false;return new Promise((resolve)=>{try{const tx=db.transaction(IDB_STORE_NAME,'readwrite');tx.objectStore(IDB_STORE_NAME).put(String(valStr),String(key));tx.oncomplete=()=>{storageHealth.idbOk=true;resolve(true);};tx.onerror=()=>resolve(false);tx.onabort=()=>resolve(false);}catch(_){resolve(false);}});}
+async function idbSetRaw(key,valStr){const db=await openPersistIdb();if(!db)return false;return new Promise((resolve)=>{try{const tx=db.transaction(IDB_STORE_NAME,'readwrite');const req=tx.objectStore(IDB_STORE_NAME).put(String(valStr),String(key));tx.oncomplete=()=>{storageHealth.idbOk=true;resolve(true);};const onFail=(ev)=>{const err=(req&&req.error)||(tx&&tx.error)||(ev&&ev.target&&ev.target.error)||null;if(isQuotaErrorObj(err))reportStorageWriteIssue('IndexedDB',
+err,true);resolve(false);};req.onerror=onFail;tx.onerror=onFail;tx.onabort=onFail;}catch(e){if(isQuotaErrorObj(e))reportStorageWriteIssue('IndexedDB',e,true);resolve(false);}});}
 async function gmReadRaw(key){try{if(typeof GM!=='undefined'&&typeof GM.getValue==='function'){const v=await GM.getValue(key,undefined);storageHealth.gmOk=true;if(v!==undefined&&v!==null)return v;}}catch(_){}
 try{if(typeof GM_getValue==='function'){const v=GM_getValue(key,undefined);storageHealth.gmOk=true;if(v!==undefined&&v!==null)return v;}}catch(_){}
 return undefined;}
-async function gmWriteRaw(key,str){try{if(typeof GM!=='undefined'&&typeof GM.setValue==='function'){await GM.setValue(key,str);storageHealth.gmOk=true;return true;}}catch(_){}
-try{if(typeof GM_setValue==='function'){GM_setValue(key,str);storageHealth.gmOk=true;return true;}}catch(_){}
-return false;}
+async function gmWriteRaw(key,str){let lastErr=null;try{if(typeof GM!=='undefined'&&typeof GM.setValue==='function'){await GM.setValue(key,str);storageHealth.gmOk=true;return true;}}catch(e){lastErr=e;}
+try{if(typeof GM_setValue==='function'){GM_setValue(key,str);storageHealth.gmOk=true;return true;}}catch(e){lastErr=e;}
+if(isQuotaErrorObj(lastErr))reportStorageWriteIssue('GM',lastErr,true);return false;}
 function isNonEmptyStoredVal(v){return v!==undefined&&v!==null&&v!=='';}
-async function storeGet(key,fallback=null){const[gmVal,idbVal]=await Promise.all([gmReadRaw(key),idbGetRaw(key)]);const hasGm=isNonEmptyStoredVal(gmVal);const hasIdb=isNonEmptyStoredVal(idbVal);if(hasGm&&hasIdb)return gmVal;if(hasGm&&!hasIdb){const str=typeof gmVal==='string'?gmVal:JSON.stringify(gmVal);void idbSetRaw(key,str);return gmVal;}
+function isEmptyShellStoredVal(v){if(!isNonEmptyStoredVal(v))return true;try{const obj=typeof v==='string'?JSON.parse(v):v;if(Array.isArray(obj))return obj.length===0;if(obj&&typeof obj==='object'){const keys=Object.keys(obj);if(!keys.length)return true;if('personas'in obj&&Array.isArray(obj.personas)){return obj.personas.length===0&&(!obj.bindings||Object.keys(obj.bindings).length===0);}
+if('sessions'in obj&&Array.isArray(obj.sessions))return obj.sessions.length===0;if('authorRemarks'in obj||'momentRemarks'in obj){const ac=obj.authorRemarks&&typeof obj.authorRemarks==='object'?Object.keys(obj.authorRemarks).length:0;const mc=obj.momentRemarks&&typeof obj.momentRemarks==='object'?Object.keys(obj.momentRemarks).length:0;return ac===0&&mc===0;}
+if('authors'in obj&&'chars'in obj&&'moments'in obj){return(!obj.authors||!obj.authors.length)&&(!obj.chars||!obj.chars.length)&&(!obj.moments||!obj.moments.length)&&(!obj.collections||!obj.collections.length);}}}catch(_){}
+return false;}
+async function storeGet(key,fallback=null){const[gmVal,idbVal]=await Promise.all([gmReadRaw(key),idbGetRaw(key)]);const hasGm=isNonEmptyStoredVal(gmVal);const hasIdb=isNonEmptyStoredVal(idbVal);if(hasGm&&hasIdb){const gmEmpty=isEmptyShellStoredVal(gmVal);const idbEmpty=isEmptyShellStoredVal(idbVal);if(gmEmpty&&!idbEmpty&&!userExplicitEmptyKeys.has(key)){const str=typeof idbVal==='string'?idbVal:JSON.stringify(idbVal);
+void gmWriteRaw(key,str);addDiagLog('warn',`双库互救：已从本地库恢复 ${key} 并回填脚本库`);return idbVal;}
+if(!gmEmpty&&idbEmpty&&!userExplicitEmptyKeys.has(key)){const str=typeof gmVal==='string'?gmVal:JSON.stringify(gmVal);void idbSetRaw(key,str);return gmVal;}
+return gmVal;}
+if(hasGm&&!hasIdb){const str=typeof gmVal==='string'?gmVal:JSON.stringify(gmVal);void idbSetRaw(key,str);return gmVal;}
 if(!hasGm&&hasIdb){const str=typeof idbVal==='string'?idbVal:JSON.stringify(idbVal);void gmWriteRaw(key,str);return idbVal;}
 try{const lsVal=W.localStorage.getItem(key);if(isNonEmptyStoredVal(lsVal)){void gmWriteRaw(key,lsVal);void idbSetRaw(key,lsVal);return lsVal;}}catch(_){}
 return fallback;}
-async function storeSet(key,val,opts={}){const str=typeof val==='string'?val:JSON.stringify(val);const[gmOk,idbOk]=await Promise.all([gmWriteRaw(key,str),idbSetRaw(key,str)]);let ok=Boolean(gmOk||idbOk);if(!ok){try{W.localStorage.setItem(key,str);ok=true;}catch(_){}}
+async function storeSet(key,val,opts={}){const str=typeof val==='string'?val:JSON.stringify(val);const[gmOk,idbOk]=await Promise.all([gmWriteRaw(key,str),idbSetRaw(key,str)]);let ok=Boolean(gmOk||idbOk);if(!ok){try{W.localStorage.setItem(key,str);ok=true;}catch(e){reportStorageWriteIssue('三层写盘全部失败',e,isQuotaErrorObj(e));}}
+if(!ok&&!storageHealth.lastWriteErrorAt){reportStorageWriteIssue('双库写入失败','GM 与 IndexedDB 均未能落盘',false);}
+if(ok&&str.length>=65536){void refreshBrowserStorageEstimate(false);}
 if(ok&&!(opts&&opts.skipCloudNotify)&&typeof psNotifyStoreWrite==='function')psNotifyStoreWrite(key);return ok;}
 function estimateUtf8Bytes(val){try{const s=typeof val==='string'?val:JSON.stringify(val);if(!s)return 0;if(typeof TextEncoder!=='undefined')return new TextEncoder().encode(s).length;return Math.round(s.length*1.5);}catch(_){return 0;}}
 function formatBytesReadable(bytes){const n=Math.max(0,Number(bytes)||0);if(n<1024)return`${n} B`;if(n<1024*1024)return`${(n/1024).toFixed(1)} KB`;return`${(n/(1024*1024)).toFixed(2)} MB`;}
@@ -835,12 +862,34 @@ b:state.personaBindings||{},t:state.personaTemplates||[],g:state.globalPrompts||
 col:state.collections,sess:state.sessions,});const greetingEntries=typeof momentGreetingCache!=='undefined'?[...momentGreetingCache.entries()]:[];const tempCacheBytes=estimateUtf8Bytes(greetingEntries)+estimateUtf8Bytes(state.pageMoments||[])+estimateUtf8Bytes(diagLogs||[]);const totalBytes=coreAssetsBytes+roleCacheBytes+tempCacheBytes;const gmOk=Boolean(storageHealth.gmOk);const idbOk=Boolean(storageHealth.idbOk);const degraded=storageHealth.idbChecked?!(gmOk&&idbOk):!gmOk;
 return{coreAssetsBytes,corePersonasBytes,roleCacheBytes,tempCacheBytes,totalBytes,personaCount:(state.personas||[]).length,promptCount:(state.globalPrompts||[]).length,accountCount:state.savedAccounts.length,remarkCount:state.authorRemarkMap.size+state.momentRemarkMap.size,pinCount:state.pinnedAuthorIds.size,pvRuleCount:state.pvHiddenBySession.size,charCount:state.charsMap.size,momentCount:state.momentsMap.size,sessionCount:state.sessions.length,
 tempItemCount:greetingEntries.length+(state.pageMoments?state.pageMoments.length:0)+diagLogs.length,gmOk,idbOk,degraded,};}
-function evaluateStorageWarning(usage=computeLocalStorageUsage()){const prefs=readStorageWarnPrefs();const reasons=[];const totalLimit=Math.max(20*1024*1024,Number(prefs.totalAckBytes||0));if(usage.totalBytes>=totalLimit){reasons.push(`本地总占用已达 ${formatBytesReadable(usage.totalBytes)}（超过 20 MB），建议备份并清理临时缓存`);}
-if(usage.degraded&&!prefs.degradedAck){reasons.push('双保险存储当前仅单库可用，建议定期导出 JSON 备份防丢失');}
-return{active:reasons.length>0,reasons,usage};}
+function readBackupRemindMeta(){try{const raw=W.localStorage.getItem(BACKUP_REMIND_KEY);const obj=raw?JSON.parse(raw):null;return obj&&typeof obj==='object'?obj:{};}catch(_){return{};}}
+function writeBackupRemindMeta(obj){try{W.localStorage.setItem(BACKUP_REMIND_KEY,JSON.stringify(obj||{}));}catch(_){}}
+function markFullBackupDone(){const meta=readBackupRemindMeta();meta.lastBackupAt=Date.now();meta.snoozeUntil=0;if(!meta.firstSeenAt)meta.firstSeenAt=meta.lastBackupAt;writeBackupRemindMeta(meta);storageHealth.quotaExceeded=false;storageHealth.lastWriteError='';acknowledgeStorageWarning();if(uiReady&&state.view==='home')renderHomeView();}
+function snoozeBackupRemind(){const meta=readBackupRemindMeta();meta.snoozeUntil=Date.now()+BACKUP_SNOOZE_MS;if(!meta.firstSeenAt)meta.firstSeenAt=Date.now();writeBackupRemindMeta(meta);if(uiReady&&state.view==='home')renderHomeView();}
+function getCoreAssetItemsCount(){return(state.personas||[]).length
++(state.personaTemplates||[]).length
++(state.globalPrompts||[]).length
++(state.quickCmds||[]).length
++(state.extraStories||[]).length
++state.authorRemarkMap.size
++state.momentRemarkMap.size
++state.pinnedAuthorIds.size
++state.pvHiddenBySession.size;}
+function getBackupRemindState(){const meta=readBackupRemindMeta();const coreCount=getCoreAssetItemsCount();const cloudOn=Boolean(typeof psConfiguredCached!=='undefined'&&psConfiguredCached);const lastBackupAt=Number(meta.lastBackupAt||0);if(cloudOn||coreCount<2){return{show:false,daysSince:0,lastBackupAt,coreCount,cloudOn};}
+const now=Date.now();if(!meta.firstSeenAt&&!lastBackupAt){meta.firstSeenAt=now;writeBackupRemindMeta(meta);}
+if(Number(meta.snoozeUntil||0)>now){return{show:false,daysSince:0,lastBackupAt,coreCount,cloudOn};}
+const anchor=lastBackupAt||Number(meta.firstSeenAt||now);const elapsed=now-anchor;const daysSince=Math.floor(elapsed/86400000);return{show:elapsed>=BACKUP_REMIND_INTERVAL_MS,daysSince,lastBackupAt,coreCount,cloudOn,};}
+function formatBackupLastTimeText(){const meta=readBackupRemindMeta();const ts=Number(meta.lastBackupAt||0);if(!ts)return'尚未做过全量备份';const days=Math.floor((Date.now()-ts)/86400000);if(days<=0)return`今天 ${formatDateTimeShort(ts).slice(-5)}`;return`${days} 天前（${formatDateOnly(ts)}）`;}
+function evaluateStorageWarning(usage=computeLocalStorageUsage()){const prefs=readStorageWarnPrefs();const reasons=[];const totalLimit=Math.max(20*1024*1024,Number(prefs.totalAckBytes||0));const quotaSnoozed=Number(prefs.quotaAckUntil||0)>Date.now();let urgent=false;if(storageHealth.quotaExceeded||storageHealth.lastWriteError){urgent=true;reasons.push(storageHealth.lastWriteError||'浏览器存储空间已满，刚刚的改动可能未保存，请立即清理临时缓存或全量备份');
+}
+if(storageHealth.quotaLow&&!quotaSnoozed&&storageHealth.quotaBytes>0){urgent=true;const pct=Math.min(100,Math.round(storageHealth.quotaRatio*100));reasons.push(`浏览器站点空间已用 ${pct}%（约 ${formatBytesReadable(storageHealth.quotaUsageBytes)} / ${formatBytesReadable(storageHealth.quotaBytes)}，剩余 ${formatBytesReadable(storageHealth.quotaRemainBytes)}），请及时清理临时缓存或备份`);}
+if(usage.totalBytes>=totalLimit){reasons.push(`脚本数据总占用已达 ${formatBytesReadable(usage.totalBytes)}（超过 20 MB），建议备份并清理临时缓存`);}
+if(usage.degraded&&!prefs.degradedAck){reasons.push('双保险存储当前仅单库可用，建议定期导出全量备份防丢失');}
+return{active:reasons.length>0,urgent,reasons,usage};}
 function acknowledgeStorageWarning(usage=computeLocalStorageUsage()){const prefs=readStorageWarnPrefs();if(usage.totalBytes>=20*1024*1024){prefs.totalAckBytes=usage.totalBytes+2*1024*1024;}
 if(usage.degraded){prefs.degradedAck=true;}
-writeStorageWarnPrefs(prefs);updateGuideWarnDot();}
+if(storageHealth.quotaLow){prefs.quotaAckUntil=Date.now()+24*60*60*1000;}
+storageHealth.lastWriteError='';storageHealth.quotaExceeded=false;writeStorageWarnPrefs(prefs);updateGuideWarnDot();}
 function updateGuideWarnDot(){if(!panel)return;const dot=panel.querySelector('#rbh-guide-dot');if(!dot)return;const warn=evaluateStorageWarning();dot.hidden=!warn.active;}
 function clearTempSnapshotsCache(){const before=computeLocalStorageUsage().tempCacheBytes;if(typeof momentGreetingCache!=='undefined')momentGreetingCache.clear();state.pageMoments=[];state.pageClearedIds.clear();state.selectedPageIds.clear();diagLogs=[];saveDiagLogs();try{for(let i=W.localStorage.length-1;i>=0;i--){const k=String(W.localStorage.key(i)||'');if(/^rbh_yest_bill_shown_/i.test(k))W.localStorage.removeItem(k);
 }}catch(_){}
@@ -918,12 +967,24 @@ mask.innerHTML=`
       `;mask.querySelector('.rbh-dialog').addEventListener('click',async(e)=>{e.stopPropagation();const btn=e.target.closest('[data-rc-act]');if(!btn)return;const act=btn.dataset.rcAct;if(act==='close'){mask.remove();return;}
 if(act==='prune'){btn.disabled=true;const res=await pruneBystanderRoleCache();showPortalToast(`瘦身完成：已清 ${res.removedChars} 角色 · ${res.removedMoments} 时刻（释放约 ${formatBytesReadable(res.freedBytes)}）`,'ok');if(typeof onDone==='function')onDone();renderBody();}else if(act==='askClearAll'){confirmingClearAll=true;renderBody();}else if(act==='cancelClearAll'){confirmingClearAll=false;renderBody();}else if(act==='confirmClearAll'){btn.disabled=true;
 const res=await clearAllRoleAndChatCache();mask.remove();showToast(`已彻底清空角色缓存（${res.removedChars} 角色 · ${res.removedMoments} 时刻 · ${res.removedSessions} 存档）`,'ok');if(typeof onDone==='function')onDone();}});};portal.appendChild(mask);mask.addEventListener('click',(e)=>{if(e.target===mask)mask.remove();});renderBody();}
-function exportLocalDataBackupJson(){const payload={app:'RubiiHelper',version:DISPLAY_VERSION,exportedAt:new Date().toISOString(),accountScope,personas:state.personas||[],personaBindings:state.personaBindings||{},personaTemplates:state.personaTemplates||[],globalPrompts:state.globalPrompts||[],quickCmds:state.quickCmds||[],extraStories:state.extraStories||[],extrasGroups:state.extrasGroups||{cmd:[EXTRAS_DEFAULT_GROUP],
-story:[EXTRAS_DEFAULT_GROUP],cmdInit:true,storyInit:true},customSeparators:state.customSeparators||[],customEndTags:state.customEndTags||[],defaultSplitSep:state.defaultSplitSep||{mode:'blank',text:''},defaultMemRuleCfg:state.defaultMemRuleCfg||{memSepMode:'blank',memSepText:'',endTag:''},customMemEndMarkers:state.customMemEndMarkers||[],pinnedAuthorIds:[...state.pinnedAuthorIds],authorRemarks:Object.fromEntries(state.authorRemarkMap.entries()),
-momentRemarks:Object.fromEntries(state.momentRemarkMap.entries()),pvHiddenBySession:Object.fromEntries(state.pvHiddenBySession.entries()),preferences:{selectedModel:state.selectedModel,sayHiMessage:state.sayHiMessage,sayHiDelayMin:state.sayHiDelayMin,sayHiDelayMax:state.sayHiDelayMax,sayHiAutoLike:Boolean(state.sayHiAutoLike),roundRemindEnabled:state.roundRemindEnabled,},savedAccountsMeta:(state.savedAccounts||[]).map((a)=>({note:a.note,
-email:a.email,username:a.username,uid:a.uid,})),};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});downloadBlobFile(`Rubii小助手完整备份_${getTodayDateKey()}.json`,blob);acknowledgeStorageWarning();showToast(`已导出完整备份（人设 ${state.personas.length} 个 · 通用指令 ${state.globalPrompts.length} 套，不含密码）`,'ok');}
-function triggerImportLocalDataBackupJson(onDone,mode='merge'){const isOverwrite=mode==='overwrite';const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.onchange=async()=>{const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{const text=await file.text();const obj=JSON.parse(text);if(!obj||typeof obj!=='object')throw new Error('无效的 JSON 备份文件');let addP=0;let addG=0;
-let addT=0;if(isOverwrite){if(Array.isArray(obj.personaTemplates)){state.personaTemplates=obj.personaTemplates.filter((t)=>t&&t.id).map(normalizePersonaTemplate);addT=state.personaTemplates.length;}
+function buildLocalFullBackupPayload(){let cleanMemCfg=null;try{if(typeof memZoneCfg==='object'&&memZoneCfg){cleanMemCfg=JSON.parse(JSON.stringify(memZoneCfg));delete cleanMemCfg.sessionsPool;}}catch(_){}
+let cleanMmCfg=null;try{if(typeof mmCfg==='object'&&mmCfg){cleanMmCfg={watchedGroups:[...new Set((mmCfg.watchedGroups||[]).map(String).filter(Boolean))],watchedRoutes:[...new Set((mmCfg.watchedRoutes||[]).map(String).filter(Boolean))],pollSec:Number(mmCfg.pollSec)||60,globalPrompt:Boolean(mmCfg.globalPrompt),ancientTimeEnabled:mmCfg.ancientTimeEnabled!==false,};}}catch(_){}
+return{schema:'rbh-full-backup-v1',app:'RubiiHelper',version:DISPLAY_VERSION,exportedAt:new Date().toISOString(),accountScope,personas:state.personas||[],personaBindings:state.personaBindings||{},personaTemplates:state.personaTemplates||[],globalPrompts:state.globalPrompts||[],quickCmds:state.quickCmds||[],extraStories:state.extraStories||[],extrasGroups:state.extrasGroups||{cmd:[EXTRAS_DEFAULT_GROUP],story:[EXTRAS_DEFAULT_GROUP],
+cmdInit:true,storyInit:true},customSeparators:state.customSeparators||[],customEndTags:state.customEndTags||[],defaultSplitSep:state.defaultSplitSep||{mode:'blank',text:''},defaultMemRuleCfg:state.defaultMemRuleCfg||{memSepMode:'blank',memSepText:'',endTag:''},customMemEndMarkers:state.customMemEndMarkers||[],pinnedAuthorIds:[...state.pinnedAuthorIds],authorRemarks:Object.fromEntries(state.authorRemarkMap.entries()),
+momentRemarks:Object.fromEntries(state.momentRemarkMap.entries()),pvHiddenBySession:Object.fromEntries(state.pvHiddenBySession.entries()),memZoneCfg:cleanMemCfg,modelMonitorCfg:cleanMmCfg,preferences:{selectedModel:state.selectedModel,sayHiMessage:state.sayHiMessage,sayHiDelayMin:state.sayHiDelayMin,sayHiDelayMax:state.sayHiDelayMax,sayHiAutoLike:Boolean(state.sayHiAutoLike),roundRemindEnabled:state.roundRemindEnabled,
+},savedAccountsMeta:(state.savedAccounts||[]).map((a)=>({note:a.note,email:a.email,username:a.username,uid:a.uid,})),};}
+function exportLocalDataBackupJson(){const payload=buildLocalFullBackupPayload();const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});downloadBlobFile(`Rubii小助手全量备份_${getTodayDateKey()}.json`,blob);markFullBackupDone();showToast(`已导出全量备份（人设 ${state.personas.length} · 共享 ${state.personaTemplates.length} · 指令 ${state.globalPrompts.length} · 番外指令 ${state.quickCmds.length+state.extraStories.length}，不含密码）`,
+'ok');}
+async function copyLocalDataBackupText(){const payload=buildLocalFullBackupPayload();const text=JSON.stringify(payload);const ok=await copyToClipboard(text);if(ok){markFullBackupDone();showToast(`已复制全量备份文本（约 ${formatBytesReadable(estimateUtf8Bytes(text))}，不含密码）`,'ok');}else{showToast('复制失败，请尝试下载 .json 备份文件','warn');}
+return ok;}
+function parseLocalFullBackupText(rawText){const clean=String(rawText||'').replace(/^\uFEFF/,'').trim();if(!clean)throw new Error('备份内容为空');let obj;try{obj=JSON.parse(clean);}catch(_){throw new Error('不是有效的 JSON 格式，请核对粘贴内容是否完整');}
+if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('无效的 JSON 备份结构');const recognized=Boolean(obj.schema==='rbh-full-backup-v1'||obj.app==='RubiiHelper'||Array.isArray(obj.personas)||Array.isArray(obj.personaTemplates)||Array.isArray(obj.globalPrompts)||Array.isArray(obj.quickCmds)||Array.isArray(obj.extraStories)||(obj.authorRemarks&&typeof obj.authorRemarks==='object')||(obj.momentRemarks&&typeof obj.momentRemarks==='object')||(obj.memZoneCfg&&typeof obj.memZoneCfg==='object'));
+if(!recognized)throw new Error('未识别到 Rubii 小助手备份字段，请确认选择的是正确的备份文件');const summary={version:String(obj.version||''),exportedAt:obj.exportedAt?formatDateTimeShort(obj.exportedAt):'',personas:Array.isArray(obj.personas)?obj.personas.filter((p)=>p&&p.id).length:0,templates:Array.isArray(obj.personaTemplates)?obj.personaTemplates.filter((t)=>t&&t.id).length:0,prompts:Array.isArray(obj.globalPrompts)?obj.globalPrompts.filter((g)=>g&&g.id).length:0,
+quickCmds:Array.isArray(obj.quickCmds)?obj.quickCmds.filter((x)=>x&&x.content).length:0,extraStories:Array.isArray(obj.extraStories)?obj.extraStories.filter((x)=>x&&x.content).length:0,remarks:(obj.authorRemarks&&typeof obj.authorRemarks==='object'?Object.keys(obj.authorRemarks).length:0)
++(obj.momentRemarks&&typeof obj.momentRemarks==='object'?Object.keys(obj.momentRemarks).length:0),pins:Array.isArray(obj.pinnedAuthorIds)?obj.pinnedAuthorIds.length:0,pvRules:obj.pvHiddenBySession&&typeof obj.pvHiddenBySession==='object'?Object.keys(obj.pvHiddenBySession).length:0,hasMemCfg:Boolean(obj.memZoneCfg&&typeof obj.memZoneCfg==='object'),hasMmCfg:Boolean(obj.modelMonitorCfg&&typeof obj.modelMonitorCfg==='object'),
+};return{obj,summary};}
+async function applyLocalFullBackupObject(obj,mode='merge'){const isOverwrite=mode==='overwrite';let addP=0;let addG=0;let addT=0;let addEx=0;const normExItem=(raw,pfx)=>({id:String((raw&&raw.id)||`${pfx}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`),group:String((raw&&raw.group)||'').replace(/\s+/g,' ').trim().slice(0,24),remark:String((raw&&raw.remark)||'').trim().slice(0,48),content:String((raw&&raw.content)||''),
+updatedAt:Number((raw&&raw.updatedAt)||Date.now()),});if(isOverwrite){if(Array.isArray(obj.personaTemplates)){state.personaTemplates=obj.personaTemplates.filter((t)=>t&&t.id).map(normalizePersonaTemplate);addT=state.personaTemplates.length;}
 if(Array.isArray(obj.globalPrompts)){state.globalPrompts=obj.globalPrompts.filter((g)=>g&&g.id).map((g)=>({id:String(g.id),name:String(g.name||'未命名指令'),content:String(g.content||''),updatedAt:Number(g.updatedAt||Date.now()),}));addG=state.globalPrompts.length;}
 if(Array.isArray(obj.customSeparators)){state.customSeparators=obj.customSeparators.filter((s)=>s&&s.text).map((s)=>({id:String(s.id||`sep_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`),name:String(s.name||s.text).slice(0,32),text:String(s.text),}));}
 if(Array.isArray(obj.customEndTags)){state.customEndTags=[...new Set(obj.customEndTags.map((x)=>String(x||'').trim()).filter(Boolean))];}
@@ -931,25 +992,131 @@ if(Array.isArray(obj.customMemEndMarkers)){state.customMemEndMarkers=[...new Set
 if(obj.defaultSplitSep&&typeof obj.defaultSplitSep==='object'){state.defaultSplitSep={mode:(obj.defaultSplitSep.mode==='hr'||obj.defaultSplitSep.mode==='custom'||obj.defaultSplitSep.mode==='none')?obj.defaultSplitSep.mode:'blank',text:String(obj.defaultSplitSep.text||''),};}
 if(obj.defaultMemRuleCfg&&typeof obj.defaultMemRuleCfg==='object'){state.defaultMemRuleCfg={memSepMode:(obj.defaultMemRuleCfg.memSepMode==='hr'||obj.defaultMemRuleCfg.memSepMode==='custom'||obj.defaultMemRuleCfg.memSepMode==='none')?obj.defaultMemRuleCfg.memSepMode:'blank',memSepText:String(obj.defaultMemRuleCfg.memSepText||''),endTag:String(obj.defaultMemRuleCfg.endTag||'').trim(),};}
 if(Array.isArray(obj.personas)){state.personas=obj.personas.filter((p)=>p&&p.id).map(normalizeLocalPersona);addP=state.personas.length;}
-if(obj.personaBindings&&typeof obj.personaBindings==='object'){state.personaBindings={...obj.personaBindings};}}else{if(Array.isArray(obj.personaTemplates)){const existT=new Set(state.personaTemplates.map((x)=>x.id));obj.personaTemplates.forEach((t)=>{if(!t||!t.id||existT.has(String(t.id)))return;state.personaTemplates.push(normalizePersonaTemplate(t));existT.add(String(t.id));addT++;});}
-if(Array.isArray(obj.globalPrompts)){const existG=new Set(state.globalPrompts.map((x)=>x.id));const existGHash=new Set(state.globalPrompts.map((x)=>normalizeCompactForCompare(x.content)));obj.globalPrompts.forEach((g)=>{if(!g||!g.id||existG.has(String(g.id)))return;const ch=normalizeCompactForCompare(g.content||'');if(ch&&existGHash.has(ch))return;state.globalPrompts.push({id:String(g.id),name:String(g.name||'未命名指令'),
-content:String(g.content||''),updatedAt:Number(g.updatedAt||Date.now()),});existG.add(String(g.id));if(ch)existGHash.add(ch);addG++;});}
+if(obj.personaBindings&&typeof obj.personaBindings==='object'){state.personaBindings={...obj.personaBindings};}
+if(Array.isArray(obj.quickCmds)){state.quickCmds=obj.quickCmds.filter((x)=>x&&x.content).map((x)=>normExItem(x,'qc'));addEx+=state.quickCmds.length;}
+if(Array.isArray(obj.extraStories)){state.extraStories=obj.extraStories.filter((x)=>x&&x.content).map((x)=>normExItem(x,'es'));addEx+=state.extraStories.length;}
+if(obj.extrasGroups&&typeof obj.extrasGroups==='object'){const cA=(a)=>[...new Set((Array.isArray(a)?a:[]).map((g)=>String(g||'').replace(/\s+/g,' ').trim().slice(0,24)).filter(Boolean))];state.extrasGroups={cmd:cA(obj.extrasGroups.cmd).length?cA(obj.extrasGroups.cmd):[EXTRAS_DEFAULT_GROUP],story:cA(obj.extrasGroups.story).length?cA(obj.extrasGroups.story):[EXTRAS_DEFAULT_GROUP],cmdInit:true,storyInit:true};}}else{const gpIdMap=new Map();
+const qcIdMap=new Map();const personaIdMap=new Map();if(Array.isArray(obj.globalPrompts)){const existGById=new Map(state.globalPrompts.map((x)=>[String(x.id),x]));const existGByHash=new Map();state.globalPrompts.forEach((x)=>{const h=normalizeCompactForCompare(x.content||'');if(h&&!existGByHash.has(h))existGByHash.set(h,x.id);});obj.globalPrompts.forEach((g)=>{if(!g||!g.id)return;const origId=String(g.id);const ch=normalizeCompactForCompare(g.content||'');
+if(ch&&existGByHash.has(ch)){gpIdMap.set(origId,existGByHash.get(ch));return;}
+const hitById=existGById.get(origId);if(hitById){if(normalizeCompactForCompare(hitById.content||'')===ch){gpIdMap.set(origId,origId);return;}
+const newId=makePersonaId('gp');const created={id:newId,name:String(g.name||'未命名指令'),content:String(g.content||''),updatedAt:Number(g.updatedAt||Date.now())};state.globalPrompts.push(created);existGById.set(newId,created);if(ch)existGByHash.set(ch,newId);gpIdMap.set(origId,newId);addG++;return;}
+const created={id:origId,name:String(g.name||'未命名指令'),content:String(g.content||''),updatedAt:Number(g.updatedAt||Date.now())};state.globalPrompts.push(created);existGById.set(origId,created);if(ch)existGByHash.set(ch,origId);gpIdMap.set(origId,origId);addG++;});}
+if(Array.isArray(obj.quickCmds)){const existQById=new Map(state.quickCmds.map((x)=>[String(x.id),x]));const existQByHash=new Map();state.quickCmds.forEach((x)=>{const h=normalizeCompactForCompare(x.content||'');if(h&&!existQByHash.has(h))existQByHash.set(h,x.id);});obj.quickCmds.forEach((raw)=>{if(!raw||!raw.content)return;const it=normExItem(raw,'qc');const origId=it.id;const ch=normalizeCompactForCompare(it.content||'');
+if(ch&&existQByHash.has(ch)){qcIdMap.set(origId,existQByHash.get(ch));return;}
+if(existQById.has(origId)){if(normalizeCompactForCompare(existQById.get(origId).content||'')===ch){qcIdMap.set(origId,origId);return;}
+it.id=makePersonaId('qc');}
+state.quickCmds.push(it);existQById.set(it.id,it);if(ch)existQByHash.set(ch,it.id);qcIdMap.set(origId,it.id);addEx++;});}
+if(Array.isArray(obj.extraStories)){const existSIds=new Set(state.extraStories.map((x)=>String(x.id)));const existSHash=new Set(state.extraStories.map((x)=>normalizeCompactForCompare(x.content||'')).filter(Boolean));obj.extraStories.forEach((raw)=>{if(!raw||!raw.content)return;const it=normExItem(raw,'es');const ch=normalizeCompactForCompare(it.content||'');if((ch&&existSHash.has(ch))||existSIds.has(it.id))return;state.extraStories.push(it);
+existSIds.add(it.id);if(ch)existSHash.add(ch);addEx++;});}
+if(obj.extrasGroups&&typeof obj.extrasGroups==='object'){const mergeG=(cur,inc)=>[...new Set([...(Array.isArray(cur)?cur:[]),...(Array.isArray(inc)?inc:[])].map((g)=>String(g||'').replace(/\s+/g,' ').trim().slice(0,24)).filter(Boolean))];state.extrasGroups={cmd:mergeG(state.extrasGroups.cmd,obj.extrasGroups.cmd),story:mergeG(state.extrasGroups.story,obj.extrasGroups.story),cmdInit:true,storyInit:true,};}
+const remapDirectiveId=(d)=>{const s=String(d||'').trim();if(!s)return'';if(s.startsWith('ext:')){const mapped=qcIdMap.get(s.slice(4));return mapped?`ext:${mapped}`:s;}
+return gpIdMap.get(s)||s;};const remapPersonaRefs=(item)=>{if(!item||typeof item!=='object')return item;if(item.globalPromptId)item.globalPromptId=remapDirectiveId(item.globalPromptId);if(Array.isArray(item.directiveIds)){item.directiveIds=[...new Set(item.directiveIds.map(remapDirectiveId).filter(Boolean))];}
+return item;};if(Array.isArray(obj.personaTemplates)){const existT=new Set(state.personaTemplates.map((x)=>String(x.id)));const existTHash=new Set(state.personaTemplates.map((x)=>computePersonaHashes(x.nickname,assemblePersonaText(x),x.label).strict));obj.personaTemplates.forEach((t)=>{if(!t||!t.id)return;const nt=remapPersonaRefs(normalizePersonaTemplate(t));const hk=computePersonaHashes(nt.nickname,assemblePersonaText(nt),
+nt.label).strict;if(existTHash.has(hk))return;if(existT.has(nt.id))nt.id=makePersonaId('tpl');state.personaTemplates.push(nt);existT.add(nt.id);existTHash.add(hk);addT++;});}
 if(Array.isArray(obj.customSeparators)){const existS=new Set(state.customSeparators.map((x)=>x.text));obj.customSeparators.forEach((s)=>{if(!s||!s.text||existS.has(String(s.text)))return;state.customSeparators.push({id:String(s.id||`sep_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`),name:String(s.name||s.text).slice(0,32),text:String(s.text),});existS.add(String(s.text));});}
 if(Array.isArray(obj.customEndTags)){const existE=new Set(state.customEndTags);obj.customEndTags.forEach((t)=>{const ct=String(t||'').trim();if(ct&&!existE.has(ct)){state.customEndTags.push(ct);existE.add(ct);}});}
 if(Array.isArray(obj.customMemEndMarkers)){const existM=new Set(state.customMemEndMarkers);obj.customMemEndMarkers.forEach((t)=>{const ct=String(t||'').trim();if(ct&&!existM.has(ct)){state.customMemEndMarkers.push(ct);existM.add(ct);}});}
-if(Array.isArray(obj.personas)){const existP=new Set(state.personas.map((x)=>x.id));const existPHash=new Set(state.personas.map((x)=>`${x.momentId||''}|${computePersonaHashes(x.nickname,assemblePersonaText(x),x.label).strict}`));obj.personas.forEach((p)=>{if(!p||!p.id||existP.has(String(p.id)))return;const np=normalizeLocalPersona(p);const hk=`${np.momentId||''}|${computePersonaHashes(np.nickname,assemblePersonaText(np),
-np.label).strict}`;if(existPHash.has(hk))return;state.personas.push(np);existP.add(np.id);existPHash.add(hk);addP++;});}
-if(obj.personaBindings&&typeof obj.personaBindings==='object'){for(const[mid,pid]of Object.entries(obj.personaBindings)){if(mid&&pid&&!state.personaBindings[mid])state.personaBindings[mid]=String(pid);}}}
-if(Array.isArray(obj.pinnedAuthorIds)){obj.pinnedAuthorIds.forEach((id)=>{if(id)state.pinnedAuthorIds.add(String(id));});}
-if(obj.authorRemarks&&typeof obj.authorRemarks==='object'){for(const[k,v]of Object.entries(obj.authorRemarks))if(k&&v&&(isOverwrite||!state.authorRemarkMap.has(k)))state.authorRemarkMap.set(k,String(v));}
-if(obj.momentRemarks&&typeof obj.momentRemarks==='object'){for(const[k,v]of Object.entries(obj.momentRemarks))if(k&&v&&(isOverwrite||!state.momentRemarkMap.has(k)))state.momentRemarkMap.set(k,String(v));}
-if(obj.pvHiddenBySession&&typeof obj.pvHiddenBySession==='object'){for(const[sid,rule]of Object.entries(obj.pvHiddenBySession)){if(sid&&rule&&typeof rule==='object'&&(isOverwrite||!state.pvHiddenBySession.has(sid)))state.pvHiddenBySession.set(sid,rule);}}
-const normExItem=(raw,pfx)=>({id:String((raw&&raw.id)||`${pfx}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`),group:String((raw&&raw.group)||'').replace(/\s+/g,' ').trim().slice(0,24),remark:String((raw&&raw.remark)||'').trim().slice(0,48),content:String((raw&&raw.content)||''),updatedAt:Number((raw&&raw.updatedAt)||Date.now()),});if(isOverwrite){if(Array.isArray(obj.quickCmds))state.quickCmds=obj.quickCmds.filter((x)=>x&&x.content).map((x)=>normExItem(x,
-'qc'));if(Array.isArray(obj.extraStories))state.extraStories=obj.extraStories.filter((x)=>x&&x.content).map((x)=>normExItem(x,'es'));if(obj.extrasGroups&&typeof obj.extrasGroups==='object'){const cA=(a)=>[...new Set((Array.isArray(a)?a:[]).map((g)=>String(g||'').replace(/\s+/g,' ').trim().slice(0,24)).filter(Boolean))];state.extrasGroups={cmd:cA(obj.extrasGroups.cmd).length?cA(obj.extrasGroups.cmd):[EXTRAS_DEFAULT_GROUP],
-story:cA(obj.extrasGroups.story).length?cA(obj.extrasGroups.story):[EXTRAS_DEFAULT_GROUP],cmdInit:true,storyInit:true};}}else{if(Array.isArray(obj.quickCmds)){const exIds=new Set(state.quickCmds.map((x)=>x.id));obj.quickCmds.forEach((x)=>{if(x&&x.content&&!exIds.has(String(x.id||''))){const it=normExItem(x,'qc');state.quickCmds.push(it);exIds.add(it.id);}});}
-if(Array.isArray(obj.extraStories)){const exIds=new Set(state.extraStories.map((x)=>x.id));obj.extraStories.forEach((x)=>{if(x&&x.content&&!exIds.has(String(x.id||''))){const it=normExItem(x,'es');state.extraStories.push(it);exIds.add(it.id);}});}
-if(obj.extrasGroups&&typeof obj.extrasGroups==='object'){const mergeG=(cur,inc)=>[...new Set([...(Array.isArray(cur)?cur:[]),...(Array.isArray(inc)?inc:[])].map((g)=>String(g||'').replace(/\s+/g,' ').trim().slice(0,24)).filter(Boolean))];state.extrasGroups={cmd:mergeG(state.extrasGroups.cmd,obj.extrasGroups.cmd),story:mergeG(state.extrasGroups.story,obj.extrasGroups.story),cmdInit:true,storyInit:true,};}}
-await saveCacheNow();updateGuideWarnDot();renderAll();showToast(isOverwrite?`覆盖恢复成功：人设 ${addP} 个 · 储存库 ${addT} 个 · 通用指令 ${addG} 套`:`合并导入成功：新增人设 ${addP} 个 · 储存库 ${addT} 个 · 通用指令 ${addG} 套`,'ok');if(typeof onDone==='function')onDone();}catch(err){showToast(`导入失败：${err&&err.message?err.message:err}`,'err');}};inp.click();}
+if(Array.isArray(obj.personas)){const existPById=new Map(state.personas.map((x)=>[String(x.id),x]));const existPByHash=new Map();state.personas.forEach((x)=>{const hk=`${x.momentId||''}|${computePersonaHashes(x.nickname,assemblePersonaText(x),x.label).strict}`;if(!existPByHash.has(hk))existPByHash.set(hk,x.id);});obj.personas.forEach((p)=>{if(!p||!p.id)return;const origId=String(p.id);const np=remapPersonaRefs(normalizeLocalPersona(p));
+const hk=`${np.momentId||''}|${computePersonaHashes(np.nickname,assemblePersonaText(np),np.label).strict}`;if(existPByHash.has(hk)){personaIdMap.set(origId,existPByHash.get(hk));return;}
+if(existPById.has(origId)){np.id=makePersonaId('ps');}
+state.personas.push(np);existPById.set(np.id,np);existPByHash.set(hk,np.id);personaIdMap.set(origId,np.id);addP++;});}
+if(obj.personaBindings&&typeof obj.personaBindings==='object'){for(const[mid,pid]of Object.entries(obj.personaBindings)){if(!mid||!pid||state.personaBindings[mid])continue;const mappedPid=personaIdMap.get(String(pid))||String(pid);if(state.personas.some((x)=>x.id===mappedPid)){state.personaBindings[mid]=mappedPid;}}}}
+if(Array.isArray(obj.pinnedAuthorIds)){if(isOverwrite)state.pinnedAuthorIds.clear();obj.pinnedAuthorIds.forEach((id)=>{if(id)state.pinnedAuthorIds.add(String(id));});}
+if(obj.authorRemarks&&typeof obj.authorRemarks==='object'){if(isOverwrite)state.authorRemarkMap.clear();for(const[k,v]of Object.entries(obj.authorRemarks))if(k&&v&&(isOverwrite||!state.authorRemarkMap.has(k)))state.authorRemarkMap.set(k,String(v));}
+if(obj.momentRemarks&&typeof obj.momentRemarks==='object'){if(isOverwrite)state.momentRemarkMap.clear();for(const[k,v]of Object.entries(obj.momentRemarks))if(k&&v&&(isOverwrite||!state.momentRemarkMap.has(k)))state.momentRemarkMap.set(k,String(v));}
+if(obj.pvHiddenBySession&&typeof obj.pvHiddenBySession==='object'){if(isOverwrite)state.pvHiddenBySession.clear();for(const[sid,rule]of Object.entries(obj.pvHiddenBySession)){if(sid&&rule&&typeof rule==='object'&&(isOverwrite||!state.pvHiddenBySession.has(sid)))state.pvHiddenBySession.set(sid,rule);}}
+if(obj.memZoneCfg&&typeof obj.memZoneCfg==='object'&&typeof memZoneCfg==='object'&&memZoneCfg){const prevPool=memZoneCfg.sessionsPool&&typeof memZoneCfg.sessionsPool==='object'?{...memZoneCfg.sessionsPool}:{};const inc=obj.memZoneCfg;if(isOverwrite){memZoneCfg={...(typeof createDefaultMemZoneCfg==='function'?createDefaultMemZoneCfg():memZoneCfg),...inc,customPresets:Array.isArray(inc.customPresets)&&typeof normalizeCustomMemPreset==='function'?inc.customPresets.map(normalizeCustomMemPreset).filter(Boolean):(Array.isArray(inc.customPresets)?inc.customPresets:[]),
+sessionsPool:prevPool,};}else{const curPresets=Array.isArray(memZoneCfg.customPresets)?memZoneCfg.customPresets.slice():[];const exPreIds=new Set(curPresets.map((x)=>x&&x.id));if(Array.isArray(inc.customPresets)){inc.customPresets.forEach((pr)=>{const np=typeof normalizeCustomMemPreset==='function'?normalizeCustomMemPreset(pr):pr;if(np&&np.id&&!exPreIds.has(np.id)){curPresets.push(np);exPreIds.add(np.id);}});}
+memZoneCfg.customPresets=curPresets;if(inc.momentModes&&typeof inc.momentModes==='object')memZoneCfg.momentModes={...inc.momentModes,...(memZoneCfg.momentModes||{})};if(inc.presetByMoment&&typeof inc.presetByMoment==='object')memZoneCfg.presetByMoment={...inc.presetByMoment,...(memZoneCfg.presetByMoment||{})};if(inc.cardMemTypeByMoment&&typeof inc.cardMemTypeByMoment==='object')memZoneCfg.cardMemTypeByMoment={...inc.cardMemTypeByMoment,
+...(memZoneCfg.cardMemTypeByMoment||{})};if(inc.banOriginalByMoment&&typeof inc.banOriginalByMoment==='object')memZoneCfg.banOriginalByMoment={...inc.banOriginalByMoment,...(memZoneCfg.banOriginalByMoment||{})};}
+if(typeof saveMemZoneCfgNow==='function')await saveMemZoneCfgNow();if(typeof pushMemBridgeConfig==='function')pushMemBridgeConfig();}
+if(obj.modelMonitorCfg&&typeof obj.modelMonitorCfg==='object'&&typeof mmCfg==='object'&&mmCfg){const m=obj.modelMonitorCfg;if(isOverwrite){if(Array.isArray(m.watchedGroups))mmCfg.watchedGroups=[...new Set(m.watchedGroups.map(String).filter(Boolean))];if(Array.isArray(m.watchedRoutes))mmCfg.watchedRoutes=[...new Set(m.watchedRoutes.map(String).filter(Boolean))];if(m.pollSec===30||m.pollSec===60||m.pollSec===120)mmCfg.pollSec=m.pollSec;
+if(typeof m.globalPrompt==='boolean')mmCfg.globalPrompt=m.globalPrompt;if(typeof m.ancientTimeEnabled==='boolean')mmCfg.ancientTimeEnabled=m.ancientTimeEnabled;}else{if(Array.isArray(m.watchedGroups))mmCfg.watchedGroups=[...new Set([...mmCfg.watchedGroups,...m.watchedGroups.map(String).filter(Boolean)])];if(Array.isArray(m.watchedRoutes))mmCfg.watchedRoutes=[...new Set([...mmCfg.watchedRoutes,...m.watchedRoutes.map(String).filter(Boolean)])];
+}
+if(typeof saveModelMonitorCfg==='function')saveModelMonitorCfg();if(typeof syncAncientTimeRuntime==='function')syncAncientTimeRuntime();}
+await saveCacheNow({allowEmpty:isOverwrite});updateGuideWarnDot();renderAll();const extraPart=addEx>0?` · 番外指令 ${addEx} 条`:'';showToast(isOverwrite?`覆盖恢复成功：人设 ${addP} · 共享 ${addT} · 通用指令 ${addG}${extraPart}`:`安全合并完成：新增人设 ${addP} · 共享 ${addT} · 通用指令 ${addG}${extraPart}`,'ok');return{addP,addT,addG,addEx};}
+function triggerImportLocalDataBackupJson(onDone,mode='merge'){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json,text/plain';inp.onchange=async()=>{const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{const text=await file.text();const{obj}=parseLocalFullBackupText(text);await applyLocalFullBackupObject(obj,mode);if(typeof onDone==='function')onDone();}catch(err){showToast(`导入失败：${err&&err.message?err.message:err}`,
+'err');}};inp.click();}
+function openFullBackupRestoreModal(onDone){closeActiveSearchDropdown();closeTermPopover();const portal=ensurePortal();portal.querySelectorAll('.rbh-mask.fb-io-mask').forEach((m)=>m.remove());const mask=document.createElement('div');mask.className='rbh-mask fb-io-mask';let pasteOpen=false;let parsedCandidate=null;let confirmingOverwrite=false;const renderModal=()=>{const extraCnt=(state.quickCmds||[]).length+(state.extraStories||[]).length;
+const remCnt=state.authorRemarkMap.size+state.momentRemarkMap.size;const sum=parsedCandidate&&parsedCandidate.summary;mask.innerHTML=`
+        <div class="rbh-dialog" style="width:min(470px,95vw);touch-action:manipulation;">
+          <div class="rbh-d-head">
+            <span style="display:inline-flex;align-items:center;gap:6px;">${ico('exportTray')}<span>全量本地备份 / 恢复</span></span>
+            <button type="button" class="rbh-d-close" data-fb-act="close" aria-label="关闭">${ico('close')}</button>
+          </div>
+          <div class="rbh-d-body" style="display:flex;flex-direction:column;gap:9px;">
+            <div style="font-size:10.5px;color:#4B5E75;background:rgba(241,247,254,0.92);border:1px solid #CFE0F3;border-radius:11px;padding:8px 10px;line-height:1.56;">
+              当前本机：<b>${state.personas.length}</b> 人设 · <b>${state.personaTemplates.length}</b> 共享人设 · <b>${state.globalPrompts.length}</b> 通用指令 · <b>${extraCnt}</b> 番外指令 · <b>${remCnt}</b> 备注<br>
+              <span style="color:#5B789C;">上次全量备份：${escHtml(formatBackupLastTimeText())} · 严格脱敏，绝不含账号密码、登录令牌与云端密钥</span>
+            </div>
+
+            <div class="rbh-io-card">
+              <div>
+                <div style="font-size:12px;font-weight:850;color:#3E3431;">1. 导出全量备份（含记忆区与监控设置）</div>
+                <div style="font-size:10px;color:#6E6764;margin-top:2px;line-height:1.45;">手机 / iOS 如遇到浏览器拦截下载，直接点右侧「复制备份文本」粘贴到备忘录或微信收藏即可。</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="rbh-d-btn primary" data-fb-act="expFile" style="flex:1;justify-content:center;">${ico('download')}<span>下载全量备份 (.json)</span></button>
+                <button type="button" class="rbh-d-btn" data-fb-act="expCopy" style="flex:0 0 auto;">${ico('copy')}<span>复制备份文本</span></button>
+              </div>
+            </div>
+
+            <div class="rbh-io-card">
+              <div>
+                <div style="font-size:12px;font-weight:850;color:#3E3431;">2. 从备份安全恢复（先核对清单再写入）</div>
+                <div style="font-size:10px;color:#6E6764;margin-top:2px;line-height:1.45;">默认安全合并去重并自动修复指令/人设绑定关系，向下兼容旧版 Rubii 备份文件。</div>
+              </div>
+              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                <button type="button" class="rbh-d-btn primary" data-fb-act="pickFile" style="flex:1;justify-content:center;">${ico('exportTray')}<span>选择 .json 文件恢复</span></button>
+                <button type="button" class="rbh-d-btn" data-fb-act="togglePaste" style="flex:0 0 auto;">${pasteOpen?'收起文本框 ▴':'粘贴文本恢复 ▾'}</button>
+              </div>
+              ${pasteOpen?`
+                <div style="display:flex;flex-direction:column;gap:6px;margin-top:2px;">
+                  <textarea id="fb-paste-ta" rows="4" placeholder="在此粘贴之前复制的 Rubii 全量备份 JSON 文本..." style="width:100%;padding:7px 9px;border-radius:9px;border:1px solid #C8D9EC;background:#fff;font-size:11px;line-height:1.45;color:#3E3431;resize:vertical;outline:none;"></textarea>
+                  <div style="display:flex;justify-content:flex-end;">
+                    <button type="button" class="rbh-d-btn primary" data-fb-act="parsePaste">解析粘贴文本</button>
+                  </div>
+                </div>
+              `:''}
+              ${sum?`
+                <div style="margin-top:4px;padding:9px 10px;border-radius:10px;background:#F4F8FE;border:1px solid #BFD5EE;display:flex;flex-direction:column;gap:7px;">
+                  <div style="font-size:11px;font-weight:800;color:#355986;">
+                    已识别备份清单${sum.version?`（${escHtml(sum.version)}${sum.exportedAt?` · ${escHtml(sum.exportedAt)}`:''}）`:''}
+                  </div>
+                  <div style="font-size:10.5px;color:#47586B;line-height:1.52;">
+                    人设 <b>${sum.personas}</b> 个 · 共享人设 <b>${sum.templates}</b> 个 · 通用指令 <b>${sum.prompts}</b> 套 · 番外/快捷指令 <b>${sum.quickCmds+sum.extraStories}</b> 条<br>
+                    备注 <b>${sum.remarks}</b> 条 · 置顶作者 <b>${sum.pins}</b> 位 · 阅读隐藏规则 <b>${sum.pvRules}</b> 组${sum.hasMemCfg?' · 含记忆区设置':''}${sum.hasMmCfg?' · 含模型监控':''}
+                  </div>
+                  ${!confirmingOverwrite?`
+                    <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                      <button type="button" class="rbh-d-btn primary" data-fb-act="applyMerge" style="flex:1;justify-content:center;">安全合并恢复（推荐）</button>
+                      <button type="button" class="rbh-d-btn danger" data-fb-act="askOverwrite" style="flex:0 0 auto;">覆盖恢复</button>
+                      <button type="button" class="rbh-d-btn" data-fb-act="clearParsed" style="flex:0 0 auto;">取消</button>
+                    </div>
+                  `:`
+                    <div class="rbh-inline-confirm-box is-red">
+                      <div style="font-size:10.5px;color:#A6354C;line-height:1.48;">
+                        覆盖恢复将用这份备份<b>完全替换</b>当前本机的人设库、通用指令、番外指令与备注（建议先导出当前备份留底）。确认继续吗？
+                      </div>
+                      <div style="display:flex;justify-content:flex-end;gap:6px;">
+                        <button type="button" class="rbh-d-btn" data-fb-act="cancelOverwrite">返回</button>
+                        <button type="button" class="rbh-d-btn danger" data-fb-act="applyOverwrite">确认覆盖恢复</button>
+                      </div>
+                    </div>
+                  `}
+                </div>
+              `:''}
+            </div>
+          </div>
+          <div style="display:flex;justify-content:flex-end;flex-shrink:0;">
+            <button type="button" class="rbh-d-btn" data-fb-act="close">关闭</button>
+          </div>
+        </div>
+      `;mask.querySelector('.rbh-dialog').addEventListener('click',async(e)=>{e.stopPropagation();const btn=e.target.closest('[data-fb-act]');if(!btn)return;const act=btn.dataset.fbAct;if(act==='close'){mask.remove();return;}
+if(act==='expFile'){exportLocalDataBackupJson();if(typeof onDone==='function')onDone();renderModal();}else if(act==='expCopy'){await copyLocalDataBackupText();if(typeof onDone==='function')onDone();renderModal();}else if(act==='togglePaste'){pasteOpen=!pasteOpen;renderModal();}else if(act==='pickFile'){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json,text/plain';inp.onchange=async()=>{const file=inp.files&&inp.files[0];
+inp.value='';if(!file)return;try{parsedCandidate=parseLocalFullBackupText(await file.text());confirmingOverwrite=false;renderModal();}catch(err){showPortalToast(`解析失败：${err&&err.message?err.message:err}`,'err');}};inp.click();}else if(act==='parsePaste'){const ta=mask.querySelector('#fb-paste-ta');try{parsedCandidate=parseLocalFullBackupText(ta?ta.value:'');confirmingOverwrite=false;pasteOpen=false;renderModal();}catch(err){showPortalToast(`解析失败：${err&&err.message?err.message:err}`,
+'err');}}else if(act==='clearParsed'){parsedCandidate=null;confirmingOverwrite=false;renderModal();}else if(act==='askOverwrite'){confirmingOverwrite=true;renderModal();}else if(act==='cancelOverwrite'){confirmingOverwrite=false;renderModal();}else if(act==='applyMerge'||act==='applyOverwrite'){if(!parsedCandidate)return;btn.disabled=true;try{await applyLocalFullBackupObject(parsedCandidate.obj,act==='applyOverwrite'?'overwrite':'merge');
+mask.remove();if(typeof onDone==='function')onDone();}catch(err){btn.disabled=false;showPortalToast(`恢复失败：${err&&err.message?err.message:err}`,'err');}}});};portal.appendChild(mask);mask.addEventListener('click',(e)=>{if(e.target===mask)mask.remove();});renderModal();}
 function parseDailyCheckInFromTx(rows,utcTodayKey=getTodayUtcDateKey()){if(!Array.isArray(rows)||!rows.length)return null;for(const it of rows){if(!it||typeof it!=='object')continue;const typeStr=String(it.type||'').toLowerCase();const descStr=String(it.description||'').trim();if(!(typeStr==='daily'||/daily\s*ruby|每日奖励|签到/i.test(descStr)))continue;const ts=parseDateTimestamp(it.timestamp||it.created_at||it.createdAt);
 const utcDate=ts?formatUtcDateOnly(ts):String(it.timestamp||'').slice(0,10);if(utcDate===utcTodayKey){return{date:utcTodayKey,amount:Number(it.amount||30)||30,at:ts?formatDateTimeShort(ts):String(it.timestamp||'')};}}
 return null;}
@@ -2015,24 +2182,14 @@ let delOk=0;let delFail=0;for(const[mid,info]of links){try{await apiDeleteMoment
 await sleep(120);}
 await removeLocalOnly();const tip=`已删除「${dispTitle}」（平台同步删除 ${delOk} 处${delFail?`，${delFail} 处未找到已跳过`:''}）`;setStatus(tip,'ok');showToast(tip,'ok');}finally{state.personaBusy=false;renderAll();}}});}
 function exportPersonasWordDocument(mode='full'){if(!state.personas.length&&!state.personaTemplates.length){showToast('本地人设库暂无数据可导出','warn');return;}
-const doExportWord=(m)=>{mode=m;const today=getTodayDateKey();const blocks=[];if(mode==='split'){if(state.globalPrompts.length){blocks.push(`<h2 style="color:#366296;border-bottom:2px solid #D6E2F0;padding-bottom:4px;">一、通用指令库（共 ${state.globalPrompts.length} 套）</h2>`);state.globalPrompts.forEach((g,idx)=>{blocks.push(`<h3 style="color:#3E3431;margin:12px 0 4px;">${idx+1}. ${escHtml(g.name)}</h3><pre style="white-space:pre-wrap;font-family:'Microsoft YaHei',sans-serif;font-size:10pt;background:#F5F8FC;padding:8px 10px;border-radius:6px;border:1px solid #DCE5F0;">${escHtml(g.content)}</pre>`);
-});}
-blocks.push(`<h2 style="color:#366296;border-bottom:2px solid #D6E2F0;padding-bottom:4px;margin-top:20px;">二、人设库明细（共 ${state.personas.length} 个）</h2>`);state.personas.forEach((p,idx)=>{const loc=p.isGlobal?(Array.isArray(p.globalActiveMoments)&&p.globalActiveMoments.length?`全局人设 · 正在用于 ${p.globalActiveMoments.length} 个时刻`:'全局人设'):(p.characterName?`${p.characterName}${p.momentTitle?` → ${p.momentTitle}`:''}`:'人设暂存处');
-if(p.editMode==='full'){const cleanFull=assemblePersonaText(p,{stripInjectedMemoryRule:true,rawUnmasked:true});blocks.push(`
-              <h3 style="color:#3E3431;margin:14px 0 4px;">${idx+1}. ${escHtml(getPersonaPrimaryTitle(p))} <span style="font-size:9.5pt;color:#766E6B;font-weight:normal;">[完整人设 · 姓名：${escHtml(p.nickname)} · ${escHtml(loc)}]</span></h3>
-              <pre style="white-space:pre-wrap;font-family:'Microsoft YaHei',sans-serif;font-size:10pt;background:#FAFBFD;padding:8px 10px;border:1px solid #DCE5F0;border-radius:6px;">${escHtml(cleanFull||'（空）')}</pre>
-            `);}else{const gp=p.globalPromptId?state.globalPrompts.find((x)=>x.id===p.globalPromptId):null;blocks.push(`
-              <h3 style="color:#3E3431;margin:14px 0 4px;">${idx+1}. ${escHtml(getPersonaPrimaryTitle(p))} <span style="font-size:9.5pt;color:#766E6B;font-weight:normal;">[拼接人设 · 姓名：${escHtml(p.nickname)} · ${escHtml(loc)}]${gp?` · 挂载指令：${escHtml(gp.name)}`:''}</span></h3>
-              <p style="margin:4px 0;font-weight:bold;color:#5C83B3;font-size:10pt;">Part 1 · 人设区域</p>
-              <pre style="white-space:pre-wrap;font-family:'Microsoft YaHei',sans-serif;font-size:10pt;margin:2px 0 8px;">${escHtml(stripInjectedMemoryRulesFromText(p.part1)||'（空）')}</pre>
-              ${p.part2?`<p style="margin:4px 0;font-weight:bold;color:#3C7A56;font-size:10pt;">Part 2 · 记忆区域</p><pre style="white-space:pre-wrap;font-family:'Microsoft YaHei',sans-serif;font-size:10pt;margin:2px 0 8px;">${escHtml(p.part2)}</pre>`:''}
-            `);}});}else{blocks.push(`<h2 style="color:#366296;border-bottom:2px solid #D6E2F0;padding-bottom:4px;">Rubii 人设库 · 拼接完整版（共 ${state.personas.length} 个）</h2>`);state.personas.forEach((p,idx)=>{const full=assemblePersonaText(p,{stripInjectedMemoryRule:true,rawUnmasked:true});const loc=p.isGlobal?(Array.isArray(p.globalActiveMoments)&&p.globalActiveMoments.length?`全局人设 · 正在用于 ${p.globalActiveMoments.length} 个时刻`:'全局人设'):(p.characterName?`${p.characterName}${p.momentTitle?` → ${p.momentTitle}`:''}`:'人设暂存处');
-blocks.push(`
-            <h3 style="color:#3E3431;margin:14px 0 4px;">${idx+1}. ${escHtml(getPersonaPrimaryTitle(p))} <span style="font-size:9.5pt;color:#766E6B;font-weight:normal;">[姓名：${escHtml(p.nickname)} · ${escHtml(loc)} · 约 ${estimateRubiiTokens(full)} token]</span></h3>
-            <pre style="white-space:pre-wrap;font-family:'Microsoft YaHei',sans-serif;font-size:10pt;background:#FAFBFD;padding:8px 10px;border:1px solid #DCE5F0;border-radius:6px;">${escHtml(full||'（空）')}</pre>
-          `);});}
-const docHtml=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Rubii 人设库导出</title></head><body style="font-family:'Microsoft YaHei',sans-serif;color:#3E3431;line-height:1.6;">${blocks.join('')}</body></html>`;const suffix=mode==='split'?'全局指令置顶拆分版':'拼接完整版';downloadBlobFile(`Rubii人设库_${suffix}_${today}.doc`,new Blob(['\uFEFF',docHtml],
-{type:'application/msword;charset=utf-8'}));showToast(`已导出人设库 Word（${suffix}）`,'ok');};doExportWord(mode);}
+const today=getTodayDateKey();const paras=[];const pushMultiline=(raw,opts={})=>{const lines=String(raw||'（空）').replace(/\r\n/g,'\n').split('\n');lines.forEach((ln,idx)=>{paras.push({text:ln,sz:opts.sz||20,color:opts.color||'3E3431',before:idx===0?(opts.firstBefore||40):0,after:idx===lines.length-1?(opts.lastAfter||100):24,indentLeft:opts.indentLeft||180,shading:opts.shading||'F7FAFD',});});};if(mode==='split'){if(state.globalPrompts.length){paras.push({text:`一、通用指令库（共 ${state.globalPrompts.length} 套）`,
+bold:true,sz:28,color:'366296',before:40,after:120,borderBottom:'D6E2F0'});state.globalPrompts.forEach((g,idx)=>{paras.push({text:`${idx+1}. ${g.name||'未命名指令'}`,bold:true,sz:22,color:'3E3431',before:160,after:60});pushMultiline(g.content||'（空）',{shading:'F5F8FC'});});}
+paras.push({text:`二、人设库明细（共 ${state.personas.length} 个）`,bold:true,sz:28,color:'366296',before:220,after:120,borderBottom:'D6E2F0'});state.personas.forEach((p,idx)=>{const loc=p.isGlobal?(Array.isArray(p.globalActiveMoments)&&p.globalActiveMoments.length?`全局人设 · 正在用于 ${p.globalActiveMoments.length} 个时刻`:'全局人设'):(p.characterName?`${p.characterName}${p.momentTitle?` → ${p.momentTitle}`:''}`:'人设暂存处');if(p.editMode==='full'){const cleanFull=assemblePersonaText(p,
+{stripInjectedMemoryRule:true,rawUnmasked:true});paras.push({runs:[{text:`${idx+1}. ${getPersonaPrimaryTitle(p)} `,bold:true,sz:22,color:'3E3431'},{text:`[完整人设 · 姓名：${p.nickname} · ${loc}]`,bold:false,sz:19,color:'766E6B'},],before:180,after:60,});pushMultiline(cleanFull||'（空）');}else{const gp=p.globalPromptId?state.globalPrompts.find((x)=>x.id===p.globalPromptId):null;paras.push({runs:[{text:`${idx+1}. ${getPersonaPrimaryTitle(p)} `,
+bold:true,sz:22,color:'3E3431'},{text:`[拼接人设 · 姓名：${p.nickname} · ${loc}]${gp?` · 挂载指令：${gp.name}`:''}`,bold:false,sz:19,color:'766E6B'},],before:180,after:50,});paras.push({text:'Part 1 · 人设区域',bold:true,sz:20,color:'5C83B3',before:40,after:30});pushMultiline(stripInjectedMemoryRulesFromText(p.part1)||'（空）');if(p.part2){paras.push({text:'Part 2 · 记忆区域',bold:true,sz:20,color:'3C7A56',before:60,after:30});pushMultiline(p.part2,
+{shading:'F4FAF6'});}}});}else{paras.push({text:`Rubii 人设库 · 拼接完整版（共 ${state.personas.length} 个）`,bold:true,sz:28,color:'366296',before:40,after:120,borderBottom:'D6E2F0'});state.personas.forEach((p,idx)=>{const full=assemblePersonaText(p,{stripInjectedMemoryRule:true,rawUnmasked:true});const loc=p.isGlobal?(Array.isArray(p.globalActiveMoments)&&p.globalActiveMoments.length?`全局人设 · 正在用于 ${p.globalActiveMoments.length} 个时刻`:'全局人设'):(p.characterName?`${p.characterName}${p.momentTitle?` → ${p.momentTitle}`:''}`:'人设暂存处');
+paras.push({runs:[{text:`${idx+1}. ${getPersonaPrimaryTitle(p)} `,bold:true,sz:22,color:'3E3431'},{text:`[姓名：${p.nickname} · ${loc} · 约 ${estimateRubiiTokens(full)} token]`,bold:false,sz:19,color:'766E6B'},],before:180,after:60,});pushMultiline(full||'（空）');});}
+const suffix=mode==='split'?'全局指令置顶拆分版':'拼接完整版';downloadBlobFile(`Rubii人设库_${suffix}_${today}.docx`,buildSimpleWordDocxBlob(paras));showToast(`已导出人设库 Word（${suffix} · .docx）`,'ok');}
 function openPersonasImportExportModal(){closeActiveSearchDropdown();closeTermPopover();const portal=ensurePortal();portal.querySelectorAll('.rbh-mask.ps-io-mask').forEach((m)=>m.remove());const mask=document.createElement('div');mask.className='rbh-mask ps-io-mask';let confirmingOverwrite=false;const renderImportCardActions=()=>{const box=mask.querySelector('#ps-io-imp-acts');if(!box)return;if(!confirmingOverwrite){box.innerHTML=`
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
             <button type="button" class="rbh-d-btn primary" data-io-act="impMerge" style="flex:1;justify-content:center;">合并导入（推荐 · 自动去重）</button>
@@ -2061,12 +2218,12 @@ function openPersonasImportExportModal(){closeActiveSearchDropdown();closeTermPo
                 <div style="font-size:12px;font-weight:850;color:#3E3431;">1. 导出 JSON 完整备份</div>
                 <div style="font-size:10px;color:#766E6B;margin-top:2px;">含人设库（${state.personas.length}）、人设储存库（${state.personaTemplates.length}）、通用指令（${state.globalPrompts.length}）、分隔与备注（不含密码）</div>
               </div>
-              <button type="button" class="rbh-d-btn primary" data-io-act="expJson" style="flex:0 0 auto;">${ico('download')}<span>导出 JSON</span></button>
+              <button type="button" class="rbh-d-btn primary" data-io-act="openFullIo" style="flex:0 0 auto;">${ico('download')}<span>全量备份 / 恢复</span></button>
             </div>
           </div>
           <div class="rbh-io-card">
             <div>
-              <div style="font-size:12px;font-weight:850;color:#3E3431;">2. 导出 Word 可读文档 (.doc)</div>
+              <div style="font-size:12px;font-weight:850;color:#3E3431;">2. 导出 Word 可读文档 (.docx)</div>
               <div style="font-size:10px;color:#766E6B;margin-top:2px;">方便人眼翻阅归档（自动剥离系统注入的记忆输出规则）</div>
             </div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -2086,9 +2243,9 @@ function openPersonasImportExportModal(){closeActiveSearchDropdown();closeTermPo
           <button type="button" class="rbh-d-btn" data-io-act="close">关闭</button>
         </div>
       </div>
-    `;portal.appendChild(mask);renderImportCardActions();const dialogEl=mask.querySelector('.rbh-dialog');mask.addEventListener('click',(e)=>{if(e.target===mask)mask.remove();});dialogEl.addEventListener('click',(e)=>{e.stopPropagation();const btn=e.target.closest('[data-io-act]');if(!btn)return;const act=btn.dataset.ioAct;if(act==='close')mask.remove();else if(act==='expJson'){mask.remove();exportLocalDataBackupJson();
-}else if(act==='expWordFull'){mask.remove();exportPersonasWordDocument('full');}else if(act==='expWordSplit'){mask.remove();exportPersonasWordDocument('split');}else if(act==='impMerge'){mask.remove();triggerImportLocalDataBackupJson(null,'merge');}else if(act==='askOverwrite'){confirmingOverwrite=true;renderImportCardActions();}else if(act==='cancelOverwrite'){confirmingOverwrite=false;renderImportCardActions();}else if(act==='impOverwrite'){mask.remove();
-triggerImportLocalDataBackupJson(null,'overwrite');}});}
+    `;portal.appendChild(mask);renderImportCardActions();const dialogEl=mask.querySelector('.rbh-dialog');mask.addEventListener('click',(e)=>{if(e.target===mask)mask.remove();});dialogEl.addEventListener('click',(e)=>{e.stopPropagation();const btn=e.target.closest('[data-io-act]');if(!btn)return;const act=btn.dataset.ioAct;if(act==='close')mask.remove();else if(act==='openFullIo'){mask.remove();openFullBackupRestoreModal();
+}else if(act==='expJson'){mask.remove();exportLocalDataBackupJson();}else if(act==='expWordFull'){mask.remove();exportPersonasWordDocument('full');}else if(act==='expWordSplit'){mask.remove();exportPersonasWordDocument('split');}else if(act==='impMerge'){mask.remove();triggerImportLocalDataBackupJson(null,'merge');}else if(act==='askOverwrite'){confirmingOverwrite=true;renderImportCardActions();}else if(act==='cancelOverwrite'){confirmingOverwrite=false;
+renderImportCardActions();}else if(act==='impOverwrite'){mask.remove();triggerImportLocalDataBackupJson(null,'overwrite');}});}
 function renderAuthorIdControlHtml(authorId,fallbackRawName='',fallbackShortUid=''){const aid=String(authorId||'').trim();if(!aid)return'';const numUid=getAuthorRealNumericUid(aid,fallbackShortUid);if(numUid){return`<button type="button" class="rbh-uid-dash" data-au-id-act="${escHtml(aid)}" data-au-id-name="${escHtml(fallbackRawName)}" title="点击复制数字 ID 并打开操作菜单">ID:${escHtml(numUid)}</button><button type="button" class="rbh-uid-dash" data-copy-uid="${escHtml(aid)}" title="点击复制完整长 UID" style="padding:0 5px;font-size:9px;">UID</button>`;
 }
 return`<button type="button" class="rbh-uid-dash" data-au-id-act="${escHtml(aid)}" data-au-id-name="${escHtml(fallbackRawName)}" title="点击复制作者 UID 并打开操作菜单">UID:${escHtml(aid.slice(0,8))}</button>`;}
@@ -3069,12 +3226,11 @@ e.char.name,m.lastSessionId||''))}">直达对话</a></td></tr>`);}}}}
 const html=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><style>table{border-collapse:collapse;font-family:"Microsoft YaHei",sans-serif;font-size:11pt;}th{background:#EDF3FA;color:#3E3431;font-weight:bold;border:1px solid #C8D7E8;padding:6px 10px;}td{border:1px solid #DCE5F0;padding:5px 8px;}</style></head><body><table><thead><tr><th>作者</th><th>UID</th><th>角色</th><th>时刻标题</th><th>状态</th><th>直达链接</th></tr></thead><tbody>${trs.join('')}</tbody></table></body></html>`;
 if(onProgress)onProgress(95,'正在打包下载...');downloadBlobFile(`Rubii按作者汇总_${today}.xls`,new Blob(['\uFEFF',html],{type:'application/vnd.ms-excel;charset=utf-8'}));if(onProgress)onProgress(100,'导出完成');showToast(`已导出 ${groups.length} 位作者分类表 (.xls)`,'ok');return true;}
 const formatMinTitle=(charName,momentTitle,isSingle)=>{const cn=String(charName||'').trim()||'未命名角色';const mt=String(momentTitle||'').trim();if(isSingle&&(!mt||mt==='未命名时刻'||mt.toLowerCase()===cn.toLowerCase()))return cn;if(!mt||mt==='未命名时刻')return cn;return`${cn} · ${mt}`;};const isUnknownAu=(name)=>{const s=String(name||'').trim();return!s||s==='未知作者'||s==='未命名作者';};if(kind==='doc'){const allEntries=[...state.charsMap.values()].map((c)=>({char:c,
-moments:getMomentsForCharacter(c.id).filter((m)=>m.status!=='deleted'),}));const groups=buildAuthorGroupsList(allEntries,'');const sections=[];for(let i=0;i<groups.length;i++){const g=groups[i];if(onProgress&&i%20===0)onProgress(20+Math.round((i/Math.max(1,groups.length))*70),`正在编排目录 (${i}/${groups.length})...`);const itemsHtml=g.entries.map((e)=>{const mHtml=e.moments.map((m)=>{const st=m.status==='hidden'?' [已隐藏]':'';
-return`<li style="margin:3px 0;"><a href="${escHtml(buildMomentChatUrl(m.id,e.char.name,m.lastSessionId||''))}" style="color:#4E76A8;text-decoration:none;">${escHtml(getMomentDisplayTitle(m))}</a><span style="color:#888;font-size:9.5pt;">${st}${m.roundCount?` (${m.roundCount}轮)`:''}</span></li>`;}).join('');return`<div style="margin:6px 0 8px 12px;"><div style="font-weight:bold;color:#3E3431;">${escHtml(e.char.name)} <a href="${escHtml(buildCharacterUrl(e.char.id,
-e.char.name))}" style="font-size:9pt;color:#6E94C4;">[角色主页]</a></div>${mHtml?`<ul style="margin:3px 0 0 18px;padding:0;">${mHtml}</ul>`:''}</div>`;}).join('');sections.push(`<h3 style="color:#3E3431;border-bottom:1px solid #D6E2F0;padding-bottom:4px;margin-top:16px;">${escHtml(g.authorName)} <span style="font-size:9.5pt;color:#766E6B;font-weight:normal;">UID: ${escHtml(g.shortUid||'-')} · ${g.entries.length} 角色 · ${g.momentCount} 时刻</span></h3>${itemsHtml||'<p style="color:#999;font-size:9.5pt;margin-left:12px;">暂无已同步角色</p>'}`);
-}
-const docHtml=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Rubii 角色与时刻直链目录</title></head><body style="font-family:'Microsoft YaHei',sans-serif;color:#4C4340;line-height:1.6;"><h2 style="color:#3E3431;">Rubii 角色与时刻直链目录（${today}）</h2><p style="color:#766E6B;font-size:10pt;">共 ${groups.length} 位作者 · ${state.charsMap.size} 个角色 · ${validMoments.length} 个时刻</p>${sections.join('')}</body></html>`;
-if(onProgress)onProgress(95,'正在打包下载...');downloadBlobFile(`Rubii直链目录_${today}.doc`,new Blob(['\uFEFF',docHtml],{type:'application/msword;charset=utf-8'}));if(onProgress)onProgress(100,'导出完成');showToast(`已导出 Word 直链目录 (.doc)`,'ok');return true;}
+moments:getMomentsForCharacter(c.id).filter((m)=>m.status!=='deleted'),}));const groups=buildAuthorGroupsList(allEntries,'');const paras=[{text:`Rubii 角色与时刻直链目录（${today}）`,bold:true,sz:28,color:'366296',before:20,after:60},{text:`共 ${groups.length} 位作者 · ${state.charsMap.size} 个角色 · ${validMoments.length} 个时刻`,sz:19,color:'766E6B',before:0,after:140},];for(let i=0;i<groups.length;i++){const g=groups[i];if(onProgress&&i%20===0)onProgress(20+Math.round((i/Math.max(1,
+groups.length))*70),`正在编排目录 (${i}/${groups.length})...`);paras.push({runs:[{text:`${g.authorName} `,bold:true,sz:23,color:'3E3431'},{text:`UID: ${g.shortUid||'-'} · ${g.entries.length} 角色 · ${g.momentCount} 时刻`,sz:18,color:'766E6B'},],before:180,after:60,borderBottom:'D6E2F0',});if(!g.entries.length){paras.push({text:'暂无已同步角色',sz:19,color:'999999',indentLeft:240,after:60});continue;}
+for(const e of g.entries){paras.push({runs:[{text:`${e.char.name} `,bold:true,sz:21,color:'3E3431'},{text:'[角色主页]',sz:18,color:'4E76A8',url:buildCharacterUrl(e.char.id,e.char.name)},],indentLeft:200,before:80,after:36,});for(const m of e.moments){const tail=`${m.status==='hidden'?' [已隐藏]':''}${m.roundCount?` (${m.roundCount}轮)`:''}`;const runs=[{text:'• ',sz:20,color:'84A9D6'},{text:getMomentDisplayTitle(m),sz:20,color:'3D6EA8',
+url:buildMomentChatUrl(m.id,e.char.name,m.lastSessionId||'')},];if(tail)runs.push({text:tail,sz:18,color:'888888'});paras.push({runs,indentLeft:440,before:0,after:30});}}}
+if(onProgress)onProgress(95,'正在打包下载...');downloadBlobFile(`Rubii直链目录_${today}.docx`,buildSimpleWordDocxBlob(paras));if(onProgress)onProgress(100,'导出完成');showToast(`已导出 Word 直链目录 (.docx)`,'ok');return true;}
 if(kind==='doc-min-all'){if(onProgress)onProgress(25,'正在整理本账号角色与时刻...');const allM=[...state.momentsMap.values()];const isOwnedM=(m)=>{const c=m.characterId?state.charsMap.get(m.characterId):null;return Boolean(m.isLiked||m.hasChat||state.collectedMomentIds.has(m.id)||(c&&c.isFollowed));};const ownedM=allM.filter(isOwnedM);const sourceM=ownedM.length?ownedM:allM;const activeM=sourceM.filter((m)=>m.status!=='deleted');
 const deletedM=sourceM.filter((m)=>m.status==='deleted');const charActiveCnt=new Map();activeM.forEach((m)=>{const ck=m.characterId||`cname:${m.charName||m.id}`;charActiveCnt.set(ck,(charActiveCnt.get(ck)||0)+1);});const groupMap=new Map();const ensureAu=(aid,fallbackName)=>{const rawName=(aid&&state.authorsMap.get(aid)&&state.authorsMap.get(aid).name)||fallbackName||'';const dispName=aid?getAuthorDisplayName(aid,fallbackName):(rawName||'未知作者');
 const unknown=!aid&&isUnknownAu(dispName);const key=unknown?'__unknown__':(aid?`uid:${aid}`:`name:${dispName}`);if(!groupMap.has(key)){const aObj=aid?state.authorsMap.get(aid):null;groupMap.set(key,{key,unknown,authorName:unknown?'未知作者':dispName,isPinned:Boolean(aid&&state.pinnedAuthorIds.has(aid)),isSubscribed:Boolean(aObj&&aObj.isSubscribed),lines:[],seenKey:new Set(),});}
@@ -3082,29 +3238,30 @@ return groupMap.get(key);};const charsCovered=new Set();for(const m of activeM){
 getMomentDisplayTitle(m),isSingle);const dedupK=`${label}|${m.status==='hidden'?'h':'p'}`;if(!g.seenKey.has(dedupK)){g.seenKey.add(dedupK);g.lines.push({label,hidden:m.status==='hidden'});}}
 for(const c of state.charsMap.values()){if(!c.isFollowed||charsCovered.has(c.id))continue;const g=ensureAu(c.authorId||'',c.authorName||'');const label=String(c.name||'未命名角色').trim();if(!g.seenKey.has(`${label}|p`)){g.seenKey.add(`${label}|p`);g.lines.push({label,hidden:false});}}
 const groups=[...groupMap.values()].filter((g)=>g.lines.length>0);groups.forEach((g)=>{g.lines.sort((a,b)=>a.label.localeCompare(b.label,'zh-CN'));});groups.sort((a,b)=>{if(a.unknown!==b.unknown)return a.unknown?1:-1;if(a.isPinned!==b.isPinned)return a.isPinned?-1:1;if(a.isSubscribed!==b.isSubscribed)return a.isSubscribed?-1:1;if(b.lines.length!==a.lines.length)return b.lines.length-a.lines.length;return a.authorName.localeCompare(b.authorName,
-'zh-CN');});if(onProgress)onProgress(75,'正在排版极简清单...');const sections=groups.map((g)=>{const rowsHtml=g.lines.map((it)=>`<li style="margin:2px 0;">${escHtml(it.label)}${it.hidden?' <span style="color:#6B72A8;font-size:9.5pt;">[已隐藏]</span>':''}</li>`).join('');return`<h3 style="color:#3E3431;border-bottom:1px solid #E2EAF4;padding-bottom:3px;margin:14px 0 6px;font-size:11.5pt;">${escHtml(g.authorName)} <span style="font-size:9pt;color:#8E8784;font-weight:normal;">(${g.lines.length})</span></h3><ul style="margin:0 0 6px 18px;padding:0;font-size:10.5pt;">${rowsHtml}</ul>`;
-});if(deletedM.length){const delRows=deletedM.map((m)=>{const c=m.characterId?state.charsMap.get(m.characterId):null;const aid=m.authorId||(c&&c.authorId)||'';const auName=getAuthorDisplayName(aid,m.authorName||(c&&c.authorName)||'');const unk=!aid&&isUnknownAu(auName);const title=formatMinTitle((c&&c.name)||m.charName,getMomentDisplayTitle(m),true);return{unk,auName,text:unk?title:`${auName} — ${title}`};}).sort((a,
-b)=>(a.unk!==b.unk?(a.unk?1:-1):a.text.localeCompare(b.text,'zh-CN')));sections.push(`<h3 style="color:#B85265;border-bottom:1px solid #F0D2D8;padding-bottom:3px;margin:18px 0 6px;font-size:11.5pt;">已失效（已删除 · ${delRows.length}）</h3><ul style="margin:0 0 6px 18px;padding:0;font-size:10.5pt;color:#766E6B;">${delRows.map((r)=>`<li style="margin:2px 0;">${escHtml(r.text)}</li>`).join('')}</ul>`);}
-const totalLines=groups.reduce((s,g)=>s+g.lines.length,0);const docHtml=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Rubii 极简角色清单（全部）</title></head><body style="font-family:'Microsoft YaHei',sans-serif;color:#3E3431;line-height:1.55;"><h2 style="margin:0 0 4px;">Rubii 极简角色清单 · 按全部（${today}）</h2><p style="color:#766E6B;font-size:9.5pt;margin:0 0 12px;">共 ${groups.length} 位作者分组 · ${totalLines} 条有效记录${deletedM.length?` · ${deletedM.length} 条已失效`:''}</p>${sections.join('')||'<p style="color:#999;">暂无记录</p>'}</body></html>`;
-if(onProgress)onProgress(95,'正在打包下载...');downloadBlobFile(`Rubii极简清单_全部_${today}.doc`,new Blob(['\uFEFF',docHtml],{type:'application/msword;charset=utf-8'}));if(onProgress)onProgress(100,'导出完成');showToast(`已导出极简清单（全部 · ${totalLines} 条）`,'ok');return true;}
+'zh-CN');});if(onProgress)onProgress(75,'正在排版极简清单...');const totalLines=groups.reduce((s,g)=>s+g.lines.length,0);const paras=[{text:`Rubii 极简角色清单 · 按全部（${today}）`,bold:true,sz:28,color:'366296',before:20,after:60},{text:`共 ${groups.length} 位作者分组 · ${totalLines} 条有效记录${deletedM.length?` · ${deletedM.length} 条已失效`:''}`,sz:19,color:'766E6B',before:0,after:140},];if(!groups.length&&!deletedM.length){paras.push({text:'暂无记录',
+sz:20,color:'999999'});}
+groups.forEach((g)=>{paras.push({runs:[{text:`${g.authorName} `,bold:true,sz:23,color:'3E3431'},{text:`(${g.lines.length})`,sz:18,color:'8E8784'},],before:160,after:60,borderBottom:'E2EAF4',});g.lines.forEach((it)=>{const runs=[{text:'• ',sz:20,color:'84A9D6'},{text:it.label,sz:20,color:'3E3431'},];if(it.hidden)runs.push({text:' [已隐藏]',sz:18,color:'6B72A8'});paras.push({runs,indentLeft:280,before:0,after:32});});});if(deletedM.length){const delRows=deletedM.map((m)=>{const c=m.characterId?state.charsMap.get(m.characterId):null;
+const aid=m.authorId||(c&&c.authorId)||'';const auName=getAuthorDisplayName(aid,m.authorName||(c&&c.authorName)||'');const unk=!aid&&isUnknownAu(auName);const title=formatMinTitle((c&&c.name)||m.charName,getMomentDisplayTitle(m),true);return{unk,auName,text:unk?title:`${auName} — ${title}`};}).sort((a,b)=>(a.unk!==b.unk?(a.unk?1:-1):a.text.localeCompare(b.text,'zh-CN')));paras.push({text:`已失效（已删除 · ${delRows.length}）`,
+bold:true,sz:23,color:'B85265',before:200,after:60,borderBottom:'F0D2D8'});delRows.forEach((r)=>{paras.push({text:`• ${r.text}`,sz:20,color:'766E6B',indentLeft:280,before:0,after:32});});}
+if(onProgress)onProgress(95,'正在打包下载...');downloadBlobFile(`Rubii极简清单_全部_${today}.docx`,buildSimpleWordDocxBlob(paras));if(onProgress)onProgress(100,'导出完成');showToast(`已导出极简清单（全部 · ${totalLines} 条 · .docx）`,'ok');return true;}
 if(kind==='doc-min-col'){const uid=await ensureCurrentUserId();if(!state.collections.length&&uid){if(onProgress)onProgress(15,'正在读取官方收藏夹列表...');await refreshCollectionsList(true);}
 if(!state.collections.length){showToast('当前账号暂无官方收藏夹，可先去「收藏夹整理」同步','warn');return false;}
 const needCols=state.collections.filter((c)=>!state.collectionDetailMap.has(c._id));for(let i=0;i<needCols.length;i++){const col=needCols[i];if(onProgress)onProgress(20+Math.round(((i+1)/Math.max(1,needCols.length))*50),`正在读取收藏夹 (${i+1}/${needCols.length})：${col.title}...`);try{const data=await apiGetCollectionDetail(col._id);const rawItems=Array.isArray(data&&data.items)?data.items:[];const items=rawItems.map((it)=>{const targetType=String(it.target_type||'moment');
 const targetId=String(it.target_id||(it.card&&it.card.moment_id)||it._id||'');const moment=targetType==='moment'?normalizeRawMoment(it,{ignoreRawLiked:true}):null;if(moment)upsertMoment(moment);return{targetType,targetId,moment,card:it.card||null};});state.collectionDetailMap.set(col._id,{info:data,items});setCollectionMembership(col._id,items);}catch(_){}
 await sleep(70);}
-if(onProgress)onProgress(78,'正在按收藏夹排版极简清单...');const sections=[];const deletedMap=new Map();let totalActive=0;for(const col of state.collections){const det=state.collectionDetailMap.get(col._id);const items=det&&Array.isArray(det.items)?det.items:[];const resolved=[];const charCntInCol=new Map();for(const it of items){const liveM=state.momentsMap.get(it.targetId)||it.moment||null;const c=liveM&&liveM.characterId?state.charsMap.get(liveM.characterId):null;
+if(onProgress)onProgress(78,'正在按收藏夹排版极简清单...');const bodyParas=[];const deletedMap=new Map();let totalActive=0;for(const col of state.collections){const det=state.collectionDetailMap.get(col._id);const items=det&&Array.isArray(det.items)?det.items:[];const resolved=[];const charCntInCol=new Map();for(const it of items){const liveM=state.momentsMap.get(it.targetId)||it.moment||null;const c=liveM&&liveM.characterId?state.charsMap.get(liveM.characterId):null;
 const charName=(c&&c.name)||(liveM&&liveM.charName)||(it.card&&it.card.name)||'未命名角色';const momentTitle=liveM?getMomentDisplayTitle(liveM):((it.card&&it.card.title)||'');const aid=(liveM&&liveM.authorId)||(c&&c.authorId)||'';const auRaw=(liveM&&liveM.authorName)||(c&&c.authorName)||(it.card&&it.card.author_name)||'';const auDisp=aid?getAuthorDisplayName(aid,auRaw):(auRaw||'未知作者');const unk=!aid&&isUnknownAu(auDisp);const status=liveM?liveM.status:'public';
 const ck=(liveM&&liveM.characterId)||`cname:${charName}`;if(status==='deleted'){deletedMap.set(it.targetId,{unk,auName:unk?'未知作者':auDisp,charName,momentTitle});continue;}
 charCntInCol.set(ck,(charCntInCol.get(ck)||0)+1);resolved.push({ck,unk,auName:unk?'未知作者':auDisp,charName,momentTitle,hidden:status==='hidden'});}
-resolved.sort((a,b)=>{if(a.unk!==b.unk)return a.unk?1:-1;const ac=a.auName.localeCompare(b.auName,'zh-CN');if(ac!==0)return ac;return a.charName.localeCompare(b.charName,'zh-CN')||a.momentTitle.localeCompare(b.momentTitle,'zh-CN');});const rowsHtml=resolved.map((r)=>{const isSingle=(charCntInCol.get(r.ck)||0)<=1;const label=formatMinTitle(r.charName,r.momentTitle,isSingle);const prefix=r.unk?'':`<b>${escHtml(r.auName)}</b> — `;
-const unkTail=r.unk?' <span style="color:#9C9694;font-size:9pt;">(未知作者)</span>':'';const hidTail=r.hidden?' <span style="color:#6B72A8;font-size:9.5pt;">[已隐藏]</span>':'';return`<li style="margin:2px 0;">${prefix}${escHtml(label)}${unkTail}${hidTail}</li>`;}).join('');totalActive+=resolved.length;sections.push(`<h3 style="color:#3E3431;border-bottom:1px solid #E2EAF4;padding-bottom:3px;margin:14px 0 6px;font-size:11.5pt;">${escHtml(col.title)} <span style="font-size:9pt;color:#8E8784;font-weight:normal;">(${resolved.length})</span></h3>${rowsHtml?`<ul style="margin:0 0 6px 18px;padding:0;font-size:10.5pt;">${rowsHtml}</ul>`:'<p style="color:#9C9694;font-size:9.5pt;margin:2px 0 6px 14px;">（空收藏夹）</p>'}`);
-}
+resolved.sort((a,b)=>{if(a.unk!==b.unk)return a.unk?1:-1;const ac=a.auName.localeCompare(b.auName,'zh-CN');if(ac!==0)return ac;return a.charName.localeCompare(b.charName,'zh-CN')||a.momentTitle.localeCompare(b.momentTitle,'zh-CN');});totalActive+=resolved.length;bodyParas.push({runs:[{text:`${col.title} `,bold:true,sz:23,color:'3E3431'},{text:`(${resolved.length})`,sz:18,color:'8E8784'},],before:160,after:60,borderBottom:'E2EAF4',
+});if(!resolved.length){bodyParas.push({text:'（空收藏夹）',sz:19,color:'9C9694',indentLeft:280,before:0,after:40});}else{resolved.forEach((r)=>{const isSingle=(charCntInCol.get(r.ck)||0)<=1;const label=formatMinTitle(r.charName,r.momentTitle,isSingle);const runs=[{text:'• ',sz:20,color:'84A9D6'}];if(!r.unk){runs.push({text:r.auName,bold:true,sz:20,color:'3E3431'});runs.push({text:' — ',sz:20,color:'766E6B'});}
+runs.push({text:label,sz:20,color:'3E3431'});if(r.unk)runs.push({text:' (未知作者)',sz:18,color:'9C9694'});if(r.hidden)runs.push({text:' [已隐藏]',sz:18,color:'6B72A8'});bodyParas.push({runs,indentLeft:280,before:0,after:32});});}}
 for(const m of state.momentsMap.values()){if(m.status!=='deleted'||deletedMap.has(m.id))continue;const c=m.characterId?state.charsMap.get(m.characterId):null;if(!(m.isLiked||m.hasChat||state.collectedMomentIds.has(m.id)||(c&&c.isFollowed)))continue;const aid=m.authorId||(c&&c.authorId)||'';const auDisp=aid?getAuthorDisplayName(aid,m.authorName||(c&&c.authorName)||''):(m.authorName||(c&&c.authorName)||'未知作者');const unk=!aid&&isUnknownAu(auDisp);
 deletedMap.set(m.id,{unk,auName:unk?'未知作者':auDisp,charName:(c&&c.name)||m.charName||'未命名角色',momentTitle:getMomentDisplayTitle(m)});}
-if(deletedMap.size){const delRows=[...deletedMap.values()].map((r)=>{const title=formatMinTitle(r.charName,r.momentTitle,true);return{unk:r.unk,text:r.unk?title:`${r.auName} — ${title}`};}).sort((a,b)=>(a.unk!==b.unk?(a.unk?1:-1):a.text.localeCompare(b.text,'zh-CN')));sections.push(`<h3 style="color:#B85265;border-bottom:1px solid #F0D2D8;padding-bottom:3px;margin:18px 0 6px;font-size:11.5pt;">已失效（已删除 · ${delRows.length}）</h3><ul style="margin:0 0 6px 18px;padding:0;font-size:10.5pt;color:#766E6B;">${delRows.map((r)=>`<li style="margin:2px 0;">${escHtml(r.text)}</li>`).join('')}</ul>`);
-}
-const docHtml=`<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word"><head><meta charset="utf-8"><title>Rubii 极简角色清单（按收藏夹）</title></head><body style="font-family:'Microsoft YaHei',sans-serif;color:#3E3431;line-height:1.55;"><h2 style="margin:0 0 4px;">Rubii 极简角色清单 · 按收藏夹（${today}）</h2><p style="color:#766E6B;font-size:9.5pt;margin:0 0 12px;">共 ${state.collections.length} 个收藏夹 · ${totalActive} 条有效记录${deletedMap.size?` · ${deletedMap.size} 条已失效`:''}</p>${sections.join('')}</body></html>`;
-if(onProgress)onProgress(95,'正在打包下载...');downloadBlobFile(`Rubii极简清单_按收藏夹_${today}.doc`,new Blob(['\uFEFF',docHtml],{type:'application/msword;charset=utf-8'}));if(onProgress)onProgress(100,'导出完成');showToast(`已导出极简清单（按收藏夹 · ${state.collections.length} 夹）`,'ok');return true;}
+if(deletedMap.size){const delRows=[...deletedMap.values()].map((r)=>{const title=formatMinTitle(r.charName,r.momentTitle,true);return{unk:r.unk,text:r.unk?title:`${r.auName} — ${title}`};}).sort((a,b)=>(a.unk!==b.unk?(a.unk?1:-1):a.text.localeCompare(b.text,'zh-CN')));bodyParas.push({text:`已失效（已删除 · ${delRows.length}）`,bold:true,sz:23,color:'B85265',before:200,after:60,borderBottom:'F0D2D8'});delRows.forEach((r)=>{bodyParas.push({text:`• ${r.text}`,
+sz:20,color:'766E6B',indentLeft:280,before:0,after:32});});}
+const paras=[{text:`Rubii 极简角色清单 · 按收藏夹（${today}）`,bold:true,sz:28,color:'366296',before:20,after:60},{text:`共 ${state.collections.length} 个收藏夹 · ${totalActive} 条有效记录${deletedMap.size?` · ${deletedMap.size} 条已失效`:''}`,sz:19,color:'766E6B',before:0,after:140},...bodyParas,];if(onProgress)onProgress(95,'正在打包下载...');downloadBlobFile(`Rubii极简清单_按收藏夹_${today}.docx`,buildSimpleWordDocxBlob(paras));if(onProgress)onProgress(100,
+'导出完成');showToast(`已导出极简清单（按收藏夹 · ${state.collections.length} 夹 · .docx）`,'ok');return true;}
 return false;}finally{state.exportBusy=false;syncBackgroundUI();}}
 function compareSemver(a,b){const pa=String(a||'').replace(/^v\.?/i,'').split(/[^\d]+/).filter(Boolean).map(Number);const pb=String(b||'').replace(/^v\.?/i,'').split(/[^\d]+/).filter(Boolean).map(Number);const len=Math.max(pa.length,pb.length);for(let i=0;i<len;i++){const na=pa[i]||0;const nb=pb[i]||0;if(na!==nb)return na>nb?1:-1;}
 return 0;}
@@ -3249,10 +3406,15 @@ nameBytes,dataBytes);const ch=new DataView(new ArrayBuffer(46));ch.setUint32(0,0
 true);central.push(new Uint8Array(ch.buffer),nameBytes);offset+=30+nameBytes.length+dataBytes.length;}
 const cdSize=central.reduce((s,a)=>s+a.length,0);const eocd=new DataView(new ArrayBuffer(22));eocd.setUint32(0,0x06054b50,true);eocd.setUint16(8,files.length,true);eocd.setUint16(10,files.length,true);eocd.setUint32(12,cdSize,true);eocd.setUint32(16,offset,true);return new Blob([...parts,...central,new Uint8Array(eocd.buffer)],{type:mime});}
 function buildSimpleWordDocxBlob(paragraphs){const W_NS='http://schemas.openxmlformats.org/wordprocessingml/2006/main';const R_NS='http://schemas.openxmlformats.org/officeDocument/2006/relationships';const CT_NS='http://schemas.openxmlformats.org/package/2006/content-types';const REL_NS='http://schemas.openxmlformats.org/package/2006/relationships';const DOC_TYPE='http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument';
-const DOC_MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml';const makePara=(p)=>{const txt=typeof p==='string'?p:String((p&&p.text)!=null?p.text:'');const bold=Boolean(p&&p.bold);const sz=Number(p&&p.sz)||21;const color=(p&&p.color)||'2B2B2B';const before=Number(p&&p.before)||0;const after=Number(p&&p.after)||80;const rPr=`<w:rPr><w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/>${bold?'<w:b/>':''}<w:color w:val="${color}"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
-const pPr=`<w:pPr><w:spacing w:before="${before}" w:after="${after}" w:line="320" w:lineRule="auto"/></w:pPr>`;return`<w:p>${pPr}${txt?`<w:r>${rPr}<w:t xml:space="preserve">${xmlEscWord(txt)}</w:t></w:r>`:''}</w:p>`;};const docXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="${W_NS}" xmlns:r="${R_NS}"><w:body>${paragraphs.map(makePara).join('')}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080"/></w:sectPr></w:body></w:document>`;
-const ctXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${CT_NS}"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${DOC_MIME}"/></Types>`;const relsXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${REL_NS}"><Relationship Id="rId1" Type="${DOC_TYPE}" Target="word/document.xml"/></Relationships>`;
-const docRelsXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${REL_NS}"></Relationships>`;return buildStoredZipBlob([{name:'[Content_Types].xml',data:ctXml},{name:'_rels/.rels',data:relsXml},{name:'word/document.xml',data:docXml},{name:'word/_rels/document.xml.rels',data:docRelsXml},],'application/vnd.openxmlformats-officedocument.wordprocessingml.document');}
+const LINK_TYPE='http://schemas.openxmlformats.org/officeDocument/2006/relationships/hyperlink';const DOC_MIME='application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml';const linkRels=[];const linkIdMap=new Map();const regLink=(rawUrl)=>{const u=String(rawUrl||'').trim();if(!u)return'';if(linkIdMap.has(u))return linkIdMap.get(u);const rid=`rId${linkRels.length+1}`;linkIdMap.set(u,rid);linkRels.push({rid,
+url:u});return rid;};const makeRun=(seg,defBold,defSz,defColor)=>{const text=typeof seg==='string'?seg:String((seg&&seg.text)!=null?seg.text:'');if(!text)return'';const bold=seg&&seg.bold!==undefined?Boolean(seg.bold):defBold;const sz=Number(seg&&seg.sz)||defSz;const url=seg&&seg.url?String(seg.url).trim():'';const color=(seg&&seg.color)||(url?'3D6EA8':defColor);const rPr=`<w:rPr><w:rFonts w:ascii="Microsoft YaHei" w:eastAsia="Microsoft YaHei" w:hAnsi="Microsoft YaHei"/>${bold?'<w:b/>':''}${url?'<w:u w:val="single"/>':''}<w:color w:val="${color}"/><w:sz w:val="${sz}"/><w:szCs w:val="${sz}"/></w:rPr>`;
+const rXml=`<w:r>${rPr}<w:t xml:space="preserve">${xmlEscWord(text)}</w:t></w:r>`;if(url){const rid=regLink(url);if(rid)return`<w:hyperlink r:id="${rid}" w:history="1">${rXml}</w:hyperlink>`;}
+return rXml;};const makePara=(p)=>{const isObj=Boolean(p&&typeof p==='object');const bold=Boolean(isObj&&p.bold);const sz=Number(isObj&&p.sz)||21;const color=(isObj&&p.color)||'2B2B2B';const before=Number(isObj&&p.before)||0;const after=(isObj&&p.after!==undefined)?Number(p.after):80;const indLeft=Number(isObj&&p.indentLeft)||0;const borderColor=isObj&&p.borderBottom?String(p.borderBottom):'';const shdFill=isObj&&p.shading?String(p.shading):'';
+const pPrInner=[`<w:spacing w:before="${before}" w:after="${after}" w:line="320" w:lineRule="auto"/>`,indLeft>0?`<w:ind w:left="${indLeft}"/>`:'',borderColor?`<w:pBdr><w:bottom w:val="single" w:sz="6" w:space="4" w:color="${borderColor}"/></w:pBdr>`:'',shdFill?`<w:shd w:val="clear" w:color="auto" w:fill="${shdFill}"/>`:'',].join('');let contentXml='';if(isObj&&Array.isArray(p.runs)){contentXml=p.runs.map((r)=>makeRun(r,
+bold,sz,color)).join('');}else{const txt=typeof p==='string'?p:String((isObj&&p.text!=null)?p.text:'');contentXml=txt?makeRun(txt,bold,sz,color):'';}
+return`<w:p><w:pPr>${pPrInner}</w:pPr>${contentXml}</w:p>`;};const bodyXml=paragraphs.map(makePara).join('');const docXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="${W_NS}" xmlns:r="${R_NS}"><w:body>${bodyXml}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1080" w:right="1080" w:bottom="1080" w:left="1080"/></w:sectPr></w:body></w:document>`;const ctXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="${CT_NS}"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="${DOC_MIME}"/></Types>`;
+const relsXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${REL_NS}"><Relationship Id="rId1" Type="${DOC_TYPE}" Target="word/document.xml"/></Relationships>`;const docRelsXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="${REL_NS}">${linkRels.map((lr)=>`<Relationship Id="${lr.rid}" Type="${LINK_TYPE}" Target="${xmlEscWord(lr.url)}" TargetMode="External"/>`).join('')}</Relationships>`;
+return buildStoredZipBlob([{name:'[Content_Types].xml',data:ctXml},{name:'_rels/.rels',data:relsXml},{name:'word/document.xml',data:docXml},{name:'word/_rels/document.xml.rels',data:docRelsXml},],'application/vnd.openxmlformats-officedocument.wordprocessingml.document');}
 async function extractPlainLinesFromDocxBuffer(arrayBuffer){const bytes=new Uint8Array(arrayBuffer);const view=new DataView(arrayBuffer);const dec=new TextDecoder('utf-8');if(bytes.length<22||view.getUint32(0,true)!==0x04034b50){throw new Error('文件不是有效的 .docx 文档（请勿使用旧版 .doc 格式）');}
 let eocdOff=-1;for(let i=bytes.length-22;i>=Math.max(0,bytes.length-65558);i--){if(view.getUint32(i,true)===0x06054b50){eocdOff=i;break;}}
 if(eocdOff<0)throw new Error('未能读取 Word 压缩目录结构');const cdCount=view.getUint16(eocdOff+10,true);let ptr=view.getUint32(eocdOff+16,true);let target=null;for(let idx=0;idx<cdCount&&ptr+46<=bytes.length;idx++){if(view.getUint32(ptr,true)!==0x02014b50)break;const method=view.getUint16(ptr+10,true);const compSize=view.getUint32(ptr+20,true);const nLen=view.getUint16(ptr+28,true);const eLen=view.getUint16(ptr+30,true);const cLen=view.getUint16(ptr+32,
@@ -4944,7 +5106,27 @@ const STYLE_CSS=`
     }
     .rbh-store-badges { display: inline-flex; align-items: center; gap: 5px; font-size: 10px; font-weight: 750; }
     .rbh-store-ok { color: #3D6FA6; }
+    .rbh-store-muted { color: #7C8CA0; }
     .rbh-store-bad { color: #C25567; }
+    .rbh-home-alert-card {
+      padding: 9px 11px; border-radius: 14px;
+      background: linear-gradient(155deg, rgba(255, 241, 244, 0.96), rgba(255, 250, 251, 0.98));
+      border: 1px solid rgba(218, 124, 142, 0.85);
+      box-shadow: 0 4px 12px rgba(194, 85, 103, 0.10);
+      display: flex; flex-direction: column; gap: 6px;
+    }
+    .rbh-home-alert-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; font-size: 11.5px; font-weight: 850; color: #B43D52; }
+    .rbh-home-alert-desc { font-size: 10px; color: #7A4B54; line-height: 1.48; }
+    .rbh-home-alert-acts { display: flex; align-items: center; gap: 5px; flex-wrap: wrap; }
+    .rbh-home-remind-card {
+      padding: 8px 10px; border-radius: 13px;
+      background: linear-gradient(155deg, rgba(236, 244, 254, 0.94), rgba(252, 253, 255, 0.96));
+      border: 1px solid rgba(176, 202, 232, 0.85);
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .rbh-home-remind-txt { font-size: 10px; color: #435F82; line-height: 1.45; flex: 1 1 170px; }
+    .rbh-home-remind-txt b { color: #325480; }
+    .rbh-home-remind-acts { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
     .rbh-store-meta { font-size: 10px; color: var(--oreo-sub); line-height: 1.48; }
     .rbh-store-warn-txt { font-size: 10px; font-weight: 700; color: #C25567; line-height: 1.45; }
     .rbh-store-acts { display: flex; align-items: center; justify-content: flex-end; gap: 5px; flex-wrap: wrap; }
@@ -8336,19 +8518,21 @@ const warnState=evaluateStorageWarning();const u=warnState.usage;const cardsHtml
                 <span class="${u.gmOk?'rbh-store-ok':'rbh-store-bad'}">脚本库 ${u.gmOk?'✓':'×'}</span>
                 <span style="color:#B4C4D8;">·</span>
                 <span class="${u.idbOk?'rbh-store-ok':'rbh-store-bad'}">本地库 ${u.idbOk?'✓':'×'}</span>
+                <span style="color:#B4C4D8;">·</span>
+                <span class="${storageHealth.persisted===true?'rbh-store-ok':'rbh-store-muted'}" title="${storageHealth.persisted===true?'浏览器已授予防清理持久化保护锁':'当前浏览器未授予或不支持持久锁，建议配合云同步或定期全量备份'}">${storageHealth.persisted===true?'防清理 ✓':'防清理 常规'}</span>
               </span>
             </div>
             <div class="rbh-store-meta">
               核心数据 ${escHtml(formatBytesReadable(u.coreAssetsBytes))}（人设 ${u.personaCount} · 通用指令 ${u.promptCount} · 账号 ${u.accountCount} · 备注/规则 ${u.remarkCount+u.pinCount+u.pvRuleCount}）<br>
-              角色与对话缓存 ${escHtml(formatBytesReadable(u.roleCacheBytes))}（角色 ${u.charCount} · 时刻 ${u.momentCount} · 存档 ${u.sessionCount}）· 临时快照 ${escHtml(formatBytesReadable(u.tempCacheBytes))}
+              角色与对话缓存 ${escHtml(formatBytesReadable(u.roleCacheBytes))}（角色 ${u.charCount} · 时刻 ${u.momentCount} · 存档 ${u.sessionCount}）· 临时快照 ${escHtml(formatBytesReadable(u.tempCacheBytes))}<br>
+              ${storageHealth.quotaBytes>0?`浏览器站点配额：已用 ${Math.min(100,Math.round(storageHealth.quotaRatio*100))}%（剩余约 ${escHtml(formatBytesReadable(storageHealth.quotaRemainBytes))}） · `:''}上次全量备份：${escHtml(formatBackupLastTimeText())}
             </div>
             ${warnState.active?`<div class="rbh-store-warn-txt">${warnState.reasons.map((r)=>escHtml(r)).join('<br>')}</div>`:''}
             <div class="rbh-store-acts">
               ${warnState.active?'<button type="button" class="rbh-jump-link secondary" id="gd-snooze">暂不提醒</button>':''}
               <button type="button" class="rbh-jump-link secondary" id="gd-clean-roles" title="一键瘦身路人角色或彻底清空角色缓存，绝不动人设/指令/账号/备注">清理角色缓存</button>
               <button type="button" class="rbh-jump-link secondary" id="gd-clean-temp" title="仅清理开场白快照、当前页暂存与运行日志，绝不动人设/指令/账号/备注">清理临时缓存</button>
-              <button type="button" class="rbh-jump-link secondary" id="gd-import-json" title="从 JSON 备份文件合并恢复人设、通用指令与备注">导入 JSON</button>
-              <button type="button" class="rbh-jump-link is-solid" id="gd-backup-json" title="导出人设库、通用指令与本地配置备份（不含密码）">${ico('download')}<span>备份 JSON</span></button>
+              <button type="button" class="rbh-jump-link is-solid" id="gd-full-io" title="打开双通道全量备份 / 安全恢复弹窗（支持 .json 文件与剪贴板文本，不含密码）">${ico('download')}<span>全量备份 / 恢复</span></button>
             </div>
           </div>
           ${cardsHtml}
@@ -8357,7 +8541,7 @@ const warnState=evaluateStorageWarning();const u=warnState.usage;const cardsHtml
           <button type="button" class="rbh-btn primary sm" data-ip-close>我知道了</button>
         </div>
       `,false);if(!mask)return;mask.querySelector('#gd-snooze')?.addEventListener('click',()=>{acknowledgeStorageWarning(u);showToast('已暂停本次存储提醒','ok');renderGuideInner();});mask.querySelector('#gd-clean-roles')?.addEventListener('click',()=>{openRoleCacheCleanModal(()=>renderGuideInner());});mask.querySelector('#gd-clean-temp')?.addEventListener('click',()=>{const freed=clearTempSnapshotsCache();showToast(`已清理临时缓存（释放约 ${formatBytesReadable(freed)}）`,
-'ok');renderGuideInner();});mask.querySelector('#gd-import-json')?.addEventListener('click',()=>{triggerImportLocalDataBackupJson(()=>renderGuideInner());});mask.querySelector('#gd-backup-json')?.addEventListener('click',()=>{exportLocalDataBackupJson();renderGuideInner();});};void openPersistIdb().finally(()=>{updateGuideWarnDot();renderGuideInner();});}
+'ok');renderGuideInner();});mask.querySelector('#gd-full-io')?.addEventListener('click',()=>{openFullBackupRestoreModal(()=>renderGuideInner());});};void Promise.all([openPersistIdb(),refreshBrowserStorageEstimate(true),requestBrowserStoragePersist()]).finally(()=>{updateGuideWarnDot();renderGuideInner();});}
 function openExportModal(){const renderExp=(progressPct=0,progressMsg='')=>{const busy=Boolean(state.exportBusy);const mask=openInPanelModal(`
         <div class="rbh-inpanel-head">
           <span>导出角色与时刻目录</span>
@@ -8385,7 +8569,7 @@ function openExportModal(){const renderExp=(progressPct=0,progressMsg='')=>{cons
           <div class="rbh-inpanel-subcard">
             <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
               <div>
-                <div style="font-size:11.5px;font-weight:800;color:var(--oreo-title);">直链目录文档 (.doc)</div>
+                <div style="font-size:11.5px;font-weight:800;color:var(--oreo-title);">直链目录文档 (.docx)</div>
                 <div style="font-size:9.5px;color:var(--oreo-muted);margin-top:2px;">Word 分组目录排版，附带直达对话链接</div>
               </div>
               <button type="button" class="rbh-btn sm" data-exp-kind="doc" ${busy?'disabled':''}>${ico('fileText')}<span>导出</span></button>
@@ -8394,7 +8578,7 @@ function openExportModal(){const renderExp=(progressPct=0,progressMsg='')=>{cons
           <div class="rbh-inpanel-subcard">
             <div style="display:flex;flex-direction:column;gap:6px;">
               <div>
-                <div style="font-size:11.5px;font-weight:800;color:var(--oreo-title);">极简清单文档 (.doc)</div>
+                <div style="font-size:11.5px;font-weight:800;color:var(--oreo-title);">极简清单文档 (.docx)</div>
                 <div style="font-size:9.5px;color:var(--oreo-muted);margin-top:2px;">纯文字无链接，作者→角色时刻一览（隐藏标在作者内，失效列末尾）</div>
               </div>
               <div class="rbh-btn-row" style="gap:6px;">
@@ -8501,6 +8685,20 @@ function renderHomeView(){listEl.classList.add('is-home');controlsEl.innerHTML='
 const authorCnt=getSubscribedAuthorsCount();const charCnt=getFollowedCharsCount();const likedCnt=getLikedMomentsList().length;const validMomentCnt=[...state.momentsMap.values()].filter((m)=>m.status!=='deleted'&&m.status!=='hidden'&&m.isLiked).length;listEl.innerHTML=`
       <div class="rbh-home-wrap">
         <div class="rbh-home-main">
+          ${(()=>{const w=evaluateStorageWarning();if(!w.urgent)return'';return`
+              <div class="rbh-home-alert-card" id="rbh-home-store-alert">
+                <div class="rbh-home-alert-head">
+                  <span>本地空间预警</span>
+                  <span style="font-size:9.5px;font-weight:700;color:#C25567;">请及时备份防丢</span>
+                </div>
+                <div class="rbh-home-alert-desc">${w.reasons.map((r)=>escHtml(r)).join('<br>')}</div>
+                <div class="rbh-home-alert-acts">
+                  <button type="button" class="rbh-jump-link is-solid" id="rbh-home-alert-backup" style="background:linear-gradient(135deg,#D46478,#B8465B);border-color:transparent;">立即全量备份</button>
+                  <button type="button" class="rbh-jump-link secondary" id="rbh-home-alert-clean">清理临时缓存</button>
+                  <button type="button" class="rbh-jump-link secondary" id="rbh-home-alert-snooze">暂不提醒</button>
+                </div>
+              </div>
+            `;})()}
           <div class="rbh-home-top-row">
             <div class="rbh-home-summary">
               <div style="display:flex;align-items:center;"><span class="rbh-sum-badge">数据总览</span></div>
@@ -8630,6 +8828,15 @@ const authorCnt=getSubscribedAuthorsCount();const charCnt=getFollowedCharsCount(
         </div>
 
         <div class="rbh-home-footer">
+          ${(()=>{const rm=getBackupRemindState();if(!rm.show)return'';const dayTxt=rm.lastBackupAt?`距上次全量备份已 <b>${rm.daysSince} 天</b>`:'检测到尚未做过全量本地备份';return`
+              <div class="rbh-home-remind-card" id="rbh-home-backup-remind">
+                <div class="rbh-home-remind-txt">未开启云同步 · ${dayTxt}，建议随手导出或复制一份全量备份防浏览器清理。</div>
+                <div class="rbh-home-remind-acts">
+                  <button type="button" class="rbh-jump-link is-solid" id="rbh-home-remind-go">立即全量备份</button>
+                  <button type="button" class="rbh-jump-link secondary" id="rbh-home-remind-snooze">稍后提醒</button>
+                </div>
+              </div>
+            `;})()}
           <div class="rbh-lume-divider" aria-hidden="true">
             <span class="rbh-lume-dot"></span>
             <span class="rbh-lume-moon">${ico('miniMoon')}</span>
@@ -8658,7 +8865,9 @@ const authorCnt=getSubscribedAuthorsCount();const charCnt=getFollowedCharsCount(
 {sayHiTab:'authors'});});listEl.querySelector('#rbh-home-go-plaza')?.addEventListener('click',()=>{navigateTo('plaza');});listEl.querySelector('#rbh-copy-mail')?.addEventListener('click',async()=>{const ok=await copyToClipboard('choyi62ll@gmail.com');showToast(ok?'已复制反馈邮箱 choyi62ll@gmail.com':'复制失败',ok?'ok':'warn');});listEl.querySelector('#rbh-round-remind-sw')?.addEventListener('click',(e)=>{e.stopPropagation();state.roundRemindEnabled=!state.roundRemindEnabled;
 try{W.localStorage.setItem('rbh_round_remind_v1',state.roundRemindEnabled?'1':'0');}catch(_){}
 showToast(state.roundRemindEnabled?'对话轮数提醒：已开启':'对话轮数提醒：已关闭','ok');renderHomeView();});listEl.querySelector('#rbh-home-check-up')?.addEventListener('click',()=>{if(state.updateAvailable)W.open(state.updateInstallUrl||CLOUD_UPDATE_URL,'_blank','noopener');else void checkForScriptUpdate(true);});listEl.querySelector('#rbh-home-open-log')?.addEventListener('click',()=>openLogModal());listEl.querySelector('#ps-open')?.addEventListener('click',
-()=>{if(typeof psOpen==='function')void psOpen();});if(typeof psSyncHomePill==='function')psSyncHomePill();}
+()=>{if(typeof psOpen==='function')void psOpen();});listEl.querySelector('#rbh-home-alert-backup')?.addEventListener('click',()=>openFullBackupRestoreModal(()=>renderHomeView()));listEl.querySelector('#rbh-home-alert-clean')?.addEventListener('click',()=>{const freed=clearTempSnapshotsCache();showToast(`已清理临时缓存（释放约 ${formatBytesReadable(freed)}）`,'ok');void refreshBrowserStorageEstimate(true).finally(()=>renderHomeView());
+});listEl.querySelector('#rbh-home-alert-snooze')?.addEventListener('click',()=>{acknowledgeStorageWarning();showToast('已暂缓本次空间预警（24 小时内不再重复）','ok');renderHomeView();});listEl.querySelector('#rbh-home-remind-go')?.addEventListener('click',()=>openFullBackupRestoreModal(()=>renderHomeView()));listEl.querySelector('#rbh-home-remind-snooze')?.addEventListener('click',()=>{snoozeBackupRemind();showToast('已延后 3 天再提醒','ok');
+});if(typeof psSyncHomePill==='function')psSyncHomePill();}
 function renderAccountsView(){listEl.classList.remove('is-home');const cur=state.currentUser;const matchedCur=findMatchedSavedAccount(cur);const utcToday=getTodayUtcDateKey();const pwdCount=state.savedAccounts.filter((a)=>a.hasPwd).length;const busy=state.accountSwitching||state.accountCheckinRunning;const curWatchOn=isRubyWatchEnabledForCurrent();controlsEl.innerHTML=`
       <div class="rbh-btn-row">
         ${state.accountCheckinRunning?`
@@ -14544,7 +14753,7 @@ lockPnlSwipeX();resizing=true;rsx=e.clientX;rsy=e.clientY;const r=panel.getBound
 initW+(e.clientX-rsx)))}px`;panel.style.height=`${Math.max(280,Math.min(maxH,initH+(e.clientY-rsy)))}px`;});const stopRes=(e)=>{if(!resizing)return;if(e)e.stopPropagation();resizing=false;unlockPnlSwipeX();savePanelRect(panel);};handle.addEventListener('pointerup',stopRes);handle.addEventListener('pointercancel',stopRes);})();uiReady=true;while(pendingPageCaptures.length){const item=pendingPageCaptures.shift();onCapturedPageMoments(item.rows,
 item.replace);}
 loadModelMonitorCfg();void openPersistIdb().then(()=>loadAccountVault()).then(()=>loadCachedDataForAccount()).then(async()=>{updateGuideWarnDot();renderAll();installChatRouteWatcher();mmRestartPollTimer();if(mmShouldPollBeActive()&&!state.modelsLoaded&&!state.modelsLoading){void loadModelsList(false,{silentRender:true,fromPoll:true});}
-await Promise.race([syncCurrentUserSnapshot(true).catch(()=>null),sleep(4500)]);psBoot();void checkPlazaMetaLazy(false);});}
+void requestBrowserStoragePersist();void refreshBrowserStorageEstimate(true);await Promise.race([syncCurrentUserSnapshot(true).catch(()=>null),sleep(4500)]);psBoot();void checkPlazaMetaLazy(false);});}
 const PS_CONFIG='rbh_ps_config_1';const PS_FILE='rubii-private/v1.json';const PS_PARTS_DIR='rubii-private/parts/';const PS_BASE='rbh_ps_baseline_1';const PS_RECOVERY='rbh_ps_recovery_1';const PS_UNREAD_KEY='rbh_ps_unread_v1';const psHasOwn=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);const psGlobal=[SHARED_AUTHOR_CACHE_KEY,SHARED_AUTHOR_SHORT_IDS_KEY,SHARED_ORIG_NAMES_KEY,SHARED_PINNED_AUTHORS_KEY,SHARED_PERSONA_TEMPLATES_KEY,
 SHARED_GLOBAL_PROMPTS_KEY,SHARED_CUSTOM_SEPS_KEY,SHARED_END_TAGS_KEY,SHARED_DEFAULT_SEP_KEY,SHARED_DEFAULT_MEM_RULE_KEY,SHARED_MEM_END_MARKERS_KEY,SHARED_QUICK_CMDS_KEY,SHARED_EXTRA_STORIES_KEY,SHARED_EXTRAS_GROUPS_KEY,MM_CFG_STORAGE_KEY,];const psScopedBase=['items_v1','chat_meta_v1','remarks_v1','pv_hidden_v1','personas_v1','mem_zone_v1'];const psScopedVirtual=['items_v1#authors','items_v1#chars','items_v1#moments',
 'items_v1#collections','items_v1#col_items','items_v1#prefs','chat_meta_v1#sessions','remarks_v1#authors','remarks_v1#moments','pv_hidden_v1','personas_v1#list','personas_v1#bindings','mem_zone_v1',];let psUnreadIds=new Set();function loadPsUnreadIds(){try{const raw=W.localStorage.getItem(PS_UNREAD_KEY);const arr=raw?JSON.parse(raw):[];psUnreadIds=new Set(Array.isArray(arr)?arr.filter(Boolean).map(String):[]);}catch(_){psUnreadIds=new Set();
@@ -15307,7 +15516,7 @@ if(!picked||psBusy)return;if(!W.confirm(`确认忽略「${picked.label}」的这
 const clearAllBtn=drawer.querySelector('#ps-dr-clear');if(clearAllBtn){clearAllBtn.onclick=async()=>{if(psBusy)return;if(!W.confirm(`确认清空全部 ${allItems.length} 项冲突副本吗？\n（以当前已生效的数据为准，清空后不会影响历史备份，状态灯将恢复绿灯）`))return;setDrawerBusy(true);const ok=await psRun(null,'',{action:'clearAll'},true);if(ok)drawer.hidden=true;else setDrawerBusy(false);};}}catch(e){drawer.innerHTML=`<div class="ps-drawer-head"><span>${isHistory?'历史备份':'冲突副本'}</span><button type="button" class="ps-btn sm" id="ps-dr-close">收起</button></div><div class="ps-empty" style="color:#B44458;">${escHtml((e&&e.message)||'读取失败')}</div>`;
 drawer.querySelector('#ps-dr-close').onclick=()=>{drawer.hidden=true;};}}
 q('ps-history').onclick=()=>{void openDrawer(true);};q('ps-copies').onclick=()=>{void openDrawer(false);};}
-function psBoot(){if(psReady)return;psReady=true;void psConfig().then((c)=>{if(c&&c.repo){if(psStatus==='未连接')psSay('配置已保存','ok');if(c.auto)psSchedule(8000);}else{psSay('未连接','idle');}});W.addEventListener('online',()=>{if(psConfiguredCached)psSchedule(1500);});document.addEventListener('visibilitychange',()=>{if(psConfiguredCached&&!document.hidden&&Date.now()-psLast>60000)psSchedule(3000);});setInterval(()=>{if(psConfiguredCached&&!document.hidden&&!psBusy&&Date.now()-psLast>180000)void psRun();
-},180000);}
+function psBoot(){if(psReady)return;psReady=true;void psConfig().then((c)=>{if(c&&c.repo){if(psStatus==='未连接')psSay('配置已保存','ok');if(c.auto)psSchedule(8000);}else{psSay('未连接','idle');}
+if(uiReady&&state.view==='home')renderHomeView();});W.addEventListener('online',()=>{if(psConfiguredCached)psSchedule(1500);});document.addEventListener('visibilitychange',()=>{if(psConfiguredCached&&!document.hidden&&Date.now()-psLast>60000)psSchedule(3000);});setInterval(()=>{if(psConfiguredCached&&!document.hidden&&!psBusy&&Date.now()-psLast>180000)void psRun();},180000);}
 function boot(){if(document.body||document.documentElement)mountUI();else document.addEventListener('DOMContentLoaded',mountUI,{once:true});}
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot,{once:true});else boot();})();
