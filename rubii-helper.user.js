@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Rubii小助手ᗜ×ᗜ
 // @namespace    local.choyi.rubii.helper
-// @version      6.0.8
+// @version      6.0.9
 // @author       Choyi
 // @description  Rubii 多账号管理与每日静默签到、角色总览与选模型一键SayHi、按作者与角色三层整理、网页当前页快藏、官方收藏夹管理与历史存档整理。作者 Choyi，禁止二传二改，仅限交流学习使用。
 // @updateURL    https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js
@@ -20,18 +20,24 @@
 // @connect      raw.githubusercontent.com
 // @connect      api.github.com
 // @connect      mufy-plaza.852015364.workers.dev
+// @connect      zh.wikipedia.org
+// @connect      api.deepseek.com
+// @connect      generativelanguage.googleapis.com
+// @connect      api.anthropic.com
+// @connect      api.openai.com
+// @connect      *
 // @run-at       document-start
 // @noframes
 // ==/UserScript==
 // 作者：Choyi | 禁止二传二改，仅限交流学习使用
-(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV608';const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V608__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,
-98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'6.0.8';const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';
+(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV609';const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V609__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,
+98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'6.0.9';const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';
 const UPDATE_CHECK_KEY='rbh_cloud_update_check_v1';const UPDATE_CHECK_INTERVAL_MS=30*60*1000;const DEFAULT_RUBII_MODELS=[{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-plus',baseModel:'rubii-plus',name:'布丁',baseName:'布丁',label:'',price:1.0,fixPrice:2.0,per1k:0.1,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,
 model:'rubii-pro',baseModel:'rubii-pro',name:'马卡龙',baseName:'马卡龙',label:'',price:2.0,fixPrice:4.0,per1k:0.2,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultra',baseModel:'rubii-ultra',name:'芭菲',baseName:'芭菲',label:'',price:3.0,fixPrice:6.0,per1k:0.3,thinking:false,isPlus:true,isFree:false,offer:'',
 requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultimate',baseModel:'rubii-ultimate',name:'舒芙蕾',baseName:'舒芙蕾',label:'',price:5.0,fixPrice:10.0,per1k:0.5,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},];const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,
-20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v6.0.8',date:'2026-12-24',items:['升级本地防丢预警、防清理保护与双通道全量备份恢复，Word 导出统一升级为 .docx',],},{version:'v6.0.7',date:'2026-12-24',items:['修复人设与缓存意外清空及同步弹窗被遮挡问题，美化滚动条并优化记忆区读取与显示',],},{version:'v6.0.6',date:'2026-12-23',items:['手机端线索模式改为点起点→点终点选区，气泡紧贴文字下方弹出',],},{version:'v6.0.5',date:'2026-12-23',items:['优化古风时辰识别与防误判，修复线索编辑划选与弹窗排版',
-],},{version:'v6.0.4',date:'2026-12-23',items:['新增古风时辰吸色虚线标注与磨砂轻气泡，小月亮快捷面板新增并排开关',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();
-}catch(_){}
+20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v6.0.9',date:'2026-12-24',items:['聊天页小月亮快捷工具新增「百科×搜索」悬浮窗与月辉虚线云挂件（问 AI、中文维基、随身书签，支持云同步与本地备份）',],},{version:'v6.0.8',date:'2026-12-24',items:['升级本地防丢预警、防清理保护与双通道全量备份恢复，Word 导出统一升级为 .docx',],},{version:'v6.0.7',date:'2026-12-24',items:['修复人设与缓存意外清空及同步弹窗被遮挡问题，美化滚动条并优化记忆区读取与显示',],},{version:'v6.0.6',date:'2026-12-23',
+items:['手机端线索模式改为点起点→点终点选区，气泡紧贴文字下方弹出',],},{version:'v6.0.5',date:'2026-12-23',items:['优化古风时辰识别与防误判，修复线索编辑划选与弹窗排版',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));
+function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();}catch(_){}
 return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,(c)=>{const r=(Math.random()*16)|0;const v=c==='x'?r:((r&0x3)|0x8);return v.toString(16);});}
 const SVG_ICONS={back:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',close:'<svg class="rbh-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',resize:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
 user:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>',users:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>',scan:'<svg class="rbh-svg" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>',
@@ -731,14 +737,15 @@ sayHiExpandedCharId:'',sayHiSelectedIds:new Set(),models:DEFAULT_RUBII_MODELS.sl
 pageLastApiUrl:'',pageClearedIds:new Set(),pageViewMode:'flat',pageExpandedAuthorKey:'',pageExpandedAuthorCharId:'',selectedPageIds:new Set(),pageSearch:'',pageOnlyUnliked:false,pageBusy:false,pvHiddenBySession:new Map(),rbMutedBySession:new Map(),sharedAuthorCache:new Map(),authorShortIdMap:new Map(),manualLookupAuthor:null,sharedOrigNames:new Map(),colSubTab:'author',collections:[],collectionDetailMap:new Map(),collectionItemMap:new Map(),
 collectedMomentIds:new Set(),expandedColIds:new Set(),colExpandedCharKey:'',loadingColIds:new Set(),colManageAutoLoaded:false,colManageLoadingAll:false,colSearch:'',colOnlyEmpty:false,colNewTitle:'',colNewPublic:false,colBusy:false,orgAuthorSearch:'',orgSelectedAuthorKey:'',orgAuthorSelectedMomentIds:new Set(),orgAuthorTargetColId:'',orgAuthorFolderSearch:'',orgTagSearch:'',orgTagSelectedIds:new Set(),orgTagTargetColId:'',
 orgTagFolderSearch:'',orgTagPinnedMomentIds:[],orgTagQueryBusy:false,orphanMoments:[],orphanExcludedDeleted:0,orphanExcludedHidden:0,orphanScannedOnce:false,orphanScanning:false,orphanSearch:'',selectedOrgIds:new Set(),orphanTargetColId:'',orphanFolderSearch:'',personas:[],personaBindings:{},personaTemplates:[],globalPrompts:[],customSeparators:[],defaultSplitSep:{mode:'blank',text:''},defaultMemRuleCfg:{memSepMode:'blank',
-memSepText:'',endTag:''},customMemEndMarkers:[],customEndTags:[],personaTab:'personas',personaSearch:'',personaInstSearch:'',personaEmptyDefaultsOpen:false,personaExpandedAssetKey:'',personaExpandedCharKey:'',quickCmds:[],extraStories:[],extrasGroups:{cmd:['未分类'],story:['未分类'],cmdInit:false,storyInit:false},plazaSubView:'list',plazaWorks:[],plazaCategories:[],plazaWorksCount:0,plazaLatestUpdatedAt:0,plazaLastSeenAt:0,
-plazaMetaLastCheckAt:0,plazaLoading:false,plazaError:'',plazaSearch:'',plazaTypeFilter:'all',plazaCatFilter:'',plazaTagFilter:'',plazaFilterOpen:false,plazaFilterSearch:'',plazaSavedGpMap:{},plazaSavedCmdMap:{},plazaCreatorToken:'',plazaCreatorAuthor:'',plazaCreatorIsAdmin:false,plazaCreatorVerified:false,plazaEditingWork:null,extrasTab:'cmd',extrasSearch:'',extrasGroupFilter:'',extrasClosedGroups:new Set(),personaExpandedMomentKey:'',
-personaFlashNewIds:new Set(),promptFlashNewIds:new Set(),promptLibFlashNew:false,personaCurMomentUnimported:0,personaCurMomentProbedId:'',personaBusy:false,personaScanAllRunning:false,personaScanAllStop:false,officialInstructions:[],officialInstGlobalId:null,officialInstStoryId:null,officialInstLoadedMomentId:'',officialInstLoading:false,sessions:[],archiveViewMode:'all',archiveSort:'recent',archiveSearch:'',archiveExpandedKey:'',
-archiveRefreshingKeys:new Set(),archiveBusy:false,roundRemindEnabled:true,exportBusy:false,updateChecking:false,updateAvailable:false,latestVersion:'',updateInstallUrl:'',statusText:'准备就绪',statusTone:'info',progressPct:0,savedAt:0,};function upsertAuthor(a,opts={}){if(!a||!a.id)return null;const id=String(a.id).trim();const prev=state.authorsMap.get(id);const fresh=Boolean(opts&&opts.freshProfile);const cleanName=(a.name&&a.name!=='未命名作者'&&a.name!=='未知作者')?String(a.name).trim():'';
-const hasSubNum=a.subscriberCount!=null&&Number.isFinite(Number(a.subscriberCount));const hasCharNum=a.characterCount!=null&&Number.isFinite(Number(a.characterCount));const hasMomNum=a.momentCount!=null&&Number.isFinite(Number(a.momentCount));const hasLvlNum=a.level!=null&&Number.isFinite(Number(a.level))&&Number(a.level)>0;const next=prev?{...prev,...a,id,uid:a.uid||prev.uid||'',name:cleanName||prev.name||a.name||'未知作者',
-avatarUrl:(fresh&&a.avatarUrl)?a.avatarUrl:(a.avatarUrl||prev.avatarUrl||''),sign:fresh?(typeof a.sign==='string'?a.sign:(prev.sign||'')):(a.sign||prev.sign||''),level:fresh&&hasLvlNum?Number(a.level):Math.max(Number(prev.level||0),Number(a.level||0)),subscriberCount:fresh&&hasSubNum?Number(a.subscriberCount):Math.max(Number(prev.subscriberCount||0),Number(a.subscriberCount||0)),characterCount:fresh&&hasCharNum?Number(a.characterCount):Math.max(Number(prev.characterCount||0),
-Number(a.characterCount||0)),momentCount:fresh&&hasMomNum?Number(a.momentCount):Math.max(Number(prev.momentCount||0),Number(a.momentCount||0)),isSubscribed:typeof a.isSubscribed==='boolean'?a.isSubscribed:Boolean(prev.isSubscribed),}:{id,uid:String(a.uid||''),name:String(cleanName||a.name||'未知作者'),avatarUrl:String(a.avatarUrl||''),sign:String(a.sign||''),level:Number(a.level||0)||0,subscriberCount:Number(a.subscriberCount||0)||0,
-characterCount:Number(a.characterCount||0)||0,momentCount:Number(a.momentCount||0)||0,isSubscribed:Boolean(a.isSubscribed),syncedAt:Number(a.syncedAt||0),};state.authorsMap.set(id,next);if(next.uid&&/^\d{4,12}$/.test(String(next.uid).trim())){state.authorShortIdMap.set(id,String(next.uid).trim());}
+memSepText:'',endTag:''},customMemEndMarkers:[],customEndTags:[],personaTab:'personas',personaSearch:'',personaInstSearch:'',personaEmptyDefaultsOpen:false,personaExpandedAssetKey:'',personaExpandedCharKey:'',quickCmds:[],extraStories:[],wikiBookmarks:[],extrasGroups:{cmd:['未分类'],story:['未分类'],cmdInit:false,storyInit:false},plazaSubView:'list',plazaWorks:[],plazaCategories:[],plazaWorksCount:0,plazaLatestUpdatedAt:0,
+plazaLastSeenAt:0,plazaMetaLastCheckAt:0,plazaLoading:false,plazaError:'',plazaSearch:'',plazaTypeFilter:'all',plazaCatFilter:'',plazaTagFilter:'',plazaFilterOpen:false,plazaFilterSearch:'',plazaSavedGpMap:{},plazaSavedCmdMap:{},plazaCreatorToken:'',plazaCreatorAuthor:'',plazaCreatorIsAdmin:false,plazaCreatorVerified:false,plazaEditingWork:null,extrasTab:'cmd',extrasSearch:'',extrasGroupFilter:'',extrasClosedGroups:new Set(),
+personaExpandedMomentKey:'',personaFlashNewIds:new Set(),promptFlashNewIds:new Set(),promptLibFlashNew:false,personaCurMomentUnimported:0,personaCurMomentProbedId:'',personaBusy:false,personaScanAllRunning:false,personaScanAllStop:false,officialInstructions:[],officialInstGlobalId:null,officialInstStoryId:null,officialInstLoadedMomentId:'',officialInstLoading:false,sessions:[],archiveViewMode:'all',archiveSort:'recent',
+archiveSearch:'',archiveExpandedKey:'',archiveRefreshingKeys:new Set(),archiveBusy:false,roundRemindEnabled:true,exportBusy:false,updateChecking:false,updateAvailable:false,latestVersion:'',updateInstallUrl:'',statusText:'准备就绪',statusTone:'info',progressPct:0,savedAt:0,};function upsertAuthor(a,opts={}){if(!a||!a.id)return null;const id=String(a.id).trim();const prev=state.authorsMap.get(id);const fresh=Boolean(opts&&opts.freshProfile);
+const cleanName=(a.name&&a.name!=='未命名作者'&&a.name!=='未知作者')?String(a.name).trim():'';const hasSubNum=a.subscriberCount!=null&&Number.isFinite(Number(a.subscriberCount));const hasCharNum=a.characterCount!=null&&Number.isFinite(Number(a.characterCount));const hasMomNum=a.momentCount!=null&&Number.isFinite(Number(a.momentCount));const hasLvlNum=a.level!=null&&Number.isFinite(Number(a.level))&&Number(a.level)>0;const next=prev?{...prev,
+...a,id,uid:a.uid||prev.uid||'',name:cleanName||prev.name||a.name||'未知作者',avatarUrl:(fresh&&a.avatarUrl)?a.avatarUrl:(a.avatarUrl||prev.avatarUrl||''),sign:fresh?(typeof a.sign==='string'?a.sign:(prev.sign||'')):(a.sign||prev.sign||''),level:fresh&&hasLvlNum?Number(a.level):Math.max(Number(prev.level||0),Number(a.level||0)),subscriberCount:fresh&&hasSubNum?Number(a.subscriberCount):Math.max(Number(prev.subscriberCount||0),
+Number(a.subscriberCount||0)),characterCount:fresh&&hasCharNum?Number(a.characterCount):Math.max(Number(prev.characterCount||0),Number(a.characterCount||0)),momentCount:fresh&&hasMomNum?Number(a.momentCount):Math.max(Number(prev.momentCount||0),Number(a.momentCount||0)),isSubscribed:typeof a.isSubscribed==='boolean'?a.isSubscribed:Boolean(prev.isSubscribed),}:{id,uid:String(a.uid||''),name:String(cleanName||a.name||'未知作者'),
+avatarUrl:String(a.avatarUrl||''),sign:String(a.sign||''),level:Number(a.level||0)||0,subscriberCount:Number(a.subscriberCount||0)||0,characterCount:Number(a.characterCount||0)||0,momentCount:Number(a.momentCount||0)||0,isSubscribed:Boolean(a.isSubscribed),syncedAt:Number(a.syncedAt||0),};state.authorsMap.set(id,next);if(next.uid&&/^\d{4,12}$/.test(String(next.uid).trim())){state.authorShortIdMap.set(id,String(next.uid).trim());
+}
 if(next.name&&next.name!=='未知作者'&&next.name!=='未命名作者'){state.sharedAuthorCache.set(id,next.name);state.sharedOrigNames.set(`au:${id}`,next.name);if(fresh&&prev&&prev.name&&prev.name!==next.name){for(const c of state.charsMap.values()){if(c&&c.authorId===id)c.authorName=next.name;}
 for(const m of state.momentsMap.values()){if(m&&m.authorId===id)m.authorName=next.name;}}}
 return next;}
@@ -855,13 +862,13 @@ const defPvRaw=await storeGet('rbh_default_pv_hidden_v1',null);const defPv=typeo
 const defPsRaw=await storeGet('rbh_default_personas_v1',null);const defPs=typeof defPsRaw==='string'?JSON.parse(defPsRaw):defPsRaw;if(defPs&&Array.isArray(defPs.personas)&&defPs.personas.length){const existIds=new Set(state.personas.map((x)=>x.id));defPs.personas.forEach((p)=>{if(p&&p.id&&!existIds.has(p.id)){state.personas.push(normalizeLocalPersona(p));existIds.add(p.id);mergedDefault=true;}});}}catch(_){}}
 const needV302Clean=Boolean(data&&!data.schemaV302);const purgedCnt=cleanupNonAuthorMomentsInCache(needV302Clean);recordCacheKnownCount(storageKey('items_v1'),state.authorsMap.size+state.charsMap.size+state.momentsMap.size+(state.collections?state.collections.length:0));recordCacheKnownCount(storageKey('chat_meta_v1'),(state.sessions||[]).length);recordCacheKnownCount(storageKey('remarks_v1'),state.authorRemarkMap.size+state.momentRemarkMap.size);
 recordCacheKnownCount(storageKey('personas_v1'),(state.personas||[]).length);shouldSaveAfterLoad=Boolean(migratedFromLegacy||needV302Clean||purgedCnt>0||mergedDefault);}catch(_){}
-if(typeof loadMemZoneConfigForAccount==='function')await loadMemZoneConfigForAccount();}finally{cacheLoadingCount=Math.max(0,cacheLoadingCount-1);cacheHydrated=true;}
+if(typeof loadMemZoneConfigForAccount==='function')await loadMemZoneConfigForAccount();if(typeof loadWikiSearchData==='function'){await loadWikiSearchData();}}finally{cacheLoadingCount=Math.max(0,cacheLoadingCount-1);cacheHydrated=true;}
 if(shouldSaveAfterLoad&&isCacheSafeToWrite())void saveCacheNow();if(uiReady){updateGuideWarnDot();renderAll();}}
 function computeLocalStorageUsage(){const coreAccountsBytes=estimateUtf8Bytes(state.savedAccounts||[]);const coreRemarksBytes=estimateUtf8Bytes({a:Object.fromEntries(state.authorRemarkMap.entries()),m:Object.fromEntries(state.momentRemarkMap.entries()),p:[...state.pinnedAuthorIds],});const corePvBytes=estimateUtf8Bytes(Object.fromEntries(state.pvHiddenBySession.entries()));const corePersonasBytes=estimateUtf8Bytes({p:state.personas||[],
-b:state.personaBindings||{},t:state.personaTemplates||[],g:state.globalPrompts||[],s:state.customSeparators||[],e:state.customEndTags||[],qc:state.quickCmds||[],es:state.extraStories||[],eg:state.extrasGroups||{},});const coreAssetsBytes=coreAccountsBytes+coreRemarksBytes+corePvBytes+corePersonasBytes;const roleCacheBytes=estimateUtf8Bytes({au:[...state.authorsMap.values()],ch:[...state.charsMap.values()],mo:[...state.momentsMap.values()],
-col:state.collections,sess:state.sessions,});const greetingEntries=typeof momentGreetingCache!=='undefined'?[...momentGreetingCache.entries()]:[];const tempCacheBytes=estimateUtf8Bytes(greetingEntries)+estimateUtf8Bytes(state.pageMoments||[])+estimateUtf8Bytes(diagLogs||[]);const totalBytes=coreAssetsBytes+roleCacheBytes+tempCacheBytes;const gmOk=Boolean(storageHealth.gmOk);const idbOk=Boolean(storageHealth.idbOk);const degraded=storageHealth.idbChecked?!(gmOk&&idbOk):!gmOk;
-return{coreAssetsBytes,corePersonasBytes,roleCacheBytes,tempCacheBytes,totalBytes,personaCount:(state.personas||[]).length,promptCount:(state.globalPrompts||[]).length,accountCount:state.savedAccounts.length,remarkCount:state.authorRemarkMap.size+state.momentRemarkMap.size,pinCount:state.pinnedAuthorIds.size,pvRuleCount:state.pvHiddenBySession.size,charCount:state.charsMap.size,momentCount:state.momentsMap.size,sessionCount:state.sessions.length,
-tempItemCount:greetingEntries.length+(state.pageMoments?state.pageMoments.length:0)+diagLogs.length,gmOk,idbOk,degraded,};}
+b:state.personaBindings||{},t:state.personaTemplates||[],g:state.globalPrompts||[],s:state.customSeparators||[],e:state.customEndTags||[],qc:state.quickCmds||[],es:state.extraStories||[],eg:state.extrasGroups||{},wb:state.wikiBookmarks||[],});const coreAssetsBytes=coreAccountsBytes+coreRemarksBytes+corePvBytes+corePersonasBytes;const roleCacheBytes=estimateUtf8Bytes({au:[...state.authorsMap.values()],ch:[...state.charsMap.values()],
+mo:[...state.momentsMap.values()],col:state.collections,sess:state.sessions,});const greetingEntries=typeof momentGreetingCache!=='undefined'?[...momentGreetingCache.entries()]:[];const tempCacheBytes=estimateUtf8Bytes(greetingEntries)+estimateUtf8Bytes(state.pageMoments||[])+estimateUtf8Bytes(diagLogs||[]);const totalBytes=coreAssetsBytes+roleCacheBytes+tempCacheBytes;const gmOk=Boolean(storageHealth.gmOk);const idbOk=Boolean(storageHealth.idbOk);
+const degraded=storageHealth.idbChecked?!(gmOk&&idbOk):!gmOk;return{coreAssetsBytes,corePersonasBytes,roleCacheBytes,tempCacheBytes,totalBytes,personaCount:(state.personas||[]).length,promptCount:(state.globalPrompts||[]).length,accountCount:state.savedAccounts.length,remarkCount:state.authorRemarkMap.size+state.momentRemarkMap.size,pinCount:state.pinnedAuthorIds.size,pvRuleCount:state.pvHiddenBySession.size,charCount:state.charsMap.size,
+momentCount:state.momentsMap.size,sessionCount:state.sessions.length,tempItemCount:greetingEntries.length+(state.pageMoments?state.pageMoments.length:0)+diagLogs.length,gmOk,idbOk,degraded,};}
 function readBackupRemindMeta(){try{const raw=W.localStorage.getItem(BACKUP_REMIND_KEY);const obj=raw?JSON.parse(raw):null;return obj&&typeof obj==='object'?obj:{};}catch(_){return{};}}
 function writeBackupRemindMeta(obj){try{W.localStorage.setItem(BACKUP_REMIND_KEY,JSON.stringify(obj||{}));}catch(_){}}
 function markFullBackupDone(){const meta=readBackupRemindMeta();meta.lastBackupAt=Date.now();meta.snoozeUntil=0;if(!meta.firstSeenAt)meta.firstSeenAt=meta.lastBackupAt;writeBackupRemindMeta(meta);storageHealth.quotaExceeded=false;storageHealth.lastWriteError='';acknowledgeStorageWarning();if(uiReady&&state.view==='home')renderHomeView();}
@@ -871,6 +878,7 @@ function getCoreAssetItemsCount(){return(state.personas||[]).length
 +(state.globalPrompts||[]).length
 +(state.quickCmds||[]).length
 +(state.extraStories||[]).length
++(state.wikiBookmarks||[]).length
 +state.authorRemarkMap.size
 +state.momentRemarkMap.size
 +state.pinnedAuthorIds.size
@@ -971,18 +979,18 @@ function buildLocalFullBackupPayload(){let cleanMemCfg=null;try{if(typeof memZon
 let cleanMmCfg=null;try{if(typeof mmCfg==='object'&&mmCfg){cleanMmCfg={watchedGroups:[...new Set((mmCfg.watchedGroups||[]).map(String).filter(Boolean))],watchedRoutes:[...new Set((mmCfg.watchedRoutes||[]).map(String).filter(Boolean))],pollSec:Number(mmCfg.pollSec)||60,globalPrompt:Boolean(mmCfg.globalPrompt),ancientTimeEnabled:mmCfg.ancientTimeEnabled!==false,};}}catch(_){}
 return{schema:'rbh-full-backup-v1',app:'RubiiHelper',version:DISPLAY_VERSION,exportedAt:new Date().toISOString(),accountScope,personas:state.personas||[],personaBindings:state.personaBindings||{},personaTemplates:state.personaTemplates||[],globalPrompts:state.globalPrompts||[],quickCmds:state.quickCmds||[],extraStories:state.extraStories||[],extrasGroups:state.extrasGroups||{cmd:[EXTRAS_DEFAULT_GROUP],story:[EXTRAS_DEFAULT_GROUP],
 cmdInit:true,storyInit:true},customSeparators:state.customSeparators||[],customEndTags:state.customEndTags||[],defaultSplitSep:state.defaultSplitSep||{mode:'blank',text:''},defaultMemRuleCfg:state.defaultMemRuleCfg||{memSepMode:'blank',memSepText:'',endTag:''},customMemEndMarkers:state.customMemEndMarkers||[],pinnedAuthorIds:[...state.pinnedAuthorIds],authorRemarks:Object.fromEntries(state.authorRemarkMap.entries()),
-momentRemarks:Object.fromEntries(state.momentRemarkMap.entries()),pvHiddenBySession:Object.fromEntries(state.pvHiddenBySession.entries()),memZoneCfg:cleanMemCfg,modelMonitorCfg:cleanMmCfg,preferences:{selectedModel:state.selectedModel,sayHiMessage:state.sayHiMessage,sayHiDelayMin:state.sayHiDelayMin,sayHiDelayMax:state.sayHiDelayMax,sayHiAutoLike:Boolean(state.sayHiAutoLike),roundRemindEnabled:state.roundRemindEnabled,
-},savedAccountsMeta:(state.savedAccounts||[]).map((a)=>({note:a.note,email:a.email,username:a.username,uid:a.uid,})),};}
+momentRemarks:Object.fromEntries(state.momentRemarkMap.entries()),pvHiddenBySession:Object.fromEntries(state.pvHiddenBySession.entries()),memZoneCfg:cleanMemCfg,modelMonitorCfg:cleanMmCfg,wikiBookmarks:Array.isArray(state.wikiBookmarks)?state.wikiBookmarks:[],wikiAiMessages:(typeof wikiRuntime!=='undefined'&&Array.isArray(wikiRuntime.aiMessages))?wikiRuntime.aiMessages.filter((m)=>m&&!m.error&&!m.isErr):[],wikiAiPreset:(typeof getWikiAiPresetConfig==='function')?getWikiAiPresetConfig():null,
+preferences:{selectedModel:state.selectedModel,sayHiMessage:state.sayHiMessage,sayHiDelayMin:state.sayHiDelayMin,sayHiDelayMax:state.sayHiDelayMax,sayHiAutoLike:Boolean(state.sayHiAutoLike),roundRemindEnabled:state.roundRemindEnabled,},savedAccountsMeta:(state.savedAccounts||[]).map((a)=>({note:a.note,email:a.email,username:a.username,uid:a.uid,})),};}
 function exportLocalDataBackupJson(){const payload=buildLocalFullBackupPayload();const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json;charset=utf-8'});downloadBlobFile(`Rubii小助手全量备份_${getTodayDateKey()}.json`,blob);markFullBackupDone();showToast(`已导出全量备份（人设 ${state.personas.length} · 共享 ${state.personaTemplates.length} · 指令 ${state.globalPrompts.length} · 番外指令 ${state.quickCmds.length+state.extraStories.length}，不含密码）`,
 'ok');}
 async function copyLocalDataBackupText(){const payload=buildLocalFullBackupPayload();const text=JSON.stringify(payload);const ok=await copyToClipboard(text);if(ok){markFullBackupDone();showToast(`已复制全量备份文本（约 ${formatBytesReadable(estimateUtf8Bytes(text))}，不含密码）`,'ok');}else{showToast('复制失败，请尝试下载 .json 备份文件','warn');}
 return ok;}
 function parseLocalFullBackupText(rawText){const clean=String(rawText||'').replace(/^\uFEFF/,'').trim();if(!clean)throw new Error('备份内容为空');let obj;try{obj=JSON.parse(clean);}catch(_){throw new Error('不是有效的 JSON 格式，请核对粘贴内容是否完整');}
-if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('无效的 JSON 备份结构');const recognized=Boolean(obj.schema==='rbh-full-backup-v1'||obj.app==='RubiiHelper'||Array.isArray(obj.personas)||Array.isArray(obj.personaTemplates)||Array.isArray(obj.globalPrompts)||Array.isArray(obj.quickCmds)||Array.isArray(obj.extraStories)||(obj.authorRemarks&&typeof obj.authorRemarks==='object')||(obj.momentRemarks&&typeof obj.momentRemarks==='object')||(obj.memZoneCfg&&typeof obj.memZoneCfg==='object'));
+if(!obj||typeof obj!=='object'||Array.isArray(obj))throw new Error('无效的 JSON 备份结构');const recognized=Boolean(obj.schema==='rbh-full-backup-v1'||obj.app==='RubiiHelper'||Array.isArray(obj.personas)||Array.isArray(obj.personaTemplates)||Array.isArray(obj.globalPrompts)||Array.isArray(obj.quickCmds)||Array.isArray(obj.extraStories)||(obj.authorRemarks&&typeof obj.authorRemarks==='object')||(obj.momentRemarks&&typeof obj.momentRemarks==='object')||(obj.memZoneCfg&&typeof obj.memZoneCfg==='object')||Array.isArray(obj.wikiBookmarks)||Array.isArray(obj.wikiAiMessages));
 if(!recognized)throw new Error('未识别到 Rubii 小助手备份字段，请确认选择的是正确的备份文件');const summary={version:String(obj.version||''),exportedAt:obj.exportedAt?formatDateTimeShort(obj.exportedAt):'',personas:Array.isArray(obj.personas)?obj.personas.filter((p)=>p&&p.id).length:0,templates:Array.isArray(obj.personaTemplates)?obj.personaTemplates.filter((t)=>t&&t.id).length:0,prompts:Array.isArray(obj.globalPrompts)?obj.globalPrompts.filter((g)=>g&&g.id).length:0,
 quickCmds:Array.isArray(obj.quickCmds)?obj.quickCmds.filter((x)=>x&&x.content).length:0,extraStories:Array.isArray(obj.extraStories)?obj.extraStories.filter((x)=>x&&x.content).length:0,remarks:(obj.authorRemarks&&typeof obj.authorRemarks==='object'?Object.keys(obj.authorRemarks).length:0)
 +(obj.momentRemarks&&typeof obj.momentRemarks==='object'?Object.keys(obj.momentRemarks).length:0),pins:Array.isArray(obj.pinnedAuthorIds)?obj.pinnedAuthorIds.length:0,pvRules:obj.pvHiddenBySession&&typeof obj.pvHiddenBySession==='object'?Object.keys(obj.pvHiddenBySession).length:0,hasMemCfg:Boolean(obj.memZoneCfg&&typeof obj.memZoneCfg==='object'),hasMmCfg:Boolean(obj.modelMonitorCfg&&typeof obj.modelMonitorCfg==='object'),
-};return{obj,summary};}
+wikiBookmarks:Array.isArray(obj.wikiBookmarks)?obj.wikiBookmarks.filter((x)=>x&&(x.title||x.content)).length:0,wikiAiMessages:Array.isArray(obj.wikiAiMessages)?obj.wikiAiMessages.filter((x)=>x&&x.role&&x.text&&!x.isErr&&!x.error).length:0,};return{obj,summary};}
 async function applyLocalFullBackupObject(obj,mode='merge'){const isOverwrite=mode==='overwrite';let addP=0;let addG=0;let addT=0;let addEx=0;const normExItem=(raw,pfx)=>({id:String((raw&&raw.id)||`${pfx}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`),group:String((raw&&raw.group)||'').replace(/\s+/g,' ').trim().slice(0,24),remark:String((raw&&raw.remark)||'').trim().slice(0,48),content:String((raw&&raw.content)||''),
 updatedAt:Number((raw&&raw.updatedAt)||Date.now()),});if(isOverwrite){if(Array.isArray(obj.personaTemplates)){state.personaTemplates=obj.personaTemplates.filter((t)=>t&&t.id).map(normalizePersonaTemplate);addT=state.personaTemplates.length;}
 if(Array.isArray(obj.globalPrompts)){state.globalPrompts=obj.globalPrompts.filter((g)=>g&&g.id).map((g)=>({id:String(g.id),name:String(g.name||'未命名指令'),content:String(g.content||''),updatedAt:Number(g.updatedAt||Date.now()),}));addG=state.globalPrompts.length;}
@@ -1034,6 +1042,14 @@ if(obj.modelMonitorCfg&&typeof obj.modelMonitorCfg==='object'&&typeof mmCfg==='o
 if(typeof m.globalPrompt==='boolean')mmCfg.globalPrompt=m.globalPrompt;if(typeof m.ancientTimeEnabled==='boolean')mmCfg.ancientTimeEnabled=m.ancientTimeEnabled;}else{if(Array.isArray(m.watchedGroups))mmCfg.watchedGroups=[...new Set([...mmCfg.watchedGroups,...m.watchedGroups.map(String).filter(Boolean)])];if(Array.isArray(m.watchedRoutes))mmCfg.watchedRoutes=[...new Set([...mmCfg.watchedRoutes,...m.watchedRoutes.map(String).filter(Boolean)])];
 }
 if(typeof saveModelMonitorCfg==='function')saveModelMonitorCfg();if(typeof syncAncientTimeRuntime==='function')syncAncientTimeRuntime();}
+const inWikiBookmarks=Array.isArray(obj.wikiBookmarks)&&typeof normalizeWikiBookmarkList==='function'?normalizeWikiBookmarkList(obj.wikiBookmarks):[];const inWikiAiMsgs=Array.isArray(obj.wikiAiMessages)&&typeof normalizeWikiAiMessages==='function'?normalizeWikiAiMessages(obj.wikiAiMessages):[];const hasWikiAiPreset=Boolean(obj.wikiAiPreset&&typeof obj.wikiAiPreset==='object');if(inWikiBookmarks.length){if(isOverwrite){state.wikiBookmarks=inWikiBookmarks;
+}else{const curBm=Array.isArray(state.wikiBookmarks)?state.wikiBookmarks:[];for(const it of inWikiBookmarks){const dup=curBm.find((x)=>x.id===it.id||(x.title===it.title&&x.content===it.content));if(!dup){curBm.push(it);addEx++;}}
+state.wikiBookmarks=curBm;}
+if(typeof saveWikiBookmarksNow==='function')await saveWikiBookmarksNow();}
+if(inWikiAiMsgs.length&&typeof wikiRuntime!=='undefined'){if(isOverwrite){wikiRuntime.aiMessages=inWikiAiMsgs;}else{const curMsgs=Array.isArray(wikiRuntime.aiMessages)?wikiRuntime.aiMessages:[];const seenMid=new Set(curMsgs.map((x)=>x.id));for(const m of inWikiAiMsgs){if(!seenMid.has(m.id)){curMsgs.push(m);seenMid.add(m.id);addEx++;}}
+wikiRuntime.aiMessages=normalizeWikiAiMessages(curMsgs);}
+if(typeof saveWikiAiMessagesNow==='function')await saveWikiAiMessagesNow();}
+if(hasWikiAiPreset&&typeof saveWikiAiPresetNow==='function'){wikiRuntime.aiSystemPrompt=typeof obj.wikiAiPreset.systemPrompt==='string'?obj.wikiAiPreset.systemPrompt:wikiRuntime.aiSystemPrompt;const mt=Number(obj.wikiAiPreset.maxTokens);if(Number.isFinite(mt)&&mt>=0)wikiRuntime.aiMaxTokens=mt;await saveWikiAiPresetNow();}
 await saveCacheNow({allowEmpty:isOverwrite});updateGuideWarnDot();renderAll();const extraPart=addEx>0?` · 番外指令 ${addEx} 条`:'';showToast(isOverwrite?`覆盖恢复成功：人设 ${addP} · 共享 ${addT} · 通用指令 ${addG}${extraPart}`:`安全合并完成：新增人设 ${addP} · 共享 ${addT} · 通用指令 ${addG}${extraPart}`,'ok');return{addP,addT,addG,addEx};}
 function triggerImportLocalDataBackupJson(onDone,mode='merge'){const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json,text/plain';inp.onchange=async()=>{const file=inp.files&&inp.files[0];inp.value='';if(!file)return;try{const text=await file.text();const{obj}=parseLocalFullBackupText(text);await applyLocalFullBackupObject(obj,mode);if(typeof onDone==='function')onDone();}catch(err){showToast(`导入失败：${err&&err.message?err.message:err}`,
 'err');}};inp.click();}
@@ -1085,7 +1101,7 @@ const remCnt=state.authorRemarkMap.size+state.momentRemarkMap.size;const sum=par
                   </div>
                   <div style="font-size:10.5px;color:#47586B;line-height:1.52;">
                     人设 <b>${sum.personas}</b> 个 · 共享人设 <b>${sum.templates}</b> 个 · 通用指令 <b>${sum.prompts}</b> 套 · 番外/快捷指令 <b>${sum.quickCmds+sum.extraStories}</b> 条<br>
-                    备注 <b>${sum.remarks}</b> 条 · 置顶作者 <b>${sum.pins}</b> 位 · 阅读隐藏规则 <b>${sum.pvRules}</b> 组${sum.hasMemCfg?' · 含记忆区设置':''}${sum.hasMmCfg?' · 含模型监控':''}
+                    备注 <b>${sum.remarks}</b> 条 · 置顶作者 <b>${sum.pins}</b> 位 · 百科书签 <b>${sum.wikiBookmarks||0}</b> 条${sum.wikiAiMessages?` · 问AI ${sum.wikiAiMessages} 条`:''} · 阅读隐藏 <b>${sum.pvRules}</b> 组${sum.hasMemCfg?' · 含记忆区':''}${sum.hasMmCfg?' · 含模型监控':''}
                   </div>
                   ${!confirmingOverwrite?`
                     <div style="display:flex;gap:6px;flex-wrap:wrap;">
@@ -7509,8 +7525,9 @@ const STYLE_CSS=`
     `;portal.appendChild(st);['keydown','keyup','keypress'].forEach((evName)=>{portal.addEventListener(evName,(e)=>{e.stopPropagation();},false);});document.documentElement.appendChild(portal);return portal;}
 let portalToastTimer=0;let portalToastRemoveTimer=0;function syncPortalToastOffset(portalEl){const portal=portalEl||document.getElementById('rbh-pv-portal');if(!portal)return;const hasRound=Boolean(portal.querySelector('.rbh-round-bubble:not(.is-hiding)'));portal.querySelectorAll('.rbh-p-toast').forEach((t)=>{t.classList.toggle('is-under-round',hasRound);});}
 function hideActionPortalToast(){const portal=document.getElementById('rbh-pv-portal');if(!portal)return;portal.querySelectorAll('.rbh-p-toast.has-action').forEach((n)=>{clearTimeout(portalToastTimer);clearTimeout(portalToastRemoveTimer);n.classList.remove('show');setTimeout(()=>{try{n.remove();}catch(_){}},480);});}
-function showPortalToast(text,tone='info',opts=null){const portal=ensurePortal();clearTimeout(portalToastTimer);clearTimeout(portalToastRemoveTimer);portal.querySelectorAll('.rbh-p-toast').forEach((n)=>n.remove());const o=(opts&&typeof opts==='object')?opts:{};const hasAction=Boolean(o.actionLabel&&typeof o.onAction==='function');const rawDur=Number(o.duration)||(hasAction?6500:3000);const duration=hasAction?Math.max(1800,
-rawDur):Math.min(3000,Math.max(1800,rawDur));const t=document.createElement('div');t.className=`rbh-p-toast ${tone}${hasAction?' has-action':''}`;t.style.setProperty('--rbh-pt-dur',`${duration}ms`);const ringSvg=`<svg class="rbh-pt-ring" viewBox="0 0 14 14" aria-hidden="true">`+`<circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4"/>`+`<circle class="rbh-pt-ring-fg" cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" transform="rotate(-90 7 7)"/>`+`</svg>`;
+function showPortalToast(text,tone='info',opts=null){let realTone=tone;let realOpts=opts;if(typeof tone==='number'){realTone=opts===true?'err':'ok';realOpts={duration:tone};}
+const portal=ensurePortal();clearTimeout(portalToastTimer);clearTimeout(portalToastRemoveTimer);portal.querySelectorAll('.rbh-p-toast').forEach((n)=>n.remove());const o=(realOpts&&typeof realOpts==='object')?realOpts:{};tone=realTone;const hasAction=Boolean(o.actionLabel&&typeof o.onAction==='function');const rawDur=Number(o.duration)||(hasAction?6500:3000);const duration=hasAction?Math.max(1800,rawDur):Math.min(3000,
+Math.max(1800,rawDur));const t=document.createElement('div');t.className=`rbh-p-toast ${tone}${hasAction?' has-action':''}`;t.style.setProperty('--rbh-pt-dur',`${duration}ms`);const ringSvg=`<svg class="rbh-pt-ring" viewBox="0 0 14 14" aria-hidden="true">`+`<circle cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-opacity="0.22" stroke-width="1.4"/>`+`<circle class="rbh-pt-ring-fg" cx="7" cy="7" r="5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" transform="rotate(-90 7 7)"/>`+`</svg>`;
 if(hasAction){t.innerHTML=`${ringSvg}`+`<div class="rbh-pt-body">`+`<span class="rbh-pt-msg">${escHtml(text)}</span>`+`<span class="rbh-pt-dash" aria-hidden="true"></span>`+`<button type="button" class="rbh-pt-act" data-pt-act>${escHtml(o.actionLabel)}</button>`+`</div>`+`<button type="button" class="rbh-pt-close" data-pt-close aria-label="关闭">×</button>`;}else{t.innerHTML=`${ringSvg}<span class="rbh-pt-msg">${escHtml(text)}</span>`;
 }
 portal.appendChild(t);syncPortalToastOffset(portal);requestAnimationFrame(()=>requestAnimationFrame(()=>t.classList.add('show')));let remainMs=duration;let startedAt=Date.now();const dismissNow=()=>{clearTimeout(portalToastTimer);clearTimeout(portalToastRemoveTimer);t.classList.remove('show');portalToastRemoveTimer=setTimeout(()=>{try{t.remove();}catch(_){}},520);};const armTimer=()=>{clearTimeout(portalToastTimer);startedAt=Date.now();
@@ -11689,7 +11706,7 @@ const MEM_PORTAL_CSS=`
 
     /* ── 星月微光悬浮挂件（完全透明无实心底色） ── */
     .rbh-mem-fab {
-      position:fixed; right:16px; bottom:132px; z-index:2147483644;
+      position:fixed; right:16px; bottom:132px; z-index:2147483644; overflow:visible !important;
       width:46px; height:46px; padding:0; border:0; background:transparent;
       cursor:grab; touch-action:none; overscroll-behavior:none; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none; display:flex; align-items:center; justify-content:center;
       border-radius:50%; outline:none; -webkit-tap-highlight-color:transparent;
@@ -11697,7 +11714,7 @@ const MEM_PORTAL_CSS=`
     .rbh-mem-fab:active { cursor:grabbing; }
     .rbh-mem-fab[hidden] { display:none !important; }
     .rbh-mem-fab-aura {
-      position:relative; width:44px; height:44px; border-radius:50%;
+      position:relative; z-index:2; width:44px; height:44px; border-radius:50%;
       display:flex; align-items:center; justify-content:center;
       background:radial-gradient(circle, rgba(214,231,255,0.24) 0%, rgba(164,198,240,0.08) 52%, transparent 74%);
       animation:rbh-mem-float 4.2s ease-in-out infinite;
@@ -13088,13 +13105,633 @@ const MEM_PORTAL_CSS=`
       background: linear-gradient(135deg, #E8A856, #D2872C);
       box-shadow: 0 2px 7px rgba(210, 135, 44, 0.34);
     }
+
+
+@keyframes rbh-err-star-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes rbh-err-star-breathe {
+  0%, 100% { opacity: 0.42; transform: scale(0.76); filter: drop-shadow(0 0 2.5px rgba(255, 108, 134, 0.55)); }
+  50% { opacity: 1; transform: scale(1.14); filter: drop-shadow(0 0 5.5px rgba(255, 92, 122, 0.92)) drop-shadow(0 0 9px rgba(228, 56, 86, 0.52)); }
+}
+#rbh-mem-root .rbh-mem-err-star-spin {
+  display: none;
+  transform-origin: 10.2px 11.4px;
+}
+#rbh-mem-root .rbh-mem-err-star-pulse {
+  transform-origin: 10.2px 11.4px;
+}
+#rbh-mem-root .rbh-mem-fab.has-code-err .rbh-mem-tiny-dot { display: none; }
+#rbh-mem-root .rbh-mem-fab.has-code-err .rbh-mem-err-star-spin {
+  display: inline;
+  animation: rbh-err-star-spin 7.5s linear infinite;
+}
+#rbh-mem-root .rbh-mem-fab.has-code-err .rbh-mem-err-star-pulse {
+  animation: rbh-err-star-breathe 2.2s ease-in-out infinite;
+}
+#rbh-mem-root .rbh-mem-fab.has-code-err.has-wiki-cloud-left .rbh-mem-spark {
+  opacity: 0.22;
+  transition: opacity 0.2s ease;
+}
+
+/* ── 15.7 百科×搜索 · 月辉虚线云(柔和背光月晕 + 纤细外虚线) + 独立可拖动悬浮窗 ── */
+@keyframes rbh-wiki-cloud-mochi-corner {
+  0%, 100% { transform: translate3d(0, 0, 0) scaleX(1.012) scaleY(0.988); }
+  38% { transform: translate3d(0, -2.4px, 0) scaleX(0.988) scaleY(1.016); }
+  72% { transform: translate3d(0, -0.7px, 0) scaleX(1.015) scaleY(0.985); }
+}
+@keyframes rbh-wiki-cloud-mochi-side {
+  0%, 100% { transform: translate3d(0, -50%, 0) scaleX(1.012) scaleY(0.988); }
+  38% { transform: translate3d(0, calc(-50% - 2.2px), 0) scaleX(0.988) scaleY(1.016); }
+  72% { transform: translate3d(0, calc(-50% - 0.7px), 0) scaleX(1.015) scaleY(0.985); }
+}
+@keyframes rbh-wiki-cloud-shimmer {
+  0%, 100% {
+    opacity: 0.90;
+    filter: drop-shadow(0 0 5px rgba(226, 240, 255, 0.72)) drop-shadow(0 0 13px rgba(158, 202, 252, 0.42));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 8px rgba(242, 249, 255, 0.94)) drop-shadow(0 0 18px rgba(172, 214, 255, 0.62));
+  }
+}
+@keyframes rbh-wiki-cloud-think {
+  0%, 100% {
+    opacity: 0.86;
+    filter: drop-shadow(0 0 7px rgba(218, 238, 255, 0.78)) drop-shadow(0 0 16px rgba(142, 196, 255, 0.52));
+  }
+  50% {
+    opacity: 1;
+    filter: drop-shadow(0 0 12px rgba(248, 252, 255, 1)) drop-shadow(0 0 24px rgba(164, 212, 255, 0.82));
+  }
+}
+@keyframes rbh-wiki-spark-pulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.86); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+@keyframes rbh-wiki-orbit-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+@keyframes rbh-wiki-orbit-spin-rev {
+  from { transform: rotate(360deg); }
+  to { transform: rotate(0deg); }
+}
+@keyframes rbh-wiki-star-twinkle {
+  0%, 100% { opacity: 0.32; transform: scale(0.78); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+#rbh-mem-root .rbh-wiki-cloud {
+  position: absolute; z-index: 1; overflow: visible;
+  width: 34px; height: 24px; padding: 0; border: 0; background: transparent;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; pointer-events: auto; outline: none;
+  -webkit-tap-highlight-color: transparent;
+  transform-origin: center 75%;
+  opacity: 0.95;
+  filter: drop-shadow(0 0 6px rgba(230, 243, 255, 0.78)) drop-shadow(0 0 14px rgba(164, 206, 252, 0.46));
+  transition: opacity 0.22s ease, filter 0.22s ease;
+}
+#rbh-mem-root .rbh-wiki-cloud[hidden] { display: none !important; }
+#rbh-mem-root .rbh-wiki-cloud[data-pos="top-left"],
+#rbh-mem-root .rbh-wiki-cloud[data-pos="top"] {
+  top: -5px; left: -14px; right: auto; bottom: auto;
+  animation: rbh-wiki-cloud-mochi-corner 4.4s ease-in-out infinite, rbh-wiki-cloud-shimmer 4.6s ease-in-out infinite;
+}
+#rbh-mem-root .rbh-wiki-cloud[data-pos="top-right"] {
+  top: -5px; right: -14px; left: auto; bottom: auto;
+  animation: rbh-wiki-cloud-mochi-corner 4.4s ease-in-out infinite, rbh-wiki-cloud-shimmer 4.6s ease-in-out infinite;
+}
+#rbh-mem-root .rbh-wiki-cloud[data-pos="side-left"] {
+  top: 50%; right: calc(100% - 9px); left: auto; bottom: auto;
+  transform: translate3d(0, -50%, 0);
+  animation: rbh-wiki-cloud-mochi-side 4.4s ease-in-out infinite, rbh-wiki-cloud-shimmer 4.6s ease-in-out infinite;
+}
+#rbh-mem-root .rbh-wiki-cloud[data-pos="side-right"] {
+  top: 50%; left: calc(100% - 9px); right: auto; bottom: auto;
+  transform: translate3d(0, -50%, 0);
+  animation: rbh-wiki-cloud-mochi-side 4.4s ease-in-out infinite, rbh-wiki-cloud-shimmer 4.6s ease-in-out infinite;
+}
+#rbh-mem-root .rbh-wiki-cloud:hover {
+  opacity: 1;
+  filter: drop-shadow(0 0 10px rgba(244, 250, 255, 0.98)) drop-shadow(0 0 20px rgba(164, 210, 255, 0.72));
+}
+#rbh-mem-root .rbh-wiki-cloud:active .rbh-wiki-cloud-svg { transform: scale(1.09, 0.89); }
+#rbh-mem-root .rbh-wiki-cloud.is-thinking {
+  animation: rbh-wiki-cloud-mochi-corner 2.1s ease-in-out infinite, rbh-wiki-cloud-think 1.65s ease-in-out infinite;
+}
+#rbh-mem-root .rbh-wiki-cloud[data-pos^="side-"].is-thinking {
+  animation: rbh-wiki-cloud-mochi-side 2.1s ease-in-out infinite, rbh-wiki-cloud-think 1.65s ease-in-out infinite;
+}
+#rbh-mem-root .rbh-wiki-cloud-svg {
+  width: 32px; height: 22px; display: block; overflow: visible;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+#rbh-mem-root .rbh-wiki-cloud:hover .rbh-wiki-cloud-svg { transform: scale(1.07, 1.04); }
+#rbh-mem-root .rbh-wiki-cloud-dot {
+  position: absolute; top: 1px; right: 1px; width: 6px; height: 6px; border-radius: 50%;
+  background: radial-gradient(circle, #FFFFFF 0%, #98C9FF 62%, rgba(126, 186, 255, 0) 100%);
+  box-shadow: 0 0 7px rgba(154, 206, 255, 0.96), 0 0 12px rgba(124, 184, 255, 0.72);
+  display: none;
+  animation: rbh-wiki-spark-pulse 1.8s ease-in-out infinite;
+}
+#rbh-mem-root .rbh-wiki-cloud[data-pos="top-left"] .rbh-wiki-cloud-dot,
+#rbh-mem-root .rbh-wiki-cloud[data-pos="side-left"] .rbh-wiki-cloud-dot {
+  left: 1px; right: auto;
+}
+#rbh-mem-root .rbh-wiki-cloud.has-reply .rbh-wiki-cloud-dot { display: block; }
+#rbh-mem-root .rbh-wiki-cloud.is-thinking .rbh-wiki-cloud-dot {
+  display: block;
+  background: radial-gradient(circle, #FFFBF0 0%, #FFD68A 62%, rgba(255, 210, 128, 0) 100%);
+  box-shadow: 0 0 8px rgba(255, 214, 134, 0.95), 0 0 14px rgba(246, 190, 96, 0.65);
+}
+
+/* 小月亮快捷工具 · 通栏百科入口卡片 */
+#rbh-mem-root .rbh-qt-wiki-bar {
+  width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 8px 10px; border-radius: 12px; cursor: pointer; text-align: left;
+  border: 1px solid rgba(176, 204, 236, 0.85);
+  background: linear-gradient(135deg, rgba(242, 248, 255, 0.96), rgba(232, 242, 253, 0.94));
+  box-shadow: 0 2px 8px rgba(84, 126, 178, 0.08);
+  transition: transform 0.14s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+}
+#rbh-mem-root .rbh-qt-wiki-bar:hover {
+  border-color: #84A9D6; box-shadow: 0 4px 12px rgba(84, 126, 178, 0.14);
+}
+#rbh-mem-root .rbh-qt-wiki-bar:active { transform: scale(0.988); }
+
+/* 独立可拖动悬浮窗 */
+#rbh-mem-root .rbh-wiki-win {
+  position: fixed; z-index: 2147483645; pointer-events: auto;
+  width: 396px; height: 540px; min-width: 300px; min-height: 320px;
+  max-width: calc(100vw - 16px); max-height: calc(100dvh - 24px);
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 18px;
+  background: linear-gradient(155deg, rgba(247, 251, 255, 0.97) 0%, rgba(236, 244, 254, 0.96) 100%);
+  border: 1px solid rgba(176, 202, 232, 0.88);
+  box-shadow: 0 16px 40px rgba(34, 62, 102, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(18px) saturate(140%); -webkit-backdrop-filter: blur(18px) saturate(140%);
+  color: #3E3431; font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+#rbh-mem-root .rbh-wiki-win[hidden] { display: none !important; }
+#rbh-mem-root .rbh-wiki-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  padding: 9px 11px 8px 13px; flex: 0 0 auto;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.85), rgba(238, 245, 254, 0.72));
+  border-bottom: 1px solid rgba(186, 209, 236, 0.55);
+  cursor: move; user-select: none; -webkit-user-select: none; touch-action: none;
+}
+#rbh-mem-root .rbh-wiki-title {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 800; color: #2E4B72; letter-spacing: 0.2px; min-width: 0;
+}
+#rbh-mem-root .rbh-wiki-head-acts { display: inline-flex; align-items: center; gap: 5px; flex: 0 0 auto; }
+#rbh-mem-root .rbh-wiki-hbtn {
+  width: 24px; height: 24px; border-radius: 8px; border: 1px solid rgba(182, 206, 234, 0.72);
+  background: rgba(255, 255, 255, 0.88); color: #5476A0;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 13px; font-weight: 800; line-height: 1; padding: 0;
+}
+#rbh-mem-root .rbh-wiki-hbtn:hover { background: #EDF4FC; border-color: #84A9D6; color: #365C8C; }
+#rbh-mem-root .rbh-wiki-hbtn.is-close { color: #C95266; }
+#rbh-mem-root .rbh-wiki-hbtn.is-close:hover { background: #FDECEF; border-color: #E5A3B0; }
+#rbh-mem-root .rbh-wiki-tabs {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px;
+  padding: 7px 10px 6px; flex: 0 0 auto;
+  background: rgba(244, 249, 255, 0.65); border-bottom: 1px solid rgba(190, 212, 236, 0.45);
+}
+#rbh-mem-root .rbh-wiki-tab {
+  border: 1px solid rgba(188, 210, 236, 0.62); border-radius: 10px;
+  background: rgba(255, 255, 255, 0.82); color: #567396;
+  padding: 5px 6px; font-size: 11.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+  transition: all 0.15s ease;
+}
+#rbh-mem-root .rbh-wiki-tab.is-active {
+  background: linear-gradient(135deg, #92B5DF, #769FD1); color: #FFFFFF; border-color: transparent;
+  box-shadow: 0 2px 8px rgba(118, 159, 209, 0.34);
+}
+#rbh-mem-root .rbh-wiki-body {
+  flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 10px;
+  display: flex; flex-direction: column; gap: 8px; position: relative;
+  overscroll-behavior: contain; -webkit-overflow-scrolling: touch;
+}
+#rbh-mem-root .rbh-wiki-card {
+  background: rgba(255, 255, 255, 0.90); border: 1px solid rgba(194, 214, 238, 0.78);
+  border-radius: 12px; padding: 9px 10px; display: flex; flex-direction: column; gap: 6px;
+}
+#rbh-mem-root .rbh-wiki-field { display: flex; flex-direction: column; gap: 3px; }
+#rbh-mem-root .rbh-wiki-lbl { font-size: 10.5px; font-weight: 750; color: #4A688E; padding-left: 2px; }
+#rbh-mem-root .rbh-wiki-search-row { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+#rbh-mem-root .rbh-wiki-inp {
+  flex: 1; min-width: 0; border: 1px solid rgba(184, 208, 236, 0.88); border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96); color: #36414F;
+  padding: 6.5px 10px; font-size: 12px; outline: none; font-family: inherit;
+}
+#rbh-mem-root .rbh-wiki-inp:focus { border-color: #7EA5D5; box-shadow: 0 0 0 2px rgba(126, 165, 213, 0.18); }
+#rbh-mem-root .rbh-wiki-btn {
+  border: 1px solid rgba(182, 206, 234, 0.85); border-radius: 9px;
+  background: rgba(255, 255, 255, 0.94); color: #4A6D97;
+  padding: 5.5px 10px; font-size: 11px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 4px; flex: 0 0 auto;
+  white-space: nowrap;
+}
+#rbh-mem-root .rbh-wiki-btn:hover:not(:disabled) { background: #EDF4FC; border-color: #84A9D6; }
+#rbh-mem-root .rbh-wiki-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+#rbh-mem-root .rbh-wiki-btn.primary {
+  background: linear-gradient(135deg, #92B5DF, #769FD1); color: #FFFFFF; border-color: transparent;
+}
+#rbh-mem-root .rbh-wiki-btn.primary:hover:not(:disabled) { filter: brightness(1.03); }
+#rbh-mem-root .rbh-wiki-btn.danger { color: #BE485C; border-color: rgba(226, 162, 174, 0.85); background: #FFF6F7; }
+#rbh-mem-root .rbh-wiki-btn.is-on { background: #E3EFFC; border-color: #7EA5D5; color: #2E5A8F; }
+#rbh-mem-root .rbh-wiki-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+#rbh-mem-root .rbh-wiki-chip {
+  border: 1px solid rgba(188, 210, 236, 0.78); border-radius: 999px;
+  background: rgba(255, 255, 255, 0.86); color: #4E709B;
+  padding: 3px 9px; font-size: 10.5px; font-weight: 650; cursor: pointer;
+  max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#rbh-mem-root .rbh-wiki-chip:hover { background: #E8F2FC; border-color: #84A9D6; }
+#rbh-mem-root .rbh-wiki-chip.is-active { background: #7EA5D5; color: #FFFFFF; border-color: transparent; }
+/* 可收起模型下拉选择器（配置页 + 对话页顶栏通用） */
+#rbh-mem-root .rbh-wiki-dd-wrap { position: relative; }
+#rbh-mem-root .rbh-wiki-dd-panel {
+  margin-top: 4px; padding: 6px; border-radius: 11px;
+  background: rgba(255, 255, 255, 0.98);
+  border: 1px solid rgba(176, 202, 234, 0.92);
+  box-shadow: 0 8px 22px rgba(34, 62, 102, 0.16);
+  display: flex; flex-direction: column; gap: 5px;
+}
+#rbh-mem-root .rbh-wiki-dd-panel.is-pop {
+  position: absolute; top: calc(100% + 5px); left: 0; right: 0; z-index: 16;
+  min-width: 248px; max-width: 100%;
+}
+#rbh-mem-root .rbh-wiki-model-list {
+  max-height: 168px; overflow-y: auto; display: flex; flex-direction: column; gap: 2px;
+  padding: 2px;
+}
+#rbh-mem-root .rbh-wiki-model-opt {
+  text-align: left; border: 0; border-radius: 8px; background: transparent;
+  color: #2D496E; padding: 5.5px 8px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 1px;
+  transition: background 0.12s ease;
+}
+#rbh-mem-root .rbh-wiki-model-opt:hover { background: #EAF3FD; }
+#rbh-mem-root .rbh-wiki-model-opt.is-cur { background: #DCEBFC; color: #1E4474; }
+#rbh-mem-root .rbh-wiki-model-opt-main {
+  font-size: 11.5px; font-weight: 750; line-height: 1.3;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+#rbh-mem-root .rbh-wiki-model-opt-sub {
+  font-size: 9.5px; color: #7C91AA; font-weight: 500; line-height: 1.2;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+/* 对话页顶栏 · 快捷切换模型按钮 */
+#rbh-mem-root .rbh-wiki-ai-topbar {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  gap: 6px; flex-shrink: 0; padding: 0 1px;
+}
+#rbh-mem-root .rbh-wiki-model-pick-btn {
+  flex: 0 1 auto; min-width: 0; max-width: 156px;
+  border: 1px solid rgba(182, 206, 234, 0.88); border-radius: 9px;
+  background: rgba(255, 255, 255, 0.94); color: #2E4E77;
+  padding: 4px 9px; font-size: 11.5px; font-weight: 750; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  transition: background 0.14s ease, border-color 0.14s ease;
+}
+#rbh-mem-root .rbh-wiki-model-pick-btn:hover,
+#rbh-mem-root .rbh-wiki-model-pick-btn.is-open {
+  background: #EDF5FE; border-color: #7EA5D5;
+}
+#rbh-mem-root .rbh-wiki-model-pick-name {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0;
+}
+#rbh-mem-root .rbh-wiki-extract {
+  font-size: 12px; line-height: 1.66; color: #363C44; white-space: pre-wrap; word-break: break-word;
+  user-select: text; -webkit-user-select: text;
+}
+#rbh-mem-root .rbh-wiki-thumb {
+  float: right; width: 72px; height: 72px; object-fit: cover; border-radius: 10px;
+  margin: 0 0 6px 8px; border: 1px solid rgba(190, 210, 234, 0.7);
+}
+/* 左右聊天气泡 + 模型思考折叠效果 */
+#rbh-mem-root .rbh-wiki-ai-msgs {
+  flex: 1 1 auto; min-height: 120px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px;
+  padding: 2px 3px 4px 1px;
+}
+#rbh-mem-root .rbh-wiki-msg { display: flex; flex-direction: column; gap: 4px; max-width: 90%; }
+#rbh-mem-root .rbh-wiki-msg.is-user { align-self: flex-end; align-items: flex-end; max-width: 82%; }
+#rbh-mem-root .rbh-wiki-msg.is-ai { align-self: flex-start; align-items: stretch; max-width: 92%; }
+#rbh-mem-root .rbh-wiki-msg.is-ai .rbh-wiki-bubble { align-self: flex-start; max-width: 100%; }
+#rbh-mem-root .rbh-wiki-msg.is-ai.has-branches { width: 92%; }
+#rbh-mem-root .rbh-wiki-msg.is-editing { width: 92%; max-width: 92%; }
+#rbh-mem-root .rbh-wiki-msg.is-user.is-editing { width: 86%; max-width: 86%; }
+#rbh-mem-root .rbh-wiki-msg.is-editing .rbh-wiki-bubble { width: 100%; box-sizing: border-box; }
+#rbh-mem-root .rbh-wiki-bubble {
+  padding: 8.5px 11px; border-radius: 14px; font-size: 12px; line-height: 1.62;
+  white-space: pre-wrap; word-break: break-word; user-select: text; -webkit-user-select: text;
+  box-shadow: 0 2px 8px rgba(48, 82, 126, 0.08);
+}
+#rbh-mem-root .rbh-wiki-msg.is-user .rbh-wiki-bubble {
+  background: linear-gradient(135deg, #8EB5E0, #6F99CC); color: #FFFFFF;
+  border-bottom-right-radius: 4px;
+}
+#rbh-mem-root .rbh-wiki-msg.is-ai .rbh-wiki-bubble {
+  background: rgba(255, 255, 255, 0.96); color: #333A42;
+  border: 1px solid rgba(194, 214, 238, 0.86);
+  border-bottom-left-radius: 4px;
+}
+#rbh-mem-root .rbh-wiki-msg.is-err .rbh-wiki-bubble {
+  background: #FFF4F6; border-color: rgba(232, 168, 180, 0.9); color: #B44155;
+}
+/* 星轨推演 · 思考折叠卡片与实时思考星盘胶囊（呼应星云/星盘主题） */
+#rbh-mem-root .rbh-wiki-think {
+  margin: 0 0 8px 0; border-radius: 11px; white-space: normal;
+  background: linear-gradient(145deg, rgba(241, 247, 255, 0.94) 0%, rgba(235, 243, 254, 0.88) 100%);
+  border: 1px dashed rgba(146, 180, 222, 0.72);
+  overflow: hidden;
+}
+#rbh-mem-root .rbh-wiki-think summary {
+  list-style: none; cursor: pointer; padding: 5.5px 9px;
+  font-size: 10.5px; font-weight: 750; color: #3D5F8A;
+  display: flex; align-items: center; gap: 6px; user-select: none;
+  transition: background 0.14s ease;
+}
+#rbh-mem-root .rbh-wiki-think summary:hover { background: rgba(226, 238, 254, 0.55); }
+#rbh-mem-root .rbh-wiki-think summary::-webkit-details-marker { display: none; }
+#rbh-mem-root .rbh-wiki-think[open] summary { border-bottom: 1px dashed rgba(154, 186, 226, 0.58); }
+#rbh-mem-root .rbh-wiki-think-tgl {
+  margin-left: auto; font-size: 9.5px; font-weight: 700; color: #6E8EB4;
+  background: rgba(255, 255, 255, 0.82); border: 1px solid rgba(182, 206, 234, 0.75);
+  border-radius: 999px; padding: 1px 7px;
+}
+#rbh-mem-root .rbh-wiki-think-tgl .is-open-txt { display: none; }
+#rbh-mem-root .rbh-wiki-think[open] .rbh-wiki-think-tgl .is-open-txt { display: inline; }
+#rbh-mem-root .rbh-wiki-think[open] .rbh-wiki-think-tgl .is-closed-txt { display: none; }
+#rbh-mem-root .rbh-wiki-think-body {
+  padding: 7px 10px 8px 11px; margin: 4px 6px 6px 8px;
+  border-left: 2px solid rgba(132, 169, 214, 0.52);
+  font-size: 11px; line-height: 1.58; color: #5B6E86;
+  white-space: pre-wrap; word-break: break-word; max-height: 180px; overflow-y: auto;
+}
+#rbh-mem-root .rbh-wiki-orbit-ico {
+  width: 17px; height: 17px; flex: 0 0 auto; display: inline-block; overflow: visible;
+}
+#rbh-mem-root .rbh-wiki-orbit-ico.is-spin .rbh-wo-outer {
+  transform-origin: 12px 12px; animation: rbh-wiki-orbit-spin 8.5s linear infinite;
+}
+#rbh-mem-root .rbh-wiki-orbit-ico.is-spin .rbh-wo-inner {
+  transform-origin: 12px 12px; animation: rbh-wiki-orbit-spin-rev 5.5s linear infinite;
+}
+#rbh-mem-root .rbh-wiki-orbit-ico.is-spin .rbh-wo-core {
+  transform-origin: 12px 12px; animation: rbh-wiki-spark-pulse 1.8s ease-in-out infinite;
+}
+#rbh-mem-root .rbh-wiki-think-live-card {
+  position: relative; overflow: hidden; white-space: normal;
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 12px 8px 10px; border-radius: 13px; border-bottom-left-radius: 4px;
+  background: linear-gradient(135deg, rgba(244, 249, 255, 0.98) 0%, rgba(232, 242, 254, 0.95) 100%);
+  border: 1px dashed rgba(138, 174, 218, 0.80);
+  box-shadow: 0 3px 12px rgba(64, 102, 152, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+#rbh-mem-root .rbh-wiki-think-live-bg {
+  position: absolute; right: -8px; top: -10px; width: 46px; height: 46px;
+  opacity: 0.22; pointer-events: none; color: #6E97CA;
+}
+#rbh-mem-root .rbh-wiki-think-live-txt {
+  font-size: 11.5px; font-weight: 750; color: #3A5D89; letter-spacing: 0.3px; position: relative; z-index: 1;
+}
+#rbh-mem-root .rbh-wiki-think-stars {
+  display: inline-flex; align-items: center; gap: 2.5px; position: relative; z-index: 1;
+  color: #7EA5D5; font-size: 9px; line-height: 1;
+}
+#rbh-mem-root .rbh-wiki-think-stars i {
+  font-style: normal; display: inline-block;
+  animation: rbh-wiki-star-twinkle 1.4s ease-in-out infinite;
+}
+#rbh-mem-root .rbh-wiki-think-stars i:nth-child(2) { animation-delay: 0.24s; }
+#rbh-mem-root .rbh-wiki-think-stars i:nth-child(3) { animation-delay: 0.48s; }
+#rbh-mem-root .rbh-wiki-think-sec {
+  position: relative; z-index: 1;
+  font-size: 11px; font-weight: 700; color: #5A7CA5; font-variant-numeric: tabular-nums;
+  letter-spacing: 0.2px;
+}
+#rbh-mem-root .rbh-wiki-err-raw {
+  margin-top: 4px; font-size: 10px; color: #A66A74; opacity: 0.88; line-height: 1.4;
+  word-break: break-all; white-space: normal;
+}
+/* AI 回复轻量 Markdown 排版 */
+#rbh-mem-root .rbh-wiki-md {
+  white-space: normal; word-break: break-word; line-height: 1.66;
+}
+#rbh-mem-root .rbh-wiki-md p { margin: 0 0 6px 0; }
+#rbh-mem-root .rbh-wiki-md p:last-child { margin-bottom: 0; }
+#rbh-mem-root .rbh-wiki-md h1,
+#rbh-mem-root .rbh-wiki-md h2,
+#rbh-mem-root .rbh-wiki-md h3,
+#rbh-mem-root .rbh-wiki-md h4 {
+  margin: 8px 0 4px 0; font-size: 12.5px; font-weight: 800; color: #26476F; line-height: 1.4;
+}
+#rbh-mem-root .rbh-wiki-md h1:first-child,
+#rbh-mem-root .rbh-wiki-md h2:first-child,
+#rbh-mem-root .rbh-wiki-md h3:first-child,
+#rbh-mem-root .rbh-wiki-md h4:first-child { margin-top: 0; }
+#rbh-mem-root .rbh-wiki-md ul,
+#rbh-mem-root .rbh-wiki-md ol { margin: 3px 0 6px 0; padding-left: 17px; }
+#rbh-mem-root .rbh-wiki-md li { margin: 2px 0; }
+#rbh-mem-root .rbh-wiki-md hr {
+  border: 0; border-top: 1px dashed rgba(176, 202, 232, 0.72); margin: 8px 0;
+}
+#rbh-mem-root .rbh-wiki-md blockquote {
+  margin: 5px 0; padding: 3px 8px; border-left: 2.5px solid #8CB3DF;
+  background: rgba(238, 245, 254, 0.62); border-radius: 0 6px 6px 0; color: #4A627E;
+}
+#rbh-mem-root .rbh-wiki-md code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px; background: rgba(228, 239, 252, 0.75); color: #2A4B74;
+  padding: 1px 4px; border-radius: 4px;
+}
+#rbh-mem-root .rbh-wiki-md pre {
+  margin: 6px 0; padding: 7px 9px; border-radius: 8px; overflow-x: auto;
+  background: rgba(236, 244, 254, 0.85); border: 1px solid rgba(186, 208, 234, 0.75);
+}
+#rbh-mem-root .rbh-wiki-md pre code { background: transparent; padding: 0; white-space: pre; }
+#rbh-mem-root .rbh-wiki-md strong { font-weight: 800; color: #223B5B; }
+/* 划选文字快速存书签浮条 */
+#rbh-mem-root .rbh-wiki-sel-bar {
+  position: absolute; right: 12px; bottom: 56px; z-index: 15;
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 4px 10px; border-radius: 999px;
+  background: linear-gradient(135deg, #8DB4DF, #6F99CC); color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: 0 6px 16px rgba(42, 74, 118, 0.28);
+  font-size: 11px; font-weight: 750; cursor: pointer;
+}
+#rbh-mem-root .rbh-wiki-sel-bar[hidden] { display: none !important; }
+#rbh-mem-root .rbh-wiki-sel-bar:hover { filter: brightness(1.05); }
+#rbh-mem-root .rbh-wiki-msg-acts {
+  display: flex; align-items: center; justify-content: space-between; gap: 6px;
+  width: 100%; min-height: 24px;
+}
+#rbh-mem-root .rbh-wiki-acts-l {
+  display: inline-flex; align-items: center; gap: 4px; flex-wrap: wrap;
+}
+#rbh-mem-root .rbh-wiki-user-acts {
+  justify-content: flex-end; gap: 4px; opacity: 0.72; transition: opacity 0.14s ease;
+}
+#rbh-mem-root .rbh-wiki-msg.is-user:hover .rbh-wiki-user-acts { opacity: 1; }
+#rbh-mem-root .rbh-wiki-mini-act {
+  height: 24px; box-sizing: border-box; flex: 0 0 auto;
+  border: 1px solid rgba(188, 210, 236, 0.72); border-radius: 7px;
+  background: rgba(255, 255, 255, 0.9); color: #5476A0;
+  padding: 0 8px; font-size: 10.5px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; justify-content: center; gap: 3px;
+  line-height: 1; white-space: nowrap;
+}
+#rbh-mem-root .rbh-wiki-mini-act:hover { background: #E9F2FC; border-color: #84A9D6; }
+#rbh-mem-root .rbh-wiki-mini-act:disabled { opacity: 0.45; cursor: not-allowed; }
+#rbh-mem-root .rbh-wiki-ico-act {
+  width: 24px; height: 24px; box-sizing: border-box; flex: 0 0 auto; padding: 0; border-radius: 7px;
+  border: 1px solid rgba(188, 210, 236, 0.68);
+  background: rgba(255, 255, 255, 0.9); color: #5E7EA6;
+  display: inline-flex; align-items: center; justify-content: center;
+  cursor: pointer; transition: background 0.14s ease, border-color 0.14s ease, color 0.14s ease;
+}
+#rbh-mem-root .rbh-wiki-ico-act svg { width: 13px; height: 13px; display: block; }
+#rbh-mem-root .rbh-wiki-ico-act:hover { background: #E9F2FC; border-color: #84A9D6; color: #2E5280; }
+#rbh-mem-root .rbh-wiki-ico-act:disabled { opacity: 0.42; cursor: not-allowed; }
+#rbh-mem-root .rbh-wiki-ico-act.is-del { color: #C25A6C; border-color: rgba(226, 174, 184, 0.72); }
+#rbh-mem-root .rbh-wiki-ico-act.is-del:hover { background: #FFF2F4; border-color: #DC8C9A; color: #B43D52; }
+#rbh-mem-root .rbh-wiki-mini-act.is-del { color: #BE4C60; border-color: rgba(226, 168, 178, 0.78); }
+#rbh-mem-root .rbh-wiki-mini-act.is-del:hover { background: #FFF2F4; border-color: #DC8C9A; }
+/* 右下角分支切换器 < 2 / 2 > */
+#rbh-mem-root .rbh-wiki-branch-nav {
+  margin-left: auto; flex: 0 0 auto;
+  display: inline-flex; align-items: center; gap: 3px;
+  font-size: 11px; font-weight: 700; color: #637F9F;
+  font-variant-numeric: tabular-nums; user-select: none;
+}
+#rbh-mem-root .rbh-wiki-br-btn {
+  width: 20px; height: 20px; padding: 0; border: 0; border-radius: 6px;
+  background: transparent; color: #5A7BA3; font-size: 13px; font-weight: 800; line-height: 1;
+  display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+}
+#rbh-mem-root .rbh-wiki-br-btn:hover:not(:disabled) { background: rgba(226, 238, 252, 0.9); color: #2E5280; }
+#rbh-mem-root .rbh-wiki-br-btn:disabled { opacity: 0.32; cursor: default; }
+#rbh-mem-root .rbh-wiki-br-num { min-width: 28px; text-align: center; letter-spacing: 0.3px; }
+/* 气泡内编辑框 */
+#rbh-mem-root .rbh-wiki-edit-box { display: flex; flex-direction: column; gap: 6px; width: 100%; }
+#rbh-mem-root .rbh-wiki-edit-ta {
+  width: 100%; min-height: 76px; max-height: 220px; resize: vertical; box-sizing: border-box;
+  border: 1px solid rgba(164, 192, 226, 0.88); border-radius: 9px;
+  background: rgba(255, 255, 255, 0.97); color: #2B3642;
+  padding: 7px 9px; font-size: 12px; line-height: 1.56; outline: none; font-family: inherit;
+}
+#rbh-mem-root .rbh-wiki-edit-ta:focus { border-color: #7EA5D5; box-shadow: 0 0 0 2px rgba(126, 165, 213, 0.22); }
+#rbh-mem-root .rbh-wiki-edit-acts { display: flex; align-items: center; justify-content: flex-end; gap: 5px; flex-wrap: wrap; }
+/* 底部一体化圆角输入栏（输入框与发送按钮齐平居中，远离右下角缩放手柄） */
+#rbh-mem-root .rbh-wiki-ai-composer {
+  flex-shrink: 0; padding: 7px 2px 4px 0;
+  border-top: 1px solid rgba(192, 212, 236, 0.45);
+}
+#rbh-mem-root .rbh-wiki-composer-shell {
+  display: flex; align-items: flex-end; gap: 6px;
+  padding: 5px 5px 5px 11px; border-radius: 13px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(184, 208, 236, 0.90);
+  box-shadow: 0 2px 8px rgba(72, 110, 158, 0.06);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#rbh-mem-root .rbh-wiki-composer-shell:focus-within {
+  border-color: #7EA5D5; box-shadow: 0 0 0 2px rgba(126, 165, 213, 0.18);
+}
+#rbh-mem-root .rbh-wiki-composer-ta {
+  flex: 1; min-width: 0; min-height: 22px; max-height: 88px;
+  border: 0; background: transparent; color: #36414F;
+  padding: 5px 0; margin: 0; font-size: 12px; line-height: 1.45;
+  outline: none; resize: none; font-family: inherit; overflow-y: auto;
+  box-sizing: border-box;
+}
+#rbh-mem-root .rbh-wiki-send-btn {
+  height: 30px; min-width: 52px; padding: 0 12px; border-radius: 9px;
+  border: 0; cursor: pointer; font-size: 11.5px; font-weight: 750;
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  background: linear-gradient(135deg, #92B5DF, #749DCF); color: #FFFFFF;
+  box-shadow: 0 2px 6px rgba(116, 157, 207, 0.28);
+  transition: filter 0.14s ease, transform 0.12s ease;
+}
+#rbh-mem-root .rbh-wiki-send-btn:hover { filter: brightness(1.04); }
+#rbh-mem-root .rbh-wiki-send-btn:active { transform: scale(0.96); }
+#rbh-mem-root .rbh-wiki-send-btn.is-stop {
+  background: #FFF2F4; color: #BE485C; border: 1px solid rgba(226, 162, 174, 0.9); box-shadow: none;
+}
+#rbh-mem-root .rbh-wiki-ta {
+  flex: 1; min-width: 0; min-height: 36px; max-height: 180px; resize: vertical;
+  border: 1px solid rgba(184, 208, 236, 0.88); border-radius: 10px;
+  background: rgba(255, 255, 255, 0.96); color: #36414F;
+  padding: 6.5px 9px; font-size: 12px; line-height: 1.45; outline: none; font-family: inherit;
+}
+#rbh-mem-root .rbh-wiki-ta:focus { border-color: #7EA5D5; box-shadow: 0 0 0 2px rgba(126, 165, 213, 0.18); }
+#rbh-mem-root .rbh-wiki-bm-item {
+  background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(194, 214, 238, 0.82);
+  border-radius: 11px; padding: 8px 9px; display: flex; flex-direction: column; gap: 5px;
+}
+#rbh-mem-root .rbh-wiki-bm-item.is-pinned { border-color: rgba(132, 169, 214, 0.95); background: linear-gradient(145deg, rgba(244, 249, 255, 0.96), rgba(255, 255, 255, 0.96)); }
+#rbh-mem-root .rbh-wiki-bm-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; cursor: pointer; }
+#rbh-mem-root .rbh-wiki-bm-title { font-size: 12px; font-weight: 800; color: #2F496B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; flex: 1; min-width: 0; }
+#rbh-mem-root .rbh-wiki-bm-cat {
+  font-size: 9.5px; font-weight: 700; color: #4E729E; background: #EAF2FC;
+  border: 1px solid rgba(180, 206, 236, 0.7); border-radius: 999px; padding: 1px 7px; flex: 0 0 auto;
+}
+/* 书签弹窗挂载在悬浮窗最外层，绝不随正文滚动偏移裁切 */
+#rbh-mem-root .rbh-wiki-sheet-host { position: absolute; inset: 0; pointer-events: none; z-index: 20; }
+#rbh-mem-root .rbh-wiki-sheet-host:empty { display: none; }
+#rbh-mem-root .rbh-wiki-sheet-mask {
+  position: absolute; inset: 0; pointer-events: auto;
+  background: rgba(24, 42, 70, 0.30); backdrop-filter: blur(4px); -webkit-backdrop-filter: blur(4px);
+  display: flex; align-items: center; justify-content: center; padding: 14px;
+  border-radius: 17px;
+}
+#rbh-mem-root .rbh-wiki-sheet {
+  width: 100%; max-height: 100%; overflow-y: auto;
+  background: #FAFCFF; border: 1px solid rgba(176, 202, 232, 0.94); border-radius: 14px;
+  padding: 12px; box-shadow: 0 12px 30px rgba(28, 54, 92, 0.26);
+  display: flex; flex-direction: column; gap: 7px;
+}
+#rbh-mem-root .rbh-wiki-resize {
+  position: absolute; right: 3px; bottom: 3px; width: 11px; height: 11px;
+  cursor: nwse-resize; touch-action: none; opacity: 0.34; z-index: 5;
+  background: linear-gradient(135deg, transparent 58%, #7EA5D5 58%, #7EA5D5 69%, transparent 69%, transparent 80%, #7EA5D5 80%, #7EA5D5 91%, transparent 91%);
+  border-bottom-right-radius: 10px;
+}
+#rbh-mem-root .rbh-wiki-resize:hover { opacity: 0.72; }
+@media (max-width: 640px) {
+  #rbh-mem-root .rbh-wiki-win { width: calc(100vw - 18px); height: min(76dvh, 540px); border-radius: 16px; }
+  #rbh-mem-root .rbh-wiki-resize { display: none; }
+}
+
+/* ── 04 拖动防误选字加固（悬浮窗与小月亮面板默认禁选，仅正文/输入框允许划选） ── */
+#rbh-mem-root .rbh-wiki-win,
+#rbh-mem-root .rbh-mem-panel {
+  user-select: none; -webkit-user-select: none;
+}
+#rbh-mem-root .rbh-wiki-bubble,
+#rbh-mem-root .rbh-wiki-extract,
+#rbh-mem-root .rbh-wiki-inp,
+#rbh-mem-root .rbh-wiki-ta,
+#rbh-mem-root .rbh-wiki-composer-ta,
+#rbh-mem-root .rbh-wiki-edit-ta {
+  user-select: text; -webkit-user-select: text;
+}
+
     /* 顶部通知已统一接入 #rbh-pv-portal 海盐星光毛玻璃 Toast（自动避让对话轮数气泡） */
 
 
   `;function ensureMemPortal(){if(memRuntime.portalHost&&memRuntime.portalHost.isConnected&&memRuntime.portalShadow){return memRuntime.portalShadow;}
 const existing=document.getElementById('rbh-mem-portal-host');if(existing)existing.remove();const h=document.createElement('div');h.id='rbh-mem-portal-host';h.style.cssText='all:initial !important; color-scheme:light !important; position:fixed; z-index:2147483644; top:0; left:0; width:0; height:0;';document.documentElement.appendChild(h);const sh=h.attachShadow({mode:'open'});const st=document.createElement('style');
 st.textContent=MEM_PORTAL_CSS;sh.appendChild(st);const wrap=document.createElement('div');wrap.id='rbh-mem-root';wrap.innerHTML=`
-      <button type="button" id="rbh-mem-fab" class="rbh-mem-fab" aria-label="打开记忆区面板" hidden>
+      <div role="button" tabindex="0" id="rbh-mem-fab" class="rbh-mem-fab" aria-label="打开记忆区面板" hidden>
         <span class="rbh-mem-fab-aura">
           <svg class="rbh-mem-fab-svg" viewBox="0 0 40 40" aria-hidden="true">
             <defs>
@@ -13116,7 +13753,15 @@ st.textContent=MEM_PORTAL_CSS;sh.appendChild(st);const wrap=document.createEleme
             </g>
             <path d="M22.8 11.4 A8.8 8.8 0 1 0 27.6 25.4 A6.9 6.9 0 1 1 22.8 11.4 Z" fill="url(#rbhMoonSilver)" stroke="rgba(255,255,255,0.68)" stroke-width="0.45"/>
             <path class="rbh-mem-spark" d="M27.2 9.6 L28.15 12.45 L31 13.4 L28.15 14.35 L27.2 17.2 L26.25 14.35 L23.4 13.4 L26.25 12.45 Z" fill="#FFFFFF"/>
-            <circle cx="10.4" cy="12.2" r="0.85" fill="#E8F2FF" opacity="0.8"/>
+            <circle class="rbh-mem-tiny-dot" cx="10.4" cy="12.2" r="0.85" fill="#E8F2FF" opacity="0.8"/>
+            <g data-mem-err-star-pos>
+              <g class="rbh-mem-err-star-spin">
+                <g class="rbh-mem-err-star-pulse">
+                  <path d="M10.2 7.2 L11.15 10.45 L14.4 11.4 L11.15 12.35 L10.2 15.6 L9.25 12.35 L6.0 11.4 L9.25 10.45 Z" fill="#FF7E94" stroke="rgba(255,238,242,0.92)" stroke-width="0.35"/>
+                  <circle cx="10.2" cy="11.4" r="1.0" fill="#FFF2F5"/>
+                </g>
+              </g>
+            </g>
           </svg>
           <span class="rbh-mem-fab-dot" aria-hidden="true"></span>
         </span>
@@ -13130,11 +13775,34 @@ st.textContent=MEM_PORTAL_CSS;sh.appendChild(st);const wrap=document.createEleme
             <span class="rbh-qt-cap-txt"></span>
           </span>
         </span>
-      </button>
+        <button type="button" class="rbh-wiki-cloud" data-mem-wiki-cloud data-pos="top-left" hidden title="点击展开「百科×搜索」">
+          <svg class="rbh-wiki-cloud-svg" viewBox="-5 -5 46 34" aria-hidden="true">
+            <defs>
+              <radialGradient id="rbhWcAura" cx="50%" cy="52%" r="54%">
+                <stop offset="0%" stop-color="#F2F8FF" stop-opacity="0.56"/>
+                <stop offset="52%" stop-color="#B0D2F8" stop-opacity="0.22"/>
+                <stop offset="100%" stop-color="#8AB8EE" stop-opacity="0"/>
+              </radialGradient>
+              <linearGradient id="rbhWcMoonBody" x1="25%" y1="0%" x2="72%" y2="100%">
+                <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.90"/>
+                <stop offset="56%" stop-color="#DCEBFA" stop-opacity="0.68"/>
+                <stop offset="100%" stop-color="#BDD6F2" stop-opacity="0.38"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="18" cy="13.5" rx="22" ry="15.5" fill="url(#rbhWcAura)"/>
+            <g transform="translate(18,12.8) scale(1.19) translate(-18,-12.8)">
+              <path d="M10.5 20.5h15.2a5.3 5.3 0 0 0 .9-10.52A7.2 7.2 0 0 0 12.6 8.3a5.8 5.8 0 0 0-2.1 12.2Z" fill="none" stroke="rgba(226,240,255,0.62)" stroke-width="0.72" stroke-dasharray="1.4 2.7" stroke-linecap="round"/>
+            </g>
+            <path d="M10.5 20.5h15.2a5.3 5.3 0 0 0 .9-10.52A7.2 7.2 0 0 0 12.6 8.3a5.8 5.8 0 0 0-2.1 12.2Z" fill="url(#rbhWcMoonBody)" stroke="rgba(255,255,255,0.52)" stroke-width="0.42"/>
+            <circle cx="6.2" cy="6.6" r="0.9" fill="#FFFFFF" opacity="0.90"/>
+          </svg>
+          <span class="rbh-wiki-cloud-dot" aria-hidden="true"></span>
+        </button>
+      </div>
       <div id="rbh-mem-ask" class="rbh-mem-ask" hidden></div>
       <div id="rbh-mem-pop" class="rbh-mem-pop" hidden></div>
       <div id="rbh-mem-panel" class="rbh-mem-panel" hidden></div>
-    `;sh.appendChild(wrap);memRuntime.portalHost=h;memRuntime.portalShadow=sh;bindMemFabDrag(sh.querySelector('#rbh-mem-fab'));bindMemPanelDrag(sh.querySelector('#rbh-mem-panel'));return sh;}
+    `;sh.appendChild(wrap);memRuntime.portalHost=h;memRuntime.portalShadow=sh;bindMemFabDrag(sh.querySelector('#rbh-mem-fab'));const _mpEl=sh.querySelector('#rbh-mem-panel');if(_mpEl)_mpEl.addEventListener('dragstart',(e)=>{e.preventDefault();});bindMemPanelDrag(_mpEl);return sh;}
 function showMemPortalToast(msg,tone='ok',opts=null){showPortalToast(String(msg||''),tone==='warn'?'warn':(tone==='err'?'err':'ok'),opts);}
 function openMemShadowExpandedEditor(title,initialVal,onSave){const sh=ensureMemPortal();sh.querySelectorAll('.rbh-mp-mask.exp-mask').forEach((m)=>m.remove());const mask=document.createElement('div');mask.className='rbh-mp-mask exp-mask';mask.innerHTML=`
       <div class="rbh-mp-dialog" style="width:min(520px,96vw);height:min(76dvh,560px);">
@@ -13166,16 +13834,18 @@ function syncMemFabDockClasses(fabEl,leftPos,vw){if(!fabEl)return;const dockZone
 function applyMemFabPosition(fabEl){if(!fabEl)return;const vw=W.innerWidth||390;const vh=W.innerHeight||720;const safeX=getMemFabSafeEdge(vw);const maxL=Math.max(safeX,vw-46-safeX);if(memZoneCfg.fabPos&&Number.isFinite(memZoneCfg.fabPos.left)&&Number.isFinite(memZoneCfg.fabPos.top)){const l=Math.max(safeX,Math.min(maxL,memZoneCfg.fabPos.left));const t=Math.max(46,Math.min(vh-64,memZoneCfg.fabPos.top));fabEl.style.left=`${l}px`;
 fabEl.style.top=`${t}px`;fabEl.style.right='auto';fabEl.style.bottom='auto';syncMemFabDockClasses(fabEl,l,vw);}else{fabEl.style.left='auto';fabEl.style.top='auto';fabEl.style.right='16px';fabEl.style.bottom='132px';fabEl.classList.remove('is-dock-left','is-dock-center');}
 const posNow=resolveNebulaFixedPos(fabEl);const stNow=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-nebula-stack');if(stNow)stNow.dataset.pos=posNow;const cap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-capsule');if(cap)cap.dataset.pos=posNow;const cmdCap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-cmd-capsule');if(cmdCap)cmdCap.dataset.pos=posNow;
-}
+if(typeof syncWikiCloudPos==='function')syncWikiCloudPos();}
 function bindMemFabDrag(fabEl){if(!fabEl)return;applyMemFabPosition(fabEl);let dragging=false;let moved=false;let sx=0;let sy=0;let initL=0;let initT=0;let hitCapsule=false;let hitCmdCapsule=false;let prevHtmlOverscrollX=null;let prevBodyOverscrollX=null;const lockPageSwipeX=()=>{try{if(prevHtmlOverscrollX===null&&document.documentElement){prevHtmlOverscrollX=document.documentElement.style.overscrollBehaviorX||'';document.documentElement.style.overscrollBehaviorX='none';
 }
 if(prevBodyOverscrollX===null&&document.body){prevBodyOverscrollX=document.body.style.overscrollBehaviorX||'';document.body.style.overscrollBehaviorX='none';}}catch(_){}};const unlockPageSwipeX=()=>{try{if(prevHtmlOverscrollX!==null&&document.documentElement){document.documentElement.style.overscrollBehaviorX=prevHtmlOverscrollX;prevHtmlOverscrollX=null;}
-if(prevBodyOverscrollX!==null&&document.body){document.body.style.overscrollBehaviorX=prevBodyOverscrollX;prevBodyOverscrollX=null;}}catch(_){}};const blockTouchSwipe=(e)=>{e.stopPropagation();if(e.cancelable)e.preventDefault();};fabEl.addEventListener('touchstart',blockTouchSwipe,{passive:false});fabEl.addEventListener('touchmove',blockTouchSwipe,{passive:false});fabEl.addEventListener('touchend',(e)=>{e.stopPropagation();
-},{passive:true});fabEl.addEventListener('touchcancel',(e)=>{e.stopPropagation();},{passive:true});fabEl.addEventListener('pointerdown',(e)=>{e.stopPropagation();e.preventDefault();dragging=true;moved=false;lockPageSwipeX();hitCapsule=Boolean(e.target&&e.target.closest&&e.target.closest('#rbh-mem-capsule'));hitCmdCapsule=Boolean(e.target&&e.target.closest&&e.target.closest('#rbh-mem-cmd-capsule'));sx=e.clientX;sy=e.clientY;
-const rc=fabEl.getBoundingClientRect();initL=rc.left;initT=rc.top;try{fabEl.setPointerCapture(e.pointerId);}catch(_){}});fabEl.addEventListener('pointermove',(e)=>{if(!dragging)return;e.stopPropagation();if(e.cancelable)e.preventDefault();const dx=e.clientX-sx;const dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;if(!moved){moved=true;qtState.nebulaDragging=true;wakeNebulaCapsule({fast:true,keepLit:true});}
+if(prevBodyOverscrollX!==null&&document.body){document.body.style.overscrollBehaviorX=prevBodyOverscrollX;prevBodyOverscrollX=null;}}catch(_){}};const isWikiCloudTarget=(t)=>Boolean(t&&t.closest&&t.closest('[data-mem-wiki-cloud]'));const wikiCloudEl=fabEl.querySelector('[data-mem-wiki-cloud]');wikiCloudEl?.addEventListener('pointerdown',(ev)=>{ev.stopPropagation();});wikiCloudEl?.addEventListener('touchstart',(ev)=>{ev.stopPropagation();
+},{passive:true});wikiCloudEl?.addEventListener('click',(ev)=>{ev.preventDefault();ev.stopPropagation();if(typeof openWikiSearchWindow==='function')openWikiSearchWindow();});if(typeof syncWikiCloudUI==='function')syncWikiCloudUI();const blockTouchSwipe=(e)=>{if(isWikiCloudTarget(e.target))return;e.stopPropagation();if(e.cancelable)e.preventDefault();};fabEl.addEventListener('touchstart',blockTouchSwipe,{passive:false}
+);fabEl.addEventListener('touchmove',blockTouchSwipe,{passive:false});fabEl.addEventListener('touchend',(e)=>{if(!isWikiCloudTarget(e.target))e.stopPropagation();},{passive:true});fabEl.addEventListener('touchcancel',(e)=>{if(!isWikiCloudTarget(e.target))e.stopPropagation();},{passive:true});fabEl.addEventListener('pointerdown',(e)=>{if(isWikiCloudTarget(e.target))return;e.stopPropagation();e.preventDefault();dragging=true;
+moved=false;lockPageSwipeX();hitCapsule=Boolean(e.target&&e.target.closest&&e.target.closest('#rbh-mem-capsule'));hitCmdCapsule=Boolean(e.target&&e.target.closest&&e.target.closest('#rbh-mem-cmd-capsule'));sx=e.clientX;sy=e.clientY;const rc=fabEl.getBoundingClientRect();initL=rc.left;initT=rc.top;try{fabEl.setPointerCapture(e.pointerId);}catch(_){}});fabEl.addEventListener('pointermove',(e)=>{if(!dragging)return;e.stopPropagation();
+if(e.cancelable)e.preventDefault();const dx=e.clientX-sx;const dy=e.clientY-sy;if(!moved&&Math.hypot(dx,dy)<6)return;if(!moved){moved=true;qtState.nebulaDragging=true;wakeNebulaCapsule({fast:true,keepLit:true});}
 const vw=W.innerWidth||390;const vh=W.innerHeight||720;const safeX=getMemFabSafeEdge(vw);const minL=vw<=768?safeX:4;const maxL=Math.max(minL,vw-46-minL);const nextL=Math.max(minL,Math.min(maxL,initL+dx));const nextT=Math.max(40,Math.min(vh-54,initT+dy));fabEl.style.left=`${nextL}px`;fabEl.style.top=`${nextT}px`;fabEl.style.right='auto';fabEl.style.bottom='auto';syncMemFabDockClasses(fabEl,nextL,vw);const dPos=resolveNebulaFixedPos(fabEl);
-const stDrag=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-nebula-stack');if(stDrag)stDrag.dataset.pos=dPos;const cap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-capsule');if(cap)cap.dataset.pos=dPos;const cCap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-cmd-capsule');if(cCap)cCap.dataset.pos=dPos;});const endDrag=(e)=>{if(!dragging)return;
-e.stopPropagation();dragging=false;unlockPageSwipeX();try{fabEl.releasePointerCapture(e.pointerId);}catch(_){}
+const stDrag=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-nebula-stack');if(stDrag)stDrag.dataset.pos=dPos;const cap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-capsule');if(cap)cap.dataset.pos=dPos;const cCap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-cmd-capsule');if(cCap)cCap.dataset.pos=dPos;if(typeof syncWikiCloudPos==='function')syncWikiCloudPos();
+});const endDrag=(e)=>{if(!dragging)return;e.stopPropagation();dragging=false;unlockPageSwipeX();try{fabEl.releasePointerCapture(e.pointerId);}catch(_){}
 if(!moved){if(hitCmdCapsule){memRuntime.activePortalView='quick';memRuntime.panelOpen=true;qtState.boostExpanded=false;qtState.instExpanded=false;qtState.unlockExpanded=false;closeQuickToolUnlockPop();qtState.extrasDrawer='cmd';}else if(hitCapsule){if(memRuntime.panelOpen&&memRuntime.activePortalView==='quick'){memRuntime.panelOpen=false;}else{memRuntime.activePortalView='quick';memRuntime.panelOpen=true;}}else{memRuntime.panelOpen=!memRuntime.panelOpen;
 if(memRuntime.panelOpen&&!memZoneCfg.enabled){memRuntime.activePortalView='quick';}}
 if(memRuntime.panelOpen){hideMemCountdownBubble();hideMemCardAskBubble();if(memRuntime.activePortalView==='quick')ensureQuickToolLiveData();void checkActivePersonaOnPanelOpen(getActiveChatContext());}else{memRuntime.panelManualPos=null;memRuntime.banGuideHaloMid='';}
@@ -13184,7 +13854,8 @@ const rc=fabEl.getBoundingClientRect();const vw=W.innerWidth||390;const vh=W.inn
 else if((vw-(clampedLeft+46))<=EDGE_MAGNET)finalLeft=dockRightTarget;const snapTop=Math.max(46,Math.min(vh-64,rc.top));memZoneCfg.fabPos={left:Math.round(finalLeft),top:Math.round(snapTop)};applyMemFabPosition(fabEl);scheduleSaveMemZoneCfg();qtState.nebulaDragging=false;const askElDrag=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-ask');if(askElDrag&&!askElDrag.hidden)positionMemFloatingBox(askElDrag);
 if(memRuntime.panelOpen){if(!memRuntime.panelManualPos)positionMemFloatingBox(memRuntime.portalShadow.querySelector('#rbh-mem-panel'));}else{wakeNebulaCapsule({fast:true,stayMs:9000});}};fabEl.addEventListener('pointerup',endDrag);fabEl.addEventListener('pointercancel',endDrag);fabEl.addEventListener('pointerenter',(e)=>{if(e.pointerType!=='mouse')return;qtState.nebulaHovered=true;wakeNebulaCapsule({fast:true,keepLit:true}
 );});fabEl.addEventListener('pointerleave',(e)=>{if(e.pointerType!=='mouse')return;qtState.nebulaHovered=false;const cap=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-capsule');const tone=getCurrentNebulaAlertTone();if(cap&&!cap.hidden&&tone==='ok'){scheduleNebulaFadeOut(cap,1200);}});W.addEventListener('resize',()=>{applyMemFabPosition(fabEl);if(memRuntime.portalShadow){const pn=memRuntime.portalShadow.querySelector('#rbh-mem-panel');
-if(pn&&!pn.hidden)positionMemFloatingBox(pn);const pop=memRuntime.portalShadow.querySelector('#rbh-mem-pop');if(pop&&!pop.hidden)positionMemFloatingBox(pop);const ask=memRuntime.portalShadow.querySelector('#rbh-mem-ask');if(ask&&!ask.hidden)positionMemFloatingBox(ask);}});}
+if(pn&&!pn.hidden)positionMemFloatingBox(pn);const pop=memRuntime.portalShadow.querySelector('#rbh-mem-pop');if(pop&&!pop.hidden)positionMemFloatingBox(pop);const ask=memRuntime.portalShadow.querySelector('#rbh-mem-ask');if(ask&&!ask.hidden)positionMemFloatingBox(ask);if(typeof clampWikiWindowBounds==='function'&&typeof wikiRuntime==='object'&&wikiRuntime&&wikiRuntime.winEl&&!wikiRuntime.winEl.hidden){clampWikiWindowBounds(wikiRuntime.winEl);
+}}});}
 function bindMemPanelDrag(panelEl){if(!panelEl||panelEl.__rbhDragBound)return;panelEl.__rbhDragBound=true;let dragging=false;let moved=false;let activePid=null;let sx=0;let sy=0;let initL=0;let initT=0;let prevHtmlOsx=null;let prevBodyOsx=null;const lockOsx=()=>{try{if(prevHtmlOsx===null&&document.documentElement){prevHtmlOsx=document.documentElement.style.overscrollBehaviorX||'';document.documentElement.style.overscrollBehaviorX='none';
 }
 if(prevBodyOsx===null&&document.body){prevBodyOsx=document.body.style.overscrollBehaviorX||'';document.body.style.overscrollBehaviorX='none';}}catch(_){}};const unlockOsx=()=>{try{if(prevHtmlOsx!==null&&document.documentElement){document.documentElement.style.overscrollBehaviorX=prevHtmlOsx;prevHtmlOsx=null;}
@@ -13211,8 +13882,605 @@ if(vw<=640){boxEl.style.left=`${Math.max(10,Math.round((vw-bw)/2))}px`;boxEl.sty
 const fabEl=memRuntime.portalShadow.querySelector('#rbh-mem-fab');const rc=fabEl?fabEl.getBoundingClientRect():{left:vw-62,right:vw-16,top:vh-178,bottom:vh-132};const placeLeft=rc.left>bw+18;const left=placeLeft?(rc.left-bw-10):Math.min(vw-bw-10,rc.right+10);const top=Math.max(46,Math.min(vh-bh-16,rc.bottom-bh));boxEl.style.left=`${Math.max(8,Math.round(left))}px`;boxEl.style.top=`${Math.round(top)}px`;boxEl.style.right='auto';
 boxEl.style.bottom='auto';}
 function updateMemPortalVisibility(){const sh=ensureMemPortal();const fabEl=sh.querySelector('#rbh-mem-fab');const panelEl=sh.querySelector('#rbh-mem-panel');const ctx=getActiveChatContext();const shouldShow=Boolean(ctx&&memZoneCfg.enabled);if(fabEl){fabEl.hidden=!shouldShow;if(shouldShow)applyMemFabPosition(fabEl);}
-if(!shouldShow){memRuntime.panelOpen=false;memRuntime.panelManualPos=null;if(panelEl)panelEl.hidden=true;memRuntime.banGuideHaloMid='';hideMemCountdownBubble();hideMemCardAskBubble(true);if(!ctx)hideActionPortalToast();}
-updateMemFabPendingDot();updateQuickToolCapsuleUI();}
+if(!shouldShow){memRuntime.panelOpen=false;memRuntime.panelManualPos=null;if(panelEl)panelEl.hidden=true;memRuntime.banGuideHaloMid='';hideMemCountdownBubble();hideMemCardAskBubble(true);if(typeof hideWikiSearchWindowOnLeaveChat==='function')hideWikiSearchWindowOnLeaveChat();if(!ctx)hideActionPortalToast();}
+updateMemFabPendingDot();updateQuickToolCapsuleUI();if(typeof syncWikiCloudUI==='function')syncWikiCloudUI();}
+const WIKI_BOOKMARKS_KEY='rbh_global_wiki_bookmarks_v1';const WIKI_AI_PROFILES_KEY='rbh_local_wiki_ai_profiles_v1';const WIKI_AI_MSGS_KEY='rbh_global_wiki_ai_msgs_v1';const WIKI_AI_MSGS_LEGACY_KEY='rbh_local_wiki_ai_msgs_v1';const WIKI_AI_PRESET_KEY='rbh_global_wiki_ai_preset_v1';const WIKI_PREFS_KEY='rbh_local_wiki_prefs_v1';const WIKI_AI_MSGS_MAX=100;const WIKI_AI_BRANCHES_MAX=8;const WIKI_DEFAULT_MAX_TOKENS=8192;const WIKI_GENERAL_SYSTEM_PROMPT='你是随身知识速查助手，请用简明清晰的中文直接解答用户问题，重点突出、便于快速阅读。';
+const WIKI_AI_PRESETS=[{id:'gemini',label:'Gemini',provider:'gemini',baseUrl:'https://generativelanguage.googleapis.com/v1beta',hint:'已填入 Gemini 接口地址，粘贴 API Key 后点「拉取模型」选择'},{id:'deepseek',label:'DeepSeek',provider:'openai',baseUrl:'https://api.deepseek.com',hint:'已填入 DeepSeek 接口地址，粘贴 API Key 后点「拉取模型」选择'},{id:'custom',label:'自定义',provider:'openai',baseUrl:'',hint:'请填写接口地址与 API Key，再点「拉取模型」'},];const wikiRuntime={winEl:null,
+open:false,minimized:false,activeTab:'ai',geminiSearchEnabled:false,wikiQuery:'',wikiLoading:false,wikiError:'',wikiCandidates:[],wikiActiveKey:'',wikiArticleCache:new Map(),aiProfiles:[],aiActiveProfileId:'',aiSystemPrompt:WIKI_GENERAL_SYSTEM_PROMPT,aiMaxTokens:WIKI_DEFAULT_MAX_TOKENS,aiPresetSheetOpen:false,aiConfigOpen:false,aiEditingId:'',aiShowKey:false,aiTesting:false,aiTestTip:'',aiFetchingModels:false,aiFetchedModels:[],
+aiModelDropdownOpen:false,aiModelFilter:'',aiChatModelMenuOpen:false,aiChatModelFilter:'',aiMessages:[],aiInputDraft:'',aiSending:false,aiRegenTargetId:'',aiEditingMsgId:'',aiEditingDraft:'',aiScrollToBottomOnce:true,aiSendStartedAt:0,aiThinkTimer:0,aiAbortFn:null,aiUnreadReply:false,selDraft:null,bmSearch:'',bmCatFilter:'全部',bmExpandedIds:new Set(),bmSheet:null,winPos:null,winSize:null,dataLoaded:false,};function makeWikiUid(prefix='wk'){return`${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,
+7)}`;}
+function getWikiAiPresetConfig(){return{systemPrompt:typeof wikiRuntime.aiSystemPrompt==='string'?wikiRuntime.aiSystemPrompt:WIKI_GENERAL_SYSTEM_PROMPT,maxTokens:Number.isFinite(Number(wikiRuntime.aiMaxTokens))&&Number(wikiRuntime.aiMaxTokens)>=0?Math.round(Number(wikiRuntime.aiMaxTokens)):WIKI_DEFAULT_MAX_TOKENS,};}
+async function saveWikiAiPresetNow(){const cfg=getWikiAiPresetConfig();wikiRuntime.aiSystemPrompt=cfg.systemPrompt;wikiRuntime.aiMaxTokens=cfg.maxTokens;await storeSet(WIKI_AI_PRESET_KEY,cfg);}
+function formatWikiModelDisplayName(modelId,rawLabel=''){const lbl=String(rawLabel||'').trim();if(lbl)return lbl;const id=String(modelId||'').trim();if(!id)return'';const low=id.toLowerCase();if(low==='deepseek-chat')return'DeepSeek Chat';if(low==='deepseek-reasoner')return'DeepSeek R1 (思考)';if(/^gemini-/i.test(id)){return id.replace(/^models\//i,'').split('-').map((seg)=>(seg?seg.charAt(0).toUpperCase()+seg.slice(1):'')).join(' ');
+}
+return id;}
+function getProfileModelDisplayLabel(prof){if(!prof||!prof.model)return'选择模型';if(prof.modelLabel)return prof.modelLabel;const hit=(Array.isArray(prof.cachedModels)?prof.cachedModels:[]).find((m)=>m.id===prof.model);return formatWikiModelDisplayName(prof.model,hit?.label||'');}
+function normalizeWikiBookmarkItem(raw){if(!raw||typeof raw!=='object')return null;const title=String(raw.title||'').trim();const content=String(raw.content||'').replace(/\r\n/g,'\n').trim();if(!title&&!content)return null;return{id:String(raw.id||makeWikiUid('wbm')),title:(title||content.slice(0,22)).slice(0,80),category:String(raw.category||'').trim().slice(0,24),content,source:String(raw.source||'manual').trim(),sourceUrl:String(raw.sourceUrl||'').trim(),
+pinned:Boolean(raw.pinned),createdAt:Number(raw.createdAt||Date.now())||Date.now(),updatedAt:Number(raw.updatedAt||raw.createdAt||Date.now())||Date.now(),};}
+function normalizeWikiBookmarkList(arr){if(!Array.isArray(arr))return[];const seen=new Set();const out=[];for(const raw of arr){const it=normalizeWikiBookmarkItem(raw);if(!it||seen.has(it.id))continue;seen.add(it.id);out.push(it);}
+return out;}
+function normalizeWikiCachedModels(arr){if(!Array.isArray(arr))return[];const seen=new Set();const out=[];for(const m of arr){const id=String(m?.id||(typeof m==='string'?m:'')).trim();if(!id||seen.has(id))continue;seen.add(id);out.push({id,label:formatWikiModelDisplayName(id,m?.label||'')});}
+return out;}
+function normalizeWikiAiProfile(raw){if(!raw||typeof raw!=='object')return null;const prov=['openai','gemini','claude'].includes(String(raw.provider||'').toLowerCase())?String(raw.provider).toLowerCase():'openai';const model=String(raw.model||'').trim();const cachedModels=normalizeWikiCachedModels(raw.cachedModels);const matched=cachedModels.find((m)=>m.id===model);return{id:String(raw.id||makeWikiUid('wai')),name:String(raw.name||'未命名配置').trim().slice(0,
+40)||'未命名配置',provider:prov,baseUrl:String(raw.baseUrl||'').trim(),apiKey:String(raw.apiKey||'').trim(),model,modelLabel:String(raw.modelLabel||matched?.label||(model?formatWikiModelDisplayName(model):'')).trim(),cachedModels,};}
+function syncWikiMsgFromActiveBranch(msg){if(!msg||msg.role!=='assistant'||!Array.isArray(msg.branches)||!msg.branches.length)return msg;const idx=Math.max(0,Math.min(msg.branches.length-1,Number(msg.branchIdx)||0));msg.branchIdx=idx;const cur=msg.branches[idx];if(cur){msg.text=String(cur.text||'').trim();msg.thinking=String(cur.thinking||'').trim();msg.thinkSec=Number(cur.thinkSec||0)||0;msg.isErr=Boolean(cur.isErr||cur.error);
+msg.rawDetail=String(cur.rawDetail||'').slice(0,160);}
+return msg;}
+function ensureWikiMsgBranches(msg){if(!msg||msg.role!=='assistant')return[];if(!Array.isArray(msg.branches)||!msg.branches.length){msg.branches=[{text:String(msg.text||'').trim(),thinking:String(msg.thinking||'').trim(),thinkSec:Number(msg.thinkSec||0)||0,isErr:Boolean(msg.isErr||msg.error),rawDetail:String(msg.rawDetail||'').slice(0,160),ts:Number(msg.ts||Date.now())||Date.now(),}];msg.branchIdx=0;}
+return msg.branches;}
+function normalizeWikiAiMessages(arr){if(!Array.isArray(arr))return[];const seen=new Set();const out=[];for(let i=0;i<arr.length;i++){const m=arr[i];if(!m||typeof m!=='object')continue;const role=m.role==='user'?'user':(m.role==='assistant'?'assistant':'');if(!role)continue;const id=String(m.id||makeWikiUid('wm'));if(seen.has(id))continue;const ts=Number(m.ts||Date.now())||Date.now();let cleanBranches=null;let branchIdx=0;
+if(role==='assistant'&&Array.isArray(m.branches)&&m.branches.length){cleanBranches=m.branches.filter((b)=>b&&typeof b==='object'&&String(b.text||'').trim()).slice(-WIKI_AI_BRANCHES_MAX).map((b)=>({text:String(b.text||'').trim(),thinking:String(b.thinking||'').trim(),thinkSec:Number(b.thinkSec||0)||0,isErr:Boolean(b.isErr||b.error),rawDetail:String(b.rawDetail||'').slice(0,160),ts:Number(b.ts||ts)||ts,}));if(cleanBranches.length){branchIdx=Math.max(0,
+Math.min(cleanBranches.length-1,Number(m.branchIdx??(cleanBranches.length-1))||0));}else{cleanBranches=null;}}
+const activeB=cleanBranches?cleanBranches[branchIdx]:null;const text=activeB?activeB.text:String(m.text||'').trim();if(!text)continue;seen.add(id);const item={id,role,text,thinking:activeB?activeB.thinking:String(m.thinking||'').trim(),thinkSec:activeB?activeB.thinkSec:(Number(m.thinkSec||0)||0),promptTitle:String(m.promptTitle||'').slice(0,40),isErr:activeB?activeB.isErr:Boolean(m.isErr||m.error),rawDetail:activeB?activeB.rawDetail:String(m.rawDetail||'').slice(0,
+160),ts,_ord:i,};if(cleanBranches&&cleanBranches.length>1){item.branches=cleanBranches;item.branchIdx=branchIdx;}
+out.push(item);}
+out.sort((a,b)=>(a.ts-b.ts)||(a._ord-b._ord));return out.slice(-WIKI_AI_MSGS_MAX).map(({_ord,...rest})=>rest);}
+async function saveWikiAiMessagesNow(){const cleanPersist=normalizeWikiAiMessages((wikiRuntime.aiMessages||[]).filter((m)=>m&&!m.isErr&&!m.error));if(!cleanPersist.length)markUserExplicitEmptyKey(WIKI_AI_MSGS_KEY);await guardedStoreSet(WIKI_AI_MSGS_KEY,cleanPersist,cleanPersist.length,!cleanPersist.length);}
+async function loadWikiSearchData(){try{const[rawBm,rawAi,rawMsgs,rawLegacyMsgs,rawPreset,rawPref]=await Promise.all([storeGet(WIKI_BOOKMARKS_KEY,null),storeGet(WIKI_AI_PROFILES_KEY,null),storeGet(WIKI_AI_MSGS_KEY,null),storeGet(WIKI_AI_MSGS_LEGACY_KEY,null),storeGet(WIKI_AI_PRESET_KEY,null),storeGet(WIKI_PREFS_KEY,null),]);const pBm=typeof rawBm==='string'?JSON.parse(rawBm):rawBm;state.wikiBookmarks=normalizeWikiBookmarkList(pBm);
+recordCacheKnownCount(WIKI_BOOKMARKS_KEY,state.wikiBookmarks.length);const pAi=typeof rawAi==='string'?JSON.parse(rawAi):rawAi;if(pAi&&typeof pAi==='object'){const list=Array.isArray(pAi.profiles)?pAi.profiles:(Array.isArray(pAi)?pAi:[]);wikiRuntime.aiProfiles=list.map(normalizeWikiAiProfile).filter(Boolean);wikiRuntime.aiActiveProfileId=String(pAi.activeId||wikiRuntime.aiProfiles[0]?.id||'');}
+const pMsgs=typeof rawMsgs==='string'?JSON.parse(rawMsgs):rawMsgs;const pLegacy=typeof rawLegacyMsgs==='string'?JSON.parse(rawLegacyMsgs):rawLegacyMsgs;if(Array.isArray(pMsgs)&&pMsgs.length){wikiRuntime.aiMessages=normalizeWikiAiMessages(pMsgs);}else if(Array.isArray(pLegacy)&&pLegacy.length){wikiRuntime.aiMessages=normalizeWikiAiMessages(pLegacy);void storeSet(WIKI_AI_MSGS_KEY,wikiRuntime.aiMessages);}else if(Array.isArray(pMsgs)){wikiRuntime.aiMessages=[];
+}
+recordCacheKnownCount(WIKI_AI_MSGS_KEY,wikiRuntime.aiMessages.filter((m)=>!m.isErr).length);const pPreset=typeof rawPreset==='string'?JSON.parse(rawPreset):rawPreset;if(pPreset&&typeof pPreset==='object'){if(typeof pPreset.systemPrompt==='string')wikiRuntime.aiSystemPrompt=pPreset.systemPrompt;const mt=Number(pPreset.maxTokens);if(Number.isFinite(mt)&&mt>=0)wikiRuntime.aiMaxTokens=Math.round(mt);}
+const pPref=typeof rawPref==='string'?JSON.parse(rawPref):rawPref;if(pPref&&typeof pPref==='object'){if(typeof pPref.geminiSearchEnabled==='boolean')wikiRuntime.geminiSearchEnabled=pPref.geminiSearchEnabled;if(pPref.winPos&&Number.isFinite(pPref.winPos.left)&&Number.isFinite(pPref.winPos.top)){wikiRuntime.winPos={left:pPref.winPos.left,top:pPref.winPos.top};}
+if(pPref.winSize&&Number.isFinite(pPref.winSize.width)&&Number.isFinite(pPref.winSize.height)){wikiRuntime.winSize={width:pPref.winSize.width,height:pPref.winSize.height};}}
+wikiRuntime.dataLoaded=true;}catch(_){state.wikiBookmarks=Array.isArray(state.wikiBookmarks)?state.wikiBookmarks:[];}}
+async function saveWikiBookmarksNow(){state.wikiBookmarks=normalizeWikiBookmarkList(state.wikiBookmarks);if(!state.wikiBookmarks.length)markUserExplicitEmptyKey(WIKI_BOOKMARKS_KEY);await guardedStoreSet(WIKI_BOOKMARKS_KEY,state.wikiBookmarks,state.wikiBookmarks.length,!state.wikiBookmarks.length);updateGuideWarnDot();if(memRuntime.panelOpen&&typeof renderMemPortalFabAndPanel==='function')renderMemPortalFabAndPanel();
+}
+async function saveWikiAiProfilesLocal(){const clean={activeId:String(wikiRuntime.aiActiveProfileId||''),profiles:(wikiRuntime.aiProfiles||[]).map(normalizeWikiAiProfile).filter(Boolean),};await storeSet(WIKI_AI_PROFILES_KEY,clean);}
+function saveWikiPrefsLocal(){void storeSet(WIKI_PREFS_KEY,{geminiSearchEnabled:Boolean(wikiRuntime.geminiSearchEnabled),winPos:wikiRuntime.winPos,winSize:wikiRuntime.winSize,});}
+function getActiveWikiAiProfile(){const list=wikiRuntime.aiProfiles||[];if(!list.length)return null;return list.find((p)=>p.id===wikiRuntime.aiActiveProfileId)||list[0];}
+function isWikiAiProfileReady(prof){return Boolean(prof&&prof.apiKey&&prof.model&&(prof.provider!=='openai'||prof.baseUrl));}
+function renderWikiMarkdownHtml(rawText){const src=String(rawText||'').replace(/\r\n/g,'\n');const codeBlocks=[];const withPlaceholders=src.replace(/```[^\n]*\n([\s\S]*?)```/g,(_,code)=>{const idx=codeBlocks.length;codeBlocks.push(`<pre><code>${escHtml(String(code||'').replace(/\n$/,''))}</code></pre>`);return`\n@@RBH_CODE_${idx}@@\n`;});const formatInline=(line)=>{let s=escHtml(line);const inlineCodes=[];s=s.replace(/`([^`\n]+)`/g,
+(_,c)=>{const idx=inlineCodes.length;inlineCodes.push(`<code>${c}</code>`);return`@@RBH_IC_${idx}@@`;});s=s.replace(/\*\*([^*\n]+?)\*\*/g,'<strong>$1</strong>');s=s.replace(/(^|[^*])\*([^*\n]+?)\*(?!\*)/g,'$1<em>$2</em>');s=s.replace(/@@RBH_IC_(\d+)@@/g,(_,i)=>inlineCodes[Number(i)]||'');return s;};const lines=withPlaceholders.split('\n');const out=[];let listType='';let paraLines=[];const flushPara=()=>{if(!paraLines.length)return;
+out.push(`<p>${paraLines.map(formatInline).join('<br>')}</p>`);paraLines=[];};const closeList=()=>{if(!listType)return;out.push(`</${listType}>`);listType='';};for(const rawLine of lines){const trimmed=rawLine.trim();const cbMatch=/^@@RBH_CODE_(\d+)@@$/.exec(trimmed);if(cbMatch){flushPara();closeList();out.push(codeBlocks[Number(cbMatch[1])]||'');continue;}
+if(!trimmed){flushPara();closeList();continue;}
+if(/^(?:-{3,}|\*{3,}|_{3,})$/.test(trimmed)){flushPara();closeList();out.push('<hr>');continue;}
+const hMatch=/^(#{1,4})\s+(.+)$/.exec(trimmed);if(hMatch){flushPara();closeList();const lv=Math.min(4,hMatch[1].length);out.push(`<h${lv}>${formatInline(hMatch[2])}</h${lv}>`);continue;}
+const bqMatch=/^>\s?(.*)$/.exec(trimmed);if(bqMatch){flushPara();closeList();out.push(`<blockquote>${formatInline(bqMatch[1])}</blockquote>`);continue;}
+const ulMatch=/^[-*•]\s+(.+)$/.exec(trimmed);if(ulMatch){flushPara();if(listType!=='ul'){closeList();out.push('<ul>');listType='ul';}
+out.push(`<li>${formatInline(ulMatch[1])}</li>`);continue;}
+const olMatch=/^\d+\.\s+(.+)$/.exec(trimmed);if(olMatch){flushPara();if(listType!=='ol'){closeList();out.push('<ol>');listType='ol';}
+out.push(`<li>${formatInline(olMatch[1])}</li>`);continue;}
+closeList();paraLines.push(rawLine);}
+flushPara();closeList();return out.join('');}
+function wikiCrossRequest({url,method='GET',headers={},body=null,timeout=35000}){let abortImpl=null;const promise=new Promise((resolve,reject)=>{const gmXhr=(typeof GM!=='undefined'&&typeof GM.xmlHttpRequest==='function')?GM.xmlHttpRequest:(typeof GM_xmlhttpRequest==='function'?GM_xmlhttpRequest:null);if(gmXhr){try{const req=gmXhr({method,url,headers,data:body!=null?(typeof body==='string'?body:JSON.stringify(body)):undefined,
+timeout,anonymous:true,onload:(res)=>{resolve({ok:res.status>=200&&res.status<300,status:Number(res.status||0),text:String(res.responseText||''),finalUrl:String(res.finalUrl||url),});},onerror:()=>reject(new Error('网络连接失败或域名未授权访问（请在油猴授权弹窗点「始终允许」）')),ontimeout:()=>reject(new Error('请求超时，请检查网络或稍后再试')),onabort:()=>{const e=new Error('已手动停止');e.isAbort=true;reject(e);},});abortImpl=()=>{try{req?.abort?.();}catch(_){}};return;
+}catch(_){}}
+const ctrl=typeof AbortController!=='undefined'?new AbortController():null;const timer=setTimeout(()=>{try{ctrl?.abort();}catch(_){}},timeout);abortImpl=()=>{clearTimeout(timer);try{ctrl?.abort();}catch(_){}};rawFetch(url,{method,headers,body:body!=null?(typeof body==='string'?body:JSON.stringify(body)):undefined,credentials:'omit',signal:ctrl?.signal,}).then(async(res)=>{clearTimeout(timer);const text=await res.text().catch(()=>'');
+resolve({ok:res.ok,status:res.status,text,finalUrl:res.url||url});}).catch((err)=>{clearTimeout(timer);if(err?.name==='AbortError'){const e=new Error('已停止或请求超时');e.isAbort=true;reject(e);}else{reject(err);}});});return{promise,abort:()=>{if(abortImpl)abortImpl();}};}
+function humanizeWikiAiError(errOrMsg,status=0){const raw=typeof errOrMsg==='string'?errOrMsg:String(errOrMsg?.message||errOrMsg||'');const st=Number(status||errOrMsg?.status||0);const low=raw.toLowerCase();if(errOrMsg?.isAbort||/已手动停止|已停止/.test(raw))return'已停止生成';if(st===401||/invalid.*api.?key|incorrect api key|authentication_error|unauthorized|api_key_invalid/i.test(low)){return'API Key 无效或已过期，请检查是否填错或多了空格';}
+if(st===402||/insufficient.*balance|insufficient.*quota|credit.*balance|余额不足|quota/i.test(low)){return'该 API 账号余额或免费额度不足，请检查平台额度';}
+if(st===403||/permission|forbidden|not.*allowed|region|country/i.test(low)){return'无权访问该接口（可能是地区限制、Key 权限不足或未授权该域名）';}
+if(st===404||/model.*not.*found|not_found|no such model/i.test(low)){return'找不到该模型或接口路径（404），请点「拉取模型」重选或检查接口地址';}
+if(st===429||/rate.?limit|too many/i.test(low)){return'请求太频繁触发该 API 限流，请稍等几秒再问';}
+if(/timeout|超时/i.test(low)){return'响应超时，请稍后重试或换更快的模型';}
+if(/failed to fetch|network|授权/i.test(low)){return'无法连接到该接口（请检查网络；若油猴弹出跨域授权提示请点「始终允许」）';}
+if(st>=500){return`接口服务器繁忙（HTTP ${st}），请稍后再试`;}
+return raw.slice(0,180)||'调用失败，请检查配置后重试';}
+function normalizeOpenAiEndpoint(baseUrl){let u=String(baseUrl||'').trim().replace(/\/+$/,'');if(!u)return'';if(/\/chat\/completions$/i.test(u))return u;if(/\/v\d+(?:alpha|beta)?$/i.test(u))return`${u}/chat/completions`;if(/^https?:\/\/api\.deepseek\.com$/i.test(u))return`${u}/chat/completions`;return`${u}/v1/chat/completions`;}
+function normalizeOpenAiModelsUrls(baseUrl){let u=String(baseUrl||'').trim().replace(/\/+$/,'');if(!u)return[];u=u.replace(/\/chat\/completions$/i,'');if(/\/models$/i.test(u))return[u];if(/\/v\d+(?:alpha|beta)?$/i.test(u))return[`${u}/models`];if(/^https?:\/\/api\.deepseek\.com$/i.test(u))return[`${u}/models`,`${u}/v1/models`];return[`${u}/v1/models`,`${u}/models`];}
+function normalizeGeminiEndpoint(baseUrl,modelName){let u=String(baseUrl||'https://generativelanguage.googleapis.com/v1beta').trim().replace(/\/+$/,'');const m=String(modelName||'').trim().replace(/^models\//i,'');if(/generateContent$/i.test(u))return u;if(!/\/v\d/i.test(u))u=`${u}/v1beta`;return`${u}/models/${encodeURIComponent(m)}:generateContent`;}
+function normalizeGeminiModelsUrl(baseUrl){let u=String(baseUrl||'https://generativelanguage.googleapis.com/v1beta').trim().replace(/\/+$/,'');u=u.replace(/\/models\/.*$/i,'');if(!/\/v\d/i.test(u))u=`${u}/v1beta`;return`${u}/models?pageSize=100`;}
+function normalizeClaudeEndpoint(baseUrl){let u=String(baseUrl||'https://api.anthropic.com').trim().replace(/\/+$/,'');if(/\/v\d+\/messages$/i.test(u))return u;if(/\/v\d+$/i.test(u))return`${u}/messages`;return`${u}/v1/messages`;}
+function normalizeClaudeModelsUrl(baseUrl){let u=String(baseUrl||'https://api.anthropic.com').trim().replace(/\/+$/,'');u=u.replace(/\/messages$/i,'');if(/\/v\d+$/i.test(u))return`${u}/models`;return`${u}/v1/models`;}
+function sortWikiFetchedModels(list,provider='openai'){const score=(m)=>{const s=`${m.id} ${m.label||''}`.toLowerCase();if(/deep-research|computer-use|antigravity|nano-banana|robotics|live|image|vision-only|aqa|tts|audio|learnlm|gemma|bisect|customtools/i.test(s)){return 5;}
+if(provider==='gemini'||/gemini/.test(s)){if(/gemini-2\.5-flash-lite(?!.*preview)/i.test(s))return 105;if(/gemini-2\.5-flash(?!.*preview|.*lite)/i.test(s))return 102;if(/gemini-2\.5-pro(?!.*preview)/i.test(s))return 98;if(/gemini-4/i.test(s))return 96;if(/gemini-3\.1|gemini-3/i.test(s))return 94;if(/gemini-2\.5/i.test(s))return 88;if(/flash/i.test(s))return 75;if(/pro/i.test(s))return 70;return 35;}
+if(/deepseek-chat/i.test(s))return 105;if(/deepseek-reasoner|deepseek-r1/i.test(s))return 100;if(/gpt-4o|gpt-5|claude-sonnet|claude-opus/i.test(s))return 90;return 50;};return[...list].sort((a,b)=>score(b)-score(a)||a.label.localeCompare(b.label));}
+async function fetchWikiAiModels(form){const prov=form?.provider||'openai';const key=String(form?.apiKey||'').trim();if(!key)throw new Error('请先填写 API Key 再拉取模型');if(prov==='gemini'){const url=normalizeGeminiModelsUrl(form.baseUrl||'https://generativelanguage.googleapis.com/v1beta');const{promise}=wikiCrossRequest({url,method:'GET',headers:{Accept:'application/json','x-goog-api-key':key},timeout:20000,});const res=await promise;
+let json=null;try{json=JSON.parse(res.text||'{}');}catch(_){}
+if(!res.ok){const msg=json?.error?.message||`HTTP ${res.status}`;throw new Error(humanizeWikiAiError(msg,res.status));}
+const rawModels=Array.isArray(json?.models)?json.models:[];const list=rawModels.filter((m)=>{const methods=Array.isArray(m?.supportedGenerationMethods)?m.supportedGenerationMethods:null;if(methods&&!methods.includes('generateContent'))return false;const id=String(m?.name||'').replace(/^models\//i,'');if(!id||/embedding|imagen|veo|aqa|tts|whisper|audio|robotics/i.test(id))return false;return true;}).map((m)=>{const id=String(m.name||'').replace(/^models\//i,
+'').trim();return{id,label:formatWikiModelDisplayName(id,m.displayName||'')};}).filter((x)=>x.id);return sortWikiFetchedModels(list,'gemini');}
+if(prov==='claude'){const url=normalizeClaudeModelsUrl(form.baseUrl||'https://api.anthropic.com');const{promise}=wikiCrossRequest({url,method:'GET',headers:{Accept:'application/json','x-api-key':key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true',},timeout:20000,});const res=await promise;let json=null;try{json=JSON.parse(res.text||'{}');}catch(_){}
+if(!res.ok){const msg=json?.error?.message||`HTTP ${res.status}`;throw new Error(humanizeWikiAiError(msg,res.status));}
+const arr=Array.isArray(json?.data)?json.data:[];const list=arr.map((m)=>{const id=String(m?.id||'').trim();return{id,label:formatWikiModelDisplayName(id,m?.display_name||'')};}).filter((x)=>x.id);return sortWikiFetchedModels(list,'claude');}
+const urls=normalizeOpenAiModelsUrls(form.baseUrl||'');if(!urls.length)throw new Error('请先填写接口地址（Base URL）');let lastErr=null;for(const url of urls){try{const{promise}=wikiCrossRequest({url,method:'GET',headers:{Accept:'application/json',Authorization:`Bearer ${key}`},timeout:20000,});const res=await promise;let json=null;try{json=JSON.parse(res.text||'{}');}catch(_){}
+if(!res.ok){const msg=json?.error?.message||json?.message||`HTTP ${res.status}`;lastErr=new Error(humanizeWikiAiError(msg,res.status));continue;}
+const rawArr=Array.isArray(json?.data)?json.data:(Array.isArray(json)?json:[]);const list=rawArr.map((m)=>{const id=typeof m==='string'?m.trim():String(m?.id||m?.name||'').trim();return{id,label:formatWikiModelDisplayName(id,m?.display_name||m?.displayName||'')};}).filter((x)=>x.id&&!/embedding|whisper|tts|dall-e|moderation/i.test(x.id));if(list.length)return sortWikiFetchedModels(list,'openai');}catch(err){lastErr=err;
+}}
+throw(lastErr||new Error('未能拉取到可用模型列表，可手动输入模型名称'));}
+function splitInlineThinkTags(rawText,existingThink=''){let text=String(rawText||'');const thinks=[];if(existingThink&&String(existingThink).trim()){thinks.push(String(existingThink).trim());}
+text=text.replace(/<(think|thinking)\b[^>]*>([\s\S]*?)<\/\1>/gi,(_,_tag,inner)=>{const t=String(inner||'').trim();if(t)thinks.push(t);return'';});const unclosed=text.match(/^\s*<(think|thinking)\b[^>]*>([\s\S]*)$/i);if(unclosed&&unclosed[2]&&!/<\/(?:think|thinking)>/i.test(unclosed[2])){thinks.push(unclosed[2].trim());text='';}
+return{text:text.trim(),thinking:thinks.join('\n\n').trim(),};}
+function callWikiAiApi(profile,messages,systemPrompt,options={}){if(!profile||!profile.apiKey){return{promise:Promise.reject(new Error('请先配置 API Key')),abort:()=>{}};}
+const prov=profile.provider||'openai';const model=String(profile.model||'').trim();if(!model){return{promise:Promise.reject(new Error('请先选择或填写模型名称')),abort:()=>{}};}
+const rawMaxTok=Number(options.maxTokens??wikiRuntime.aiMaxTokens??WIKI_DEFAULT_MAX_TOKENS);const maxTok=(Number.isFinite(rawMaxTok)&&rawMaxTok>0)?Math.round(rawMaxTok):0;let currentAbort=()=>{};const abort=()=>{try{currentAbort();}catch(_){}};const execOnce=(withExtraFeatures=true)=>{let url='';const headers={'Content-Type':'application/json',Accept:'application/json'};let bodyObj=null;if(prov==='gemini'){url=normalizeGeminiEndpoint(profile.baseUrl||'https://generativelanguage.googleapis.com/v1beta',
+model);headers['x-goog-api-key']=profile.apiKey;const contents=messages.map((m)=>({role:m.role==='assistant'?'model':'user',parts:[{text:String(m.text||'')}],}));const genCfg={temperature:0.7};if(maxTok>0)genCfg.maxOutputTokens=maxTok;if(withExtraFeatures&&/2\.5|3\.|4-|thinking/i.test(model)){genCfg.thinkingConfig={includeThoughts:true};}
+bodyObj={contents,generationConfig:genCfg};if(systemPrompt)bodyObj.systemInstruction={parts:[{text:systemPrompt}]};if(withExtraFeatures&&options.enableWebSearch){bodyObj.tools=[{google_search:{}}];}}else if(prov==='claude'){url=normalizeClaudeEndpoint(profile.baseUrl||'https://api.anthropic.com');headers['x-api-key']=profile.apiKey;headers['anthropic-version']='2023-06-01';headers['anthropic-dangerous-direct-browser-access']='true';
+bodyObj={model,max_tokens:maxTok>0?maxTok:WIKI_DEFAULT_MAX_TOKENS,messages:messages.map((m)=>({role:m.role==='assistant'?'assistant':'user',content:String(m.text||'')})),};if(systemPrompt)bodyObj.system=systemPrompt;}else{url=normalizeOpenAiEndpoint(profile.baseUrl||'');if(!url)return Promise.reject(new Error('请填写接口地址（Base URL）'));headers.Authorization=`Bearer ${profile.apiKey}`;const apiMsgs=[];if(systemPrompt)apiMsgs.push({role:'system',
+content:systemPrompt});for(const m of messages){apiMsgs.push({role:m.role==='assistant'?'assistant':'user',content:String(m.text||'')});}
+bodyObj={model,messages:apiMsgs,temperature:0.7,stream:false,};if(maxTok>0)bodyObj.max_tokens=maxTok;}
+const req=wikiCrossRequest({url,method:'POST',headers,body:bodyObj,timeout:90000});currentAbort=req.abort;return req.promise.then((res)=>{let json=null;try{json=res.text?JSON.parse(res.text):null;}catch(_){}
+if(!res.ok){const detail=json?.error?.message||json?.message||json?.error||res.text.slice(0,180)||`HTTP ${res.status}`;const err=new Error(humanizeWikiAiError(String(detail),res.status));err.status=res.status;err.rawDetail=String(detail);throw err;}
+let replyText='';let thinkingText='';if(prov==='gemini'){const parts=json?.candidates?.[0]?.content?.parts;if(Array.isArray(parts)){const ansParts=[];const thParts=[];for(const p of parts){if(!p||typeof p.text!=='string'||!p.text)continue;if(p.thought===true)thParts.push(p.text);else ansParts.push(p.text);}
+replyText=ansParts.join('\n').trim();thinkingText=thParts.join('\n').trim();}}else if(prov==='claude'){const blocks=json?.content;if(Array.isArray(blocks)){thinkingText=blocks.filter((b)=>b&&b.type==='thinking'&&b.thinking).map((b)=>b.thinking).join('\n').trim();replyText=blocks.filter((b)=>b&&b.type==='text'&&b.text).map((b)=>b.text).join('\n').trim();}}else{const choiceMsg=json?.choices?.[0]?.message;const rawReason=choiceMsg?.reasoning_content??choiceMsg?.reasoning??choiceMsg?.thinking??'';
+if(typeof rawReason==='string')thinkingText=rawReason.trim();if(typeof choiceMsg?.content==='string')replyText=choiceMsg.content.trim();else if(Array.isArray(choiceMsg?.content)){replyText=choiceMsg.content.map((c)=>c?.text||'').filter(Boolean).join('\n').trim();}}
+const split=splitInlineThinkTags(replyText,thinkingText);if(!split.text&&!split.thinking){throw new Error('接口已响应但未返回有效正文，请检查模型名称与接口类型是否匹配');}
+return{text:split.text||'（模型仅返回了思考内容，可展开上方思考过程查看）',thinking:split.thinking,};});};const promise=execOnce(true).catch((err)=>{if(prov==='gemini'&&err?.status===400&&/thinking|google_search|tool|unsupported/i.test(String(err.rawDetail||err.message||''))){return execOnce(false);}
+throw err;});return{promise,abort};}
+function cleanWikipediaExtract(raw){let s=String(raw||'').replace(/\r\n/g,'\n').trim();s=s.replace(/\n+(?:参考文献|参考资料|参考|参见|外部链接|外部连结|注释|脚注|延伸阅读|相关条目|来源|资料来源)\s*(?:\n[\s\S]*)?$/i,'');return s.replace(/\n{3,}/g,'\n\n').trim();}
+function stripWikiHtmlSnippet(html){return String(html||'').replace(/<[^>]+>/g,'').replace(/&quot;/g,'"').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&#0?39;/g,"'").trim();}
+async function fetchWikipediaArticleById(pageid){const pid=Number(pageid);if(!pid)return null;const key=`wp:${pid}`;if(wikiRuntime.wikiArticleCache.has(key))return wikiRuntime.wikiArticleCache.get(key);const url=`https://zh.wikipedia.org/w/api.php?action=query&prop=extracts|pageimages|info&inprop=url&explaintext=1&exchars=2400&exsectionformat=plain&pithumbsize=180&pageids=${pid}&variant=zh-cn&format=json&utf8=1&redirects=1&origin=*`;
+const{promise}=wikiCrossRequest({url,method:'GET',headers:{Accept:'application/json'},timeout:18000});const res=await promise;if(!res.ok)throw new Error(`维基百科接口返回异常（HTTP ${res.status}）`);const json=JSON.parse(res.text||'{}');const pages=json?.query?.pages||{};const pageObj=pages[String(pid)]||Object.values(pages)[0];if(!pageObj||pageObj.missing!=null)return null;const item={key,pageid:Number(pageObj.pageid||pid),title:String(pageObj.title||'').trim(),
+extract:cleanWikipediaExtract(pageObj.extract||''),fullurl:String(pageObj.fullurl||`https://zh.wikipedia.org/zh-cn/${encodeURIComponent(pageObj.title||'')}`),thumb:String(pageObj.thumbnail?.source||''),};wikiRuntime.wikiArticleCache.set(key,item);return item;}
+async function searchWikipediaZh(query){const q=String(query||'').trim();if(!q)return;wikiRuntime.wikiQuery=q;wikiRuntime.wikiLoading=true;wikiRuntime.wikiError='';wikiRuntime.wikiCandidates=[];renderWikiWindowBody();try{const url=`https://zh.wikipedia.org/w/api.php?action=query&list=search&srsearch=${encodeURIComponent(q)}&srlimit=6&uselang=zh-cn&variant=zh-cn&format=json&utf8=1&origin=*`;const{promise}=wikiCrossRequest({url,
+method:'GET',headers:{Accept:'application/json'},timeout:18000});const res=await promise;if(!res.ok)throw new Error(`维基百科暂时无法访问（HTTP ${res.status}）`);const json=JSON.parse(res.text||'{}');const rows=Array.isArray(json?.query?.search)?json.query.search:[];wikiRuntime.wikiCandidates=rows.map((r)=>({id:`wp:${Number(r.pageid||0)}`,pageid:Number(r.pageid||0),title:String(r.title||'').trim(),snippet:stripWikiHtmlSnippet(r.snippet||''),
+})).filter((r)=>r.pageid&&r.title);if(!wikiRuntime.wikiCandidates.length){wikiRuntime.wikiActiveKey='';wikiRuntime.wikiError=`中文维基百科未找到「${q}」相关词条，可点下方外跳百度百科或转去问 AI`;}else{const first=wikiRuntime.wikiCandidates[0];wikiRuntime.wikiActiveKey=first.id;await fetchWikipediaArticleById(first.pageid);}}catch(err){wikiRuntime.wikiActiveKey='';wikiRuntime.wikiError=humanizeWikiAiError(err,err?.status||0);}finally{wikiRuntime.wikiLoading=false;
+renderWikiWindowBody();}}
+async function selectWikiCandidate(candId){const cand=wikiRuntime.wikiCandidates.find((c)=>c.id===candId);if(!cand||wikiRuntime.wikiLoading)return;if(wikiRuntime.wikiArticleCache.has(cand.id)){wikiRuntime.wikiActiveKey=cand.id;renderWikiWindowBody();return;}
+if(cand.pageid){wikiRuntime.wikiActiveKey=cand.id;wikiRuntime.wikiLoading=true;wikiRuntime.wikiError='';renderWikiWindowBody();try{await fetchWikipediaArticleById(cand.pageid);}catch(err){wikiRuntime.wikiError=humanizeWikiAiError(err,err?.status||0);}finally{wikiRuntime.wikiLoading=false;renderWikiWindowBody();}}}
+function syncWikiCloudPos(){const fabEl=memRuntime.portalShadow?.querySelector('#rbh-mem-fab');const cloudEl=fabEl?.querySelector('[data-mem-wiki-cloud]');const errPosEl=fabEl?.querySelector('[data-mem-err-star-pos]');if(!fabEl||!cloudEl)return;if(cloudEl.hidden){fabEl.classList.remove('has-wiki-cloud-left');if(errPosEl)errPosEl.setAttribute('transform','');return;}
+const rect=fabEl.getBoundingClientRect();const vw=W.innerWidth||390;const onRight=rect.width>0?((rect.left+rect.width/2)>=vw/2):!fabEl.classList.contains('is-dock-left');if(rect.height>0&&rect.top<26){cloudEl.dataset.pos=onRight?'side-left':'side-right';}else{cloudEl.dataset.pos=onRight?'top-left':'top-right';}
+const isCloudLeft=cloudEl.dataset.pos==='top-left'||cloudEl.dataset.pos==='side-left';fabEl.classList.toggle('has-wiki-cloud-left',isCloudLeft);if(errPosEl){errPosEl.setAttribute('transform',isCloudLeft?'translate(19.6 0)':'');}}
+function syncWikiCloudUI(){const fabEl=memRuntime.portalShadow?.querySelector('#rbh-mem-fab');const cloudEl=fabEl?.querySelector('[data-mem-wiki-cloud]');if(!cloudEl)return;const showCloud=Boolean(getActiveChatContext()&&memZoneCfg.enabled&&wikiRuntime.minimized&&!wikiRuntime.open);cloudEl.hidden=!showCloud;cloudEl.classList.toggle('is-thinking',Boolean(wikiRuntime.aiSending));cloudEl.classList.toggle('has-reply',Boolean(wikiRuntime.aiUnreadReply&&!wikiRuntime.aiSending));
+cloudEl.title=wikiRuntime.aiSending?'百科×搜索（AI 正在后台生成中，点击展开）':(wikiRuntime.aiUnreadReply?'百科×搜索（AI 已回复，点击展开查看）':'点击展开「百科×搜索」');syncWikiCloudPos();}
+function hideWikiSearchWindowOnLeaveChat(){if(wikiRuntime.winEl)wikiRuntime.winEl.hidden=true;wikiRuntime.open=false;}
+function clampWikiWindowBounds(winEl){if(!winEl)return;const vw=W.innerWidth||390;const vh=W.innerHeight||720;const isMobile=vw<=640;const w=isMobile?Math.min(380,vw-18):Math.max(310,Math.min(680,wikiRuntime.winSize?.width||396));const h=isMobile?Math.min(Math.round(vh*0.76),540):Math.max(320,Math.min(vh-30,wikiRuntime.winSize?.height||540));winEl.style.width=`${Math.round(w)}px`;winEl.style.height=`${Math.round(h)}px`;
+const defL=Math.max(9,Math.round((vw-w)/2));const defT=Math.max(48,Math.round((vh-h)/2));const left=Math.max(8,Math.min(vw-w-8,Number.isFinite(wikiRuntime.winPos?.left)?wikiRuntime.winPos.left:defL));const top=Math.max(12,Math.min(vh-Math.min(h,120)-12,Number.isFinite(wikiRuntime.winPos?.top)?wikiRuntime.winPos.top:defT));winEl.style.left=`${Math.round(left)}px`;winEl.style.top=`${Math.round(top)}px`;}
+function readWikiWindowSelection(){const win=wikiRuntime.winEl;if(!win||win.hidden)return null;const bodyEl=win.querySelector('[data-wk-body]');if(!bodyEl)return null;const rootNode=win.getRootNode?.();let sel=null;try{if(rootNode&&typeof rootNode.getSelection==='function')sel=rootNode.getSelection();}catch(_){}
+if(!sel||!sel.toString()){try{sel=W.getSelection?.()||document.getSelection?.();}catch(_){}}
+if(!sel||sel.rangeCount===0||sel.isCollapsed)return null;const text=String(sel.toString()||'').trim();if(!text)return null;const anchorEl=sel.anchorNode?.nodeType===1?sel.anchorNode:sel.anchorNode?.parentElement;if(!anchorEl||!bodyEl.contains(anchorEl))return null;const msgWrap=anchorEl.closest?.('[data-wk-msg-id]');if(msgWrap){const mid=msgWrap.dataset.wkMsgId||'';const msgObj=wikiRuntime.aiMessages.find((m)=>m.id===mid);
+return{text,msgId:mid,title:msgObj?.promptTitle||text.slice(0,26),source:'ai',sourceUrl:'',};}
+const wikiWrap=anchorEl.closest?.('.rbh-wiki-extract');if(wikiWrap){const art=wikiRuntime.wikiActiveKey?wikiRuntime.wikiArticleCache.get(wikiRuntime.wikiActiveKey):null;return{text,msgId:'',title:art?.title||text.slice(0,26),source:'wikipedia',sourceUrl:art?.fullurl||'',};}
+return null;}
+function updateWikiSelectionFloatingBar(){const btn=wikiRuntime.winEl?.querySelector('[data-wk-sel-save]');if(!btn)return;if(!wikiRuntime.open||wikiRuntime.activeTab==='bookmarks'||wikiRuntime.bmSheet||wikiRuntime.aiPresetSheetOpen){wikiRuntime.selDraft=null;btn.hidden=true;return;}
+const sel=readWikiWindowSelection();if(sel&&sel.text){wikiRuntime.selDraft=sel;btn.hidden=false;}else{wikiRuntime.selDraft=null;btn.hidden=true;}}
+let wikiSelListenerBound=false;function bindWikiSelectionTracking(){if(wikiSelListenerBound)return;wikiSelListenerBound=true;document.addEventListener('selectionchange',()=>{if(!wikiRuntime.open)return;updateWikiSelectionFloatingBar();});}
+function ensureWikiWindowElement(){const _wkSh=ensureMemPortal();const portal=_wkSh.querySelector('#rbh-mem-root')||_wkSh;if(wikiRuntime.winEl&&wikiRuntime.winEl.isConnected)return wikiRuntime.winEl;const win=document.createElement('div');win.id='rbh-wiki-win';win.className='rbh-wiki-win';win.hidden=true;win.innerHTML=`
+      <div class="rbh-wiki-head" data-wk-drag>
+        <div class="rbh-wiki-title">
+          <span style="display:inline-flex;color:#6E97CA;">${ico('book')}</span>
+          <span>百科×搜索</span>
+        </div>
+        <div class="rbh-wiki-head-acts">
+          <button type="button" class="rbh-wiki-hbtn" data-wk-min title="最小化为小月亮旁的星雾云（保留当前内容）">—</button>
+          <button type="button" class="rbh-wiki-hbtn is-close" data-wk-close title="关闭窗口">×</button>
+        </div>
+      </div>
+      <div class="rbh-wiki-tabs" data-wk-tabs></div>
+      <div class="rbh-wiki-body" data-wk-body></div>
+      <button type="button" class="rbh-wiki-sel-bar" data-wk-sel-save hidden title="将当前划选的文字存入随身书签">⭐ 选中存书签</button>
+      <div class="rbh-wiki-sheet-host" data-wk-sheet-host></div>
+      <div class="rbh-wiki-resize" data-wk-resize title="拖动右下角调整大小"></div>
+    `;portal.appendChild(win);wikiRuntime.winEl=win;win.addEventListener('dragstart',(e)=>{e.preventDefault();});(function bindWikiAntiSwipe(wEl){let tsX=0,tsY=0,inDrag=false,allowNative=false;let prevHtmlOsx=null,prevBodyOsx=null;const lockOsx=()=>{try{if(prevHtmlOsx===null&&document.documentElement){prevHtmlOsx=document.documentElement.style.overscrollBehaviorX||'';document.documentElement.style.overscrollBehaviorX='none';
+}
+if(prevBodyOsx===null&&document.body){prevBodyOsx=document.body.style.overscrollBehaviorX||'';document.body.style.overscrollBehaviorX='none';}}catch(_){}};const unlockOsx=()=>{try{if(prevHtmlOsx!==null&&document.documentElement){document.documentElement.style.overscrollBehaviorX=prevHtmlOsx;prevHtmlOsx=null;}
+if(prevBodyOsx!==null&&document.body){document.body.style.overscrollBehaviorX=prevBodyOsx;prevBodyOsx=null;}}catch(_){}};const isHScroll=(node)=>{let cur=node;while(cur&&cur!==wEl){if(cur.scrollWidth&&cur.clientWidth&&cur.scrollWidth>cur.clientWidth+4){const ovx=W.getComputedStyle?W.getComputedStyle(cur).overflowX:'';if(ovx==='auto'||ovx==='scroll')return true;}
+cur=cur.parentElement;}
+return false;};wEl.addEventListener('pointerdown',(e)=>{const t=e.target;if(t&&t.closest&&((t.closest('[data-wk-drag]')&&!t.closest('button'))||t.closest('[data-wk-resize]'))){lockOsx();}},true);wEl.addEventListener('pointerup',unlockOsx,true);wEl.addEventListener('pointercancel',unlockOsx,true);wEl.addEventListener('touchstart',(e)=>{e.stopPropagation();const t=e.target;const touch=e.touches&&e.touches[0];tsX=touch?touch.clientX:0;
+tsY=touch?touch.clientY:0;inDrag=Boolean(t&&t.closest&&((t.closest('[data-wk-drag]')&&!t.closest('button'))||t.closest('[data-wk-resize]')));allowNative=Boolean(t&&t.closest&&(t.closest('input, textarea, select, [contenteditable="true"]')||isHScroll(t)));if(inDrag){lockOsx();if(e.cancelable)e.preventDefault();}},{passive:false});wEl.addEventListener('touchmove',(e)=>{e.stopPropagation();if(inDrag){if(e.cancelable)e.preventDefault();
+return;}
+if(allowNative)return;const touch=e.touches&&e.touches[0];if(!touch)return;const dx=Math.abs(touch.clientX-tsX);const dy=Math.abs(touch.clientY-tsY);if(dx>6&&dx>dy*1.05&&e.cancelable)e.preventDefault();},{passive:false});wEl.addEventListener('touchend',(e)=>{e.stopPropagation();inDrag=false;allowNative=false;unlockOsx();},{passive:true});wEl.addEventListener('touchcancel',(e)=>{e.stopPropagation();inDrag=false;allowNative=false;
+unlockOsx();},{passive:true});})(win);bindWikiSelectionTracking();const selSaveBtn=win.querySelector('[data-wk-sel-save]');selSaveBtn?.addEventListener('pointerdown',(e)=>{e.preventDefault();e.stopPropagation();});selSaveBtn?.addEventListener('click',(e)=>{e.stopPropagation();const draft=readWikiWindowSelection()||wikiRuntime.selDraft;if(!draft||!draft.text){selSaveBtn.hidden=true;return;}
+selSaveBtn.hidden=true;wikiRuntime.selDraft=null;openWikiBookmarkSheet({mode:'create',title:draft.title,category:'',content:draft.text,source:draft.source,sourceUrl:draft.sourceUrl,});});win.querySelector('[data-wk-body]')?.addEventListener('pointerup',()=>{setTimeout(updateWikiSelectionFloatingBar,30);});win.querySelector('[data-wk-min]')?.addEventListener('click',(e)=>{e.stopPropagation();minimizeWikiSearchWindow();
+});win.querySelector('[data-wk-close]')?.addEventListener('click',(e)=>{e.stopPropagation();closeWikiSearchWindow();});const headEl=win.querySelector('[data-wk-drag]');if(headEl){let dragging=false,sx=0,sy=0,initL=0,initT=0;headEl.addEventListener('pointerdown',(e)=>{if(e.target.closest('button'))return;e.preventDefault();dragging=true;sx=e.clientX;sy=e.clientY;const r=win.getBoundingClientRect();initL=r.left;initT=r.top;
+try{headEl.setPointerCapture(e.pointerId);}catch(_){}});headEl.addEventListener('pointermove',(e)=>{if(!dragging)return;e.preventDefault();const vw=W.innerWidth||390;const vh=W.innerHeight||720;const w=win.offsetWidth||360;const nl=Math.max(8,Math.min(vw-w-8,initL+(e.clientX-sx)));const nt=Math.max(10,Math.min(vh-70,initT+(e.clientY-sy)));win.style.left=`${Math.round(nl)}px`;win.style.top=`${Math.round(nt)}px`;});const endDrag=(e)=>{if(!dragging)return;
+dragging=false;try{headEl.releasePointerCapture(e.pointerId);}catch(_){}
+const r=win.getBoundingClientRect();wikiRuntime.winPos={left:Math.round(r.left),top:Math.round(r.top)};saveWikiPrefsLocal();};headEl.addEventListener('pointerup',endDrag);headEl.addEventListener('pointercancel',endDrag);}
+const resEl=win.querySelector('[data-wk-resize]');if(resEl){let resizing=false,sx=0,sy=0,initW=0,initH=0;resEl.addEventListener('pointerdown',(e)=>{e.preventDefault();e.stopPropagation();resizing=true;sx=e.clientX;sy=e.clientY;initW=win.offsetWidth||396;initH=win.offsetHeight||540;try{resEl.setPointerCapture(e.pointerId);}catch(_){}});resEl.addEventListener('pointermove',(e)=>{if(!resizing)return;e.preventDefault();const vw=W.innerWidth||1200;
+const vh=W.innerHeight||800;const r=win.getBoundingClientRect();const nw=Math.max(310,Math.min(Math.min(680,vw-r.left-8),initW+(e.clientX-sx)));const nh=Math.max(320,Math.min(vh-r.top-12,initH+(e.clientY-sy)));win.style.width=`${Math.round(nw)}px`;win.style.height=`${Math.round(nh)}px`;});const endRes=(e)=>{if(!resizing)return;resizing=false;try{resEl.releasePointerCapture(e.pointerId);}catch(_){}
+wikiRuntime.winSize={width:Math.round(win.offsetWidth),height:Math.round(win.offsetHeight)};saveWikiPrefsLocal();};resEl.addEventListener('pointerup',endRes);resEl.addEventListener('pointercancel',endRes);}
+return win;}
+function openWikiSearchWindow(initialTab=''){const win=ensureWikiWindowElement();if(initialTab&&['ai','wiki','bookmarks'].includes(initialTab)){wikiRuntime.activeTab=initialTab;}
+wikiRuntime.open=true;wikiRuntime.minimized=false;wikiRuntime.aiUnreadReply=false;wikiRuntime.aiChatModelMenuOpen=false;wikiRuntime.aiScrollToBottomOnce=true;win.hidden=false;clampWikiWindowBounds(win);syncWikiCloudUI();renderWikiWindowAll();}
+function minimizeWikiSearchWindow(){if(wikiRuntime.winEl)wikiRuntime.winEl.hidden=true;wikiRuntime.open=false;wikiRuntime.minimized=true;wikiRuntime.aiChatModelMenuOpen=false;wikiRuntime.selDraft=null;syncWikiCloudUI();showPortalToast('已收成小月亮旁的星雾云，轻点可继续查看',1800,false);}
+function closeWikiSearchWindow(){if(wikiRuntime.winEl)wikiRuntime.winEl.hidden=true;wikiRuntime.open=false;wikiRuntime.minimized=false;wikiRuntime.aiUnreadReply=false;wikiRuntime.aiChatModelMenuOpen=false;wikiRuntime.bmSheet=null;wikiRuntime.aiPresetSheetOpen=false;wikiRuntime.selDraft=null;syncWikiCloudUI();}
+function getWikiBookmarkCategories(){const set=new Set();for(const bm of state.wikiBookmarks||[]){const cat=String(bm?.category||'').trim();if(cat)set.add(cat);}
+return[...set];}
+function openWikiBookmarkSheet(opts={}){wikiRuntime.aiPresetSheetOpen=false;wikiRuntime.bmSheet={mode:opts.mode==='edit'?'edit':'create',id:opts.id||'',title:String(opts.title||'').trim(),category:String(opts.category||'').trim(),content:String(opts.content||'').trim(),source:String(opts.source||'manual'),sourceUrl:String(opts.sourceUrl||''),};renderWikiOverlaySheet();updateWikiSelectionFloatingBar();}
+function openWikiAiPresetSheet(){wikiRuntime.bmSheet=null;wikiRuntime.aiChatModelMenuOpen=false;wikiRuntime.aiPresetSheetOpen=true;renderWikiOverlaySheet();updateWikiSelectionFloatingBar();}
+function stopWikiThinkTimer(){if(wikiRuntime.aiThinkTimer){clearInterval(wikiRuntime.aiThinkTimer);wikiRuntime.aiThinkTimer=0;}}
+async function runWikiAiRequestWithHistory(historyMsgs,promptTitle,regenMsgId=''){const prof=getActiveWikiAiProfile();if(!isWikiAiProfileReady(prof)){wikiRuntime.aiConfigOpen=true;showPortalToast('请先完成 API Key 与模型配置',2200,false);renderWikiWindowBody();return;}
+wikiRuntime.aiSending=true;wikiRuntime.aiRegenTargetId=String(regenMsgId||'');wikiRuntime.aiEditingMsgId='';wikiRuntime.aiEditingDraft='';wikiRuntime.aiSendStartedAt=Date.now();wikiRuntime.aiScrollToBottomOnce=true;syncWikiCloudUI();renderWikiWindowAll();stopWikiThinkTimer();wikiRuntime.aiThinkTimer=setInterval(()=>{if(!wikiRuntime.aiSending){stopWikiThinkTimer();return;}
+const secEl=wikiRuntime.winEl?.querySelector('[data-wk-think-sec]');if(secEl){const s=Math.max(1,Math.floor((Date.now()-wikiRuntime.aiSendStartedAt)/1000));secEl.textContent=`${s}s`;}},1000);const preset=getWikiAiPresetConfig();const req=callWikiAiApi(prof,historyMsgs.slice(-12),preset.systemPrompt.trim(),{enableWebSearch:Boolean(prof.provider==='gemini'&&wikiRuntime.geminiSearchEnabled),maxTokens:preset.maxTokens,});
+wikiRuntime.aiAbortFn=req.abort;try{const resObj=await req.promise;const elapsedSec=Math.max(1,Math.round((Date.now()-wikiRuntime.aiSendStartedAt)/1000));const newBranch={text:resObj.text,thinking:resObj.thinking||'',thinkSec:resObj.thinking?elapsedSec:0,isErr:false,rawDetail:'',ts:Date.now(),};const targetMsg=regenMsgId?wikiRuntime.aiMessages.find((m)=>m.id===regenMsgId):null;if(targetMsg&&targetMsg.role==='assistant'){const brs=ensureWikiMsgBranches(targetMsg);
+if(brs.length===1&&brs[0].isErr){targetMsg.branches=[newBranch];targetMsg.branchIdx=0;}else{brs.push(newBranch);if(brs.length>WIKI_AI_BRANCHES_MAX){brs.splice(0,brs.length-WIKI_AI_BRANCHES_MAX);}
+targetMsg.branchIdx=brs.length-1;}
+targetMsg.promptTitle=String(promptTitle||targetMsg.promptTitle||'').slice(0,36);syncWikiMsgFromActiveBranch(targetMsg);}else{wikiRuntime.aiMessages.push({id:makeWikiUid('wm'),role:'assistant',text:newBranch.text,thinking:newBranch.thinking,thinkSec:newBranch.thinkSec,promptTitle:String(promptTitle||'').slice(0,36),isErr:false,rawDetail:'',ts:Date.now(),});}
+void saveWikiAiMessagesNow();if(!wikiRuntime.open&&wikiRuntime.minimized){wikiRuntime.aiUnreadReply=true;}}catch(err){const reason=humanizeWikiAiError(err,err?.status||0);const rawDet=String(err?.rawDetail||'').trim();const targetMsg=regenMsgId?wikiRuntime.aiMessages.find((m)=>m.id===regenMsgId):null;if(targetMsg&&targetMsg.role==='assistant'){const brs=ensureWikiMsgBranches(targetMsg);const hasValidBranch=brs.some((b)=>!b.isErr);
+if(hasValidBranch){showPortalToast(`重说未完成：${reason}`,2400,false);}else{brs[0]={text:reason,thinking:'',thinkSec:0,isErr:true,rawDetail:rawDet&&rawDet!==reason?rawDet.slice(0,160):'',ts:Date.now()};targetMsg.branchIdx=0;syncWikiMsgFromActiveBranch(targetMsg);}}else{wikiRuntime.aiMessages.push({id:makeWikiUid('wm'),role:'assistant',text:reason,rawDetail:rawDet&&rawDet!==reason?rawDet.slice(0,160):'',promptTitle:String(promptTitle||'').slice(0,
+36),isErr:true,ts:Date.now(),});}}finally{stopWikiThinkTimer();wikiRuntime.aiSending=false;wikiRuntime.aiRegenTargetId='';wikiRuntime.aiAbortFn=null;wikiRuntime.aiScrollToBottomOnce=true;syncWikiCloudUI();if(wikiRuntime.open)renderWikiWindowAll();}}
+async function sendWikiAiQuestion(promptOverride=null){if(wikiRuntime.aiSending)return;const text=String(promptOverride!=null?promptOverride:wikiRuntime.aiInputDraft).trim();if(!text)return;const prof=getActiveWikiAiProfile();if(!isWikiAiProfileReady(prof)){wikiRuntime.aiConfigOpen=true;showPortalToast('请先完成 API Key 与模型配置',2200,false);renderWikiWindowBody();return;}
+wikiRuntime.aiInputDraft='';wikiRuntime.aiConfigOpen=false;wikiRuntime.aiChatModelMenuOpen=false;wikiRuntime.aiEditingMsgId='';const userMsg={id:makeWikiUid('wm'),role:'user',text,isErr:false,ts:Date.now()};wikiRuntime.aiMessages.push(userMsg);void saveWikiAiMessagesNow();const history=wikiRuntime.aiMessages.filter((m)=>!m.isErr&&!m.error&&(m.role==='user'||m.role==='assistant'));await runWikiAiRequestWithHistory(history,
+text,'');}
+async function regenerateWikiAiMessage(aiMsgId){if(wikiRuntime.aiSending)return;const msgs=wikiRuntime.aiMessages||[];const idx=msgs.findIndex((m)=>m.id===aiMsgId);if(idx<0||idx!==msgs.length-1||msgs[idx].role!=='assistant')return;let userIdx=-1;for(let j=idx-1;j>=0;j--){if(msgs[j].role==='user'){userIdx=j;break;}}
+if(userIdx<0){showPortalToast('找不到对应的原问题，无法重说',1800,false);return;}
+const userText=msgs[userIdx].text;const contextMsgs=msgs.slice(0,userIdx+1).filter((m)=>!m.isErr&&!m.error&&(m.role==='user'||m.role==='assistant'));await runWikiAiRequestWithHistory(contextMsgs,userText,aiMsgId);}
+function switchWikiAiBranch(aiMsgId,delta){if(wikiRuntime.aiSending)return;const msg=(wikiRuntime.aiMessages||[]).find((m)=>m.id===aiMsgId);if(!msg||!Array.isArray(msg.branches)||msg.branches.length<2)return;const nextIdx=Math.max(0,Math.min(msg.branches.length-1,(Number(msg.branchIdx)||0)+delta));if(nextIdx===(Number(msg.branchIdx)||0))return;msg.branchIdx=nextIdx;syncWikiMsgFromActiveBranch(msg);if(wikiRuntime.aiEditingMsgId===msg.id){wikiRuntime.aiEditingDraft=msg.text;
+}
+void saveWikiAiMessagesNow();renderWikiWindowBody();}
+async function saveWikiAiEditedMessage(msgId,newText,resendAfter=false){const clean=String(newText||'').trim();if(!clean){showPortalToast('内容不能为空',1500,false);return;}
+const msgs=wikiRuntime.aiMessages||[];const idx=msgs.findIndex((m)=>m.id===msgId);if(idx<0)return;const msg=msgs[idx];msg.text=clean;if(msg.role==='assistant'&&Array.isArray(msg.branches)&&msg.branches.length){const bi=Math.max(0,Math.min(msg.branches.length-1,Number(msg.branchIdx)||0));msg.branches[bi].text=clean;syncWikiMsgFromActiveBranch(msg);}
+wikiRuntime.aiEditingMsgId='';wikiRuntime.aiEditingDraft='';await saveWikiAiMessagesNow();if(resendAfter&&msg.role==='user'){const nextMsg=msgs[idx+1];const isTailUser=idx===msgs.length-1;const hasTailAi=nextMsg&&nextMsg.role==='assistant'&&idx+1===msgs.length-1;if(hasTailAi){const contextMsgs=msgs.slice(0,idx+1).filter((m)=>!m.isErr&&!m.error);await runWikiAiRequestWithHistory(contextMsgs,clean,nextMsg.id);return;}
+if(isTailUser){const contextMsgs=msgs.slice(0,idx+1).filter((m)=>!m.isErr&&!m.error);await runWikiAiRequestWithHistory(contextMsgs,clean,'');return;}}
+showPortalToast('已保存修改',1400,false);renderWikiWindowBody();}
+async function deleteWikiAiMessagePair(msgId){if(wikiRuntime.aiSending)return;const idx=wikiRuntime.aiMessages.findIndex((m)=>m.id===msgId);if(idx<0)return;const target=wikiRuntime.aiMessages[idx];if(target.role==='assistant'){const prev=idx>0?wikiRuntime.aiMessages[idx-1]:null;if(prev&&prev.role==='user'){wikiRuntime.aiMessages.splice(idx-1,2);}else{wikiRuntime.aiMessages.splice(idx,1);}}else{const next=idx+1<wikiRuntime.aiMessages.length?wikiRuntime.aiMessages[idx+1]:null;
+if(next&&next.role==='assistant'){wikiRuntime.aiMessages.splice(idx,2);}else{wikiRuntime.aiMessages.splice(idx,1);}}
+await saveWikiAiMessagesNow();showPortalToast('已删除该组对话',1400,false);renderWikiWindowBody();}
+function renderWikiOverlaySheet(){const hostEl=wikiRuntime.winEl?.querySelector('[data-wk-sheet-host]');if(!hostEl)return;if(wikiRuntime.aiPresetSheetOpen){const cfg=getWikiAiPresetConfig();const quickToks=[2048,4096,8192,16384];hostEl.innerHTML=`
+        <div class="rbh-wiki-sheet-mask" data-wk-sheet-mask>
+          <div class="rbh-wiki-sheet">
+            <div style="display:flex;align-items:center;justify-content:space-between;">
+              <span style="font-size:12.5px;font-weight:800;color:#2E4B72;">AI 预设与输出设置</span>
+              <button type="button" class="rbh-wiki-hbtn is-close" data-wk-preset-close>×</button>
+            </div>
+            <div class="rbh-wiki-field">
+              <span class="rbh-wiki-lbl">系统提示词 (System Prompt · 留空则不附带)</span>
+              <textarea class="rbh-wiki-ta" data-wk-pr-sys rows="5" style="max-height:160px;resize:vertical;" placeholder="留空表示按模型原始默认风格回答...">${escHtml(cfg.systemPrompt)}</textarea>
+            </div>
+            <div class="rbh-wiki-field">
+              <span class="rbh-wiki-lbl">最大输出 Tokens（填 0 或留空表示不限制）</span>
+              <input type="number" min="0" max="128000" step="256" class="rbh-wiki-inp" data-wk-pr-tok placeholder="默认 8192" value="${cfg.maxTokens>0?cfg.maxTokens:''}" style="padding:5.5px 9px;font-size:11.5px;">
+              <div class="rbh-wiki-chips" style="margin-top:3px;">
+                ${quickToks.map((t)=>`<button type="button" class="rbh-wiki-chip ${cfg.maxTokens===t?'is-active':''}" data-wk-pr-picktok="${t}">${t}</button>`).join('')}
+                <button type="button" class="rbh-wiki-chip ${cfg.maxTokens===0?'is-active':''}" data-wk-pr-picktok="0">不限制</button>
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:3px;">
+              <button type="button" class="rbh-wiki-btn" data-wk-pr-reset>恢复默认</button>
+              <div style="display:inline-flex;gap:6px;">
+                <button type="button" class="rbh-wiki-btn" data-wk-preset-close>取消</button>
+                <button type="button" class="rbh-wiki-btn primary" data-wk-pr-save>保存预设</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;const mask=hostEl.querySelector('[data-wk-sheet-mask]');mask?.addEventListener('click',(e)=>{if(e.target===mask){wikiRuntime.aiPresetSheetOpen=false;renderWikiOverlaySheet();}});hostEl.querySelectorAll('[data-wk-preset-close]').forEach((b)=>{b.onclick=()=>{wikiRuntime.aiPresetSheetOpen=false;renderWikiOverlaySheet();};});hostEl.querySelectorAll('[data-wk-pr-picktok]').forEach((b)=>{b.onclick=()=>{const val=Number(b.dataset.wkPrPicktok||0);
+const inp=hostEl.querySelector('[data-wk-pr-tok]');if(inp)inp.value=val>0?String(val):'';hostEl.querySelectorAll('[data-wk-pr-picktok]').forEach((x)=>x.classList.toggle('is-active',x===b));};});hostEl.querySelector('[data-wk-pr-reset]')?.addEventListener('click',()=>{const sEl=hostEl.querySelector('[data-wk-pr-sys]');const tEl=hostEl.querySelector('[data-wk-pr-tok]');if(sEl)sEl.value=WIKI_GENERAL_SYSTEM_PROMPT;if(tEl)tEl.value=String(WIKI_DEFAULT_MAX_TOKENS);
+hostEl.querySelectorAll('[data-wk-pr-picktok]').forEach((x)=>x.classList.toggle('is-active',Number(x.dataset.wkPrPicktok)===WIKI_DEFAULT_MAX_TOKENS));showPortalToast('已填回默认预设与 8192 Tokens',1500,false);});hostEl.querySelector('[data-wk-pr-save]')?.addEventListener('click',async()=>{const sysVal=String(hostEl.querySelector('[data-wk-pr-sys]')?.value||'').trim();const rawTokStr=String(hostEl.querySelector('[data-wk-pr-tok]')?.value||'').trim();
+const parsedTok=rawTokStr===''?0:Math.max(0,Math.min(128000,Math.round(Number(rawTokStr)||0)));wikiRuntime.aiSystemPrompt=sysVal;wikiRuntime.aiMaxTokens=parsedTok;wikiRuntime.aiPresetSheetOpen=false;await saveWikiAiPresetNow();showPortalToast(`预设已保存（上限：${parsedTok>0?parsedTok:'不限制'}）`,1700,false);renderWikiOverlaySheet();});return;}
+const sh=wikiRuntime.bmSheet;if(!sh){hostEl.innerHTML='';return;}
+const cats=getWikiBookmarkCategories();hostEl.innerHTML=`
+      <div class="rbh-wiki-sheet-mask" data-wk-sheet-mask>
+        <div class="rbh-wiki-sheet">
+          <div style="display:flex;align-items:center;justify-content:space-between;">
+            <span style="font-size:12.5px;font-weight:800;color:#2E4B72;">${sh.mode==='edit'?'编辑书签':'存为随身书签'}</span>
+            <button type="button" class="rbh-wiki-hbtn is-close" data-wk-sheet-close>×</button>
+          </div>
+          <div class="rbh-wiki-field">
+            <span class="rbh-wiki-lbl">书签标题</span>
+            <input type="text" class="rbh-wiki-inp" data-wk-sh-title placeholder="输入书签标题..." value="${escHtml(sh.title)}">
+          </div>
+          <div class="rbh-wiki-field">
+            <span class="rbh-wiki-lbl">自定义分组（选填）</span>
+            <input type="text" class="rbh-wiki-inp" data-wk-sh-cat placeholder="可留空，或输入任意分组名" value="${escHtml(sh.category)}" style="padding:5px 9px;font-size:11.5px;">
+            ${cats.length?`
+              <div class="rbh-wiki-chips" style="margin-top:2px;">
+                ${cats.map((c)=>`<button type="button" class="rbh-wiki-chip ${sh.category===c?'is-active':''}" data-wk-sh-pickcat="${escHtml(c)}">${escHtml(c)}</button>`).join('')}
+              </div>
+            `:''}
+          </div>
+          <div class="rbh-wiki-field">
+            <span class="rbh-wiki-lbl">书签正文（可自由删改精简）</span>
+            <textarea class="rbh-wiki-ta" data-wk-sh-content rows="6" style="max-height:190px;resize:vertical;" placeholder="输入或删改书签正文...">${escHtml(sh.content)}</textarea>
+          </div>
+          <div style="display:flex;justify-content:flex-end;gap:6px;margin-top:2px;">
+            <button type="button" class="rbh-wiki-btn" data-wk-sheet-close>取消</button>
+            <button type="button" class="rbh-wiki-btn primary" data-wk-sh-save>保存书签</button>
+          </div>
+        </div>
+      </div>
+    `;const shMask=hostEl.querySelector('[data-wk-sheet-mask]');shMask?.addEventListener('click',(e)=>{if(e.target===shMask){wikiRuntime.bmSheet=null;renderWikiOverlaySheet();}});hostEl.querySelectorAll('[data-wk-sheet-close]').forEach((b)=>{b.onclick=()=>{wikiRuntime.bmSheet=null;renderWikiOverlaySheet();};});hostEl.querySelectorAll('[data-wk-sh-pickcat]').forEach((b)=>{b.onclick=()=>{const cInp=hostEl.querySelector('[data-wk-sh-cat]');
+const val=b.dataset.wkShPickcat||'';if(cInp)cInp.value=cInp.value===val?'':val;hostEl.querySelectorAll('[data-wk-sh-pickcat]').forEach((x)=>x.classList.toggle('is-active',cInp&&cInp.value===x.dataset.wkShPickcat));};});hostEl.querySelector('[data-wk-sh-save]')?.addEventListener('click',async()=>{const title=String(hostEl.querySelector('[data-wk-sh-title]')?.value||'').trim();const category=String(hostEl.querySelector('[data-wk-sh-cat]')?.value||'').trim();
+const content=String(hostEl.querySelector('[data-wk-sh-content]')?.value||'').trim();if(!title&&!content){showPortalToast('标题和正文不能同时为空',1800,false);return;}
+const now=Date.now();if(sh.mode==='edit'&&sh.id){const hit=(state.wikiBookmarks||[]).find((x)=>x.id===sh.id);if(hit){hit.title=title||content.slice(0,22);hit.category=category;hit.content=content;hit.updatedAt=now;}}else{const item=normalizeWikiBookmarkItem({id:makeWikiUid('wbm'),title:title||content.slice(0,22),category,content,source:sh.source,sourceUrl:sh.sourceUrl,pinned:false,createdAt:now,updatedAt:now,});if(item){state.wikiBookmarks.unshift(item);
+wikiRuntime.bmExpandedIds.add(item.id);}}
+wikiRuntime.bmSheet=null;await saveWikiBookmarksNow();showPortalToast('书签已保存（已纳入备份与同步）',1800,false);renderWikiOverlaySheet();renderWikiWindowAll();});}
+function renderWikiWindowAll(){if(!wikiRuntime.winEl)return;const tabsEl=wikiRuntime.winEl.querySelector('[data-wk-tabs]');if(tabsEl){const bmN=(state.wikiBookmarks||[]).length;tabsEl.innerHTML=`
+        <button type="button" class="rbh-wiki-tab ${wikiRuntime.activeTab==='ai'?'is-active':''}" data-wk-tab="ai">问 AI${wikiRuntime.aiSending?' · …':''}</button>
+        <button type="button" class="rbh-wiki-tab ${wikiRuntime.activeTab==='wiki'?'is-active':''}" data-wk-tab="wiki">查百科</button>
+        <button type="button" class="rbh-wiki-tab ${wikiRuntime.activeTab==='bookmarks'?'is-active':''}" data-wk-tab="bookmarks">我的书签 (${bmN})</button>
+      `;tabsEl.querySelectorAll('[data-wk-tab]').forEach((b)=>{b.onclick=()=>{wikiRuntime.activeTab=b.dataset.wkTab||'ai';wikiRuntime.aiChatModelMenuOpen=false;wikiRuntime.bmSheet=null;wikiRuntime.aiPresetSheetOpen=false;wikiRuntime.selDraft=null;renderWikiOverlaySheet();renderWikiWindowAll();};});}
+renderWikiWindowBody();renderWikiOverlaySheet();updateWikiSelectionFloatingBar();}
+function renderWikiWindowBody(){const bodyEl=wikiRuntime.winEl?.querySelector('[data-wk-body]');if(!bodyEl)return;let html='';if(wikiRuntime.activeTab==='wiki'){const activeArt=wikiRuntime.wikiActiveKey?wikiRuntime.wikiArticleCache.get(wikiRuntime.wikiActiveKey):null;const candHtml=wikiRuntime.wikiCandidates.length>1?`<div class="rbh-wiki-chips">${wikiRuntime.wikiCandidates.map((c)=>`
+            <button type="button" class="rbh-wiki-chip ${c.id===wikiRuntime.wikiActiveKey?'is-active':''}" data-wk-cand="${escHtml(c.id)}" title="${escHtml(c.title)}">${escHtml(c.title)}</button>
+          `).join('')}</div>`:'';const qTerm=String(wikiRuntime.wikiQuery||activeArt?.title||'').trim();const qEnc=encodeURIComponent(qTerm);const baiduUrl=qEnc?`https://baike.baidu.com/item/${qEnc}`:'https://baike.baidu.com/';const wikiUrl=activeArt?.fullurl||(qEnc?`https://zh.wikipedia.org/zh-cn/${qEnc}`:'https://zh.wikipedia.org/');const zdicUrl=qEnc?`https://www.zdic.net/hans/${qEnc}`:'https://www.zdic.net/';let resultHtml='';
+if(wikiRuntime.wikiLoading){resultHtml=`<div class="rbh-wiki-card" style="text-align:center;padding:24px 12px;color:#5D7CA3;font-size:12px;">正在查询中文维基百科...</div>`;}else if(wikiRuntime.wikiError){resultHtml=`
+          <div class="rbh-wiki-card" style="background:#FFF6F7;border-color:rgba(232,168,180,0.85);">
+            <div style="font-size:11.5px;color:#B44155;line-height:1.55;">${escHtml(wikiRuntime.wikiError)}</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <a class="rbh-wiki-btn" href="${escHtml(baiduUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">去百度百科查看 ↗</a>
+              <button type="button" class="rbh-wiki-btn primary" data-wk-ask-ai-term="1">转去「问 AI」查</button>
+            </div>
+          </div>
+        `;}else if(activeArt){resultHtml=`
+          <div class="rbh-wiki-card">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <div style="font-size:13.5px;font-weight:850;color:#26456D;">${escHtml(activeArt.title)}</div>
+              <span style="font-size:10px;color:#6E85A1;background:#EDF4FC;border-radius:999px;padding:1.5px 7px;">中文维基</span>
+            </div>
+            <div class="rbh-wiki-extract">${activeArt.thumb?`<img class="rbh-wiki-thumb" src="${escHtml(activeArt.thumb)}" alt="">`:''}${escHtml(activeArt.extract||'该词条暂无文字摘要，可点下方外跳查看或转去问 AI。')}</div>
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-top:5px;border-top:1px dashed rgba(190,210,234,0.65);">
+              <button type="button" class="rbh-wiki-btn primary" data-wk-save-wiki="1">⭐ 存为书签</button>
+              <button type="button" class="rbh-wiki-btn" data-wk-ask-ai-wiki="1">✨ 转去问 AI</button>
+              <button type="button" class="rbh-wiki-btn" data-wk-copy-wiki="1">复制</button>
+            </div>
+          </div>
+        `;}
+const fallbackLinksHtml=`
+        <div style="margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;font-size:10.5px;color:#7387A0;padding:6px 2px 2px;border-top:1px solid rgba(192,212,236,0.45);">
+          <span>外跳查看：</span>
+          <div style="display:inline-flex;gap:10px;flex-wrap:wrap;">
+            <a data-wk-ext="baidu" href="${escHtml(baiduUrl)}" target="_blank" rel="noopener" style="color:#4C78AE;text-decoration:none;font-weight:750;">百度百科 ↗</a>
+            <a data-wk-ext="wiki" href="${escHtml(wikiUrl)}" target="_blank" rel="noopener" style="color:#4C78AE;text-decoration:none;font-weight:750;">维基百科 ↗</a>
+            <a data-wk-ext="zdic" href="${escHtml(zdicUrl)}" target="_blank" rel="noopener" style="color:#4C78AE;text-decoration:none;font-weight:750;">汉典 ↗</a>
+          </div>
+        </div>
+      `;html=`
+        <div class="rbh-wiki-search-row">
+          <input type="search" class="rbh-wiki-inp" data-wk-wiki-inp placeholder="接入中文维基，输入词条搜索..." value="${escHtml(wikiRuntime.wikiQuery)}">
+          <button type="button" class="rbh-wiki-btn primary" data-wk-wiki-go ${wikiRuntime.wikiLoading?'disabled':''}>${wikiRuntime.wikiLoading?'查询中':'搜索'}</button>
+        </div>
+        ${candHtml}
+        ${resultHtml}
+        ${fallbackLinksHtml}
+      `;}else if(wikiRuntime.activeTab==='ai'){const prof=getActiveWikiAiProfile();const ready=isWikiAiProfileReady(prof);const showCfg=!ready||wikiRuntime.aiConfigOpen;if(showCfg){const editProf=(wikiRuntime.aiEditingId&&wikiRuntime.aiProfiles.find((p)=>p.id===wikiRuntime.aiEditingId))||prof||{id:'',name:'Gemini',provider:'gemini',baseUrl:'https://generativelanguage.googleapis.com/v1beta',apiKey:'',model:'',modelLabel:'',
+cachedModels:[]};const poolModels=wikiRuntime.aiFetchedModels.length?wikiRuntime.aiFetchedModels:(Array.isArray(editProf.cachedModels)?editProf.cachedModels:[]);const mFilter=String(wikiRuntime.aiModelFilter||'').trim().toLowerCase();const visibleModels=mFilter?poolModels.filter((m)=>`${m.label||''} ${m.id}`.toLowerCase().includes(mFilter)):poolModels;const curModelDisp=editProf.model?formatWikiModelDisplayName(editProf.model,
+editProf.modelLabel):'';html=`
+          <div class="rbh-wiki-card" style="background:rgba(248,251,255,0.96);gap:8px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;">
+              <span style="font-size:12.5px;font-weight:800;color:#2E4B72;">AI 接口配置</span>
+              ${ready?`<button type="button" class="rbh-wiki-btn" data-wk-cfg-cancel style="padding:3px 9px;font-size:10.5px;">返回对话</button>`:''}
+            </div>
+            ${wikiRuntime.aiProfiles.length?`
+              <div class="rbh-wiki-chips">
+                ${wikiRuntime.aiProfiles.map((p)=>`
+                  <button type="button" class="rbh-wiki-chip ${p.id===editProf.id?'is-active':''}" data-wk-ai-pick="${escHtml(p.id)}">${escHtml(p.name)}</button>
+                `).join('')}
+                <button type="button" class="rbh-wiki-chip" data-wk-ai-new="1">+ 新建</button>
+              </div>
+            `:''}
+            <div style="display:flex;align-items:center;gap:5px;flex-wrap:wrap;">
+              <span style="font-size:10.5px;color:#667D9A;font-weight:700;">快捷预设：</span>
+              ${WIKI_AI_PRESETS.map((pr)=>`<button type="button" class="rbh-wiki-chip" data-wk-ai-preset="${pr.id}">${escHtml(pr.label)}</button>`).join('')}
+            </div>
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;">
+              <div class="rbh-wiki-field">
+                <span class="rbh-wiki-lbl">配置名称</span>
+                <input type="text" class="rbh-wiki-inp" data-wk-cfg-name placeholder="如：Gemini / DeepSeek" value="${escHtml(editProf.name||'')}" style="padding:5.5px 8px;font-size:11.5px;">
+              </div>
+              <div class="rbh-wiki-field">
+                <span class="rbh-wiki-lbl">接口协议</span>
+                <select class="rbh-wiki-inp" data-wk-cfg-prov style="padding:5.5px 6px;font-size:11.5px;">
+                  <option value="gemini" ${editProf.provider==='gemini'?'selected':''}>Gemini 原生</option>
+                  <option value="openai" ${editProf.provider==='openai'?'selected':''}>OpenAI / DeepSeek 兼容</option>
+                  <option value="claude" ${editProf.provider==='claude'?'selected':''}>Claude 兼容</option>
+                </select>
+              </div>
+            </div>
+            <div class="rbh-wiki-field">
+              <span class="rbh-wiki-lbl">接口地址 (Base URL)</span>
+              <input type="text" class="rbh-wiki-inp" data-wk-cfg-url placeholder="点上方快捷预设自动填充，或填中转地址" value="${escHtml(editProf.baseUrl||'')}" style="padding:5.5px 8px;font-size:11.5px;">
+            </div>
+            <div class="rbh-wiki-field">
+              <span class="rbh-wiki-lbl">API Key</span>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <input type="${wikiRuntime.aiShowKey?'text':'password'}" class="rbh-wiki-inp" data-wk-cfg-key placeholder="粘贴你的 API Key（AIza... / sk-...）" value="${escHtml(editProf.apiKey||'')}" style="padding:5.5px 8px;font-size:11.5px;">
+                <button type="button" class="rbh-wiki-btn" data-wk-cfg-eye style="padding:5.5px 8px;font-size:10.5px;">${wikiRuntime.aiShowKey?'隐藏':'显示'}</button>
+              </div>
+            </div>
+            <div class="rbh-wiki-field rbh-wiki-dd-wrap">
+              <span class="rbh-wiki-lbl">模型名称${curModelDisp&&curModelDisp!==editProf.model?` <span style="color:#6F87A4;font-weight:600;">(${escHtml(curModelDisp)})</span>`:''}</span>
+              <div style="display:flex;align-items:center;gap:5px;">
+                <input type="text" class="rbh-wiki-inp" data-wk-cfg-model placeholder="点右侧「拉取模型」选择，或手填" value="${escHtml(editProf.model||'')}" style="padding:5.5px 8px;font-size:11.5px;">
+                ${poolModels.length?`<button type="button" class="rbh-wiki-btn" data-wk-cfg-dd-tgl title="展开或收起模型列表" style="padding:5.5px 7px;font-size:10.5px;">${wikiRuntime.aiModelDropdownOpen?'▴':'▾'}</button>`:''}
+                <button type="button" class="rbh-wiki-btn" data-wk-cfg-fetch-models ${wikiRuntime.aiFetchingModels?'disabled':''} style="padding:5.5px 9px;font-size:10.5px;">${wikiRuntime.aiFetchingModels?'拉取中...':'拉取模型'}</button>
+              </div>
+              ${wikiRuntime.aiModelDropdownOpen&&poolModels.length?`
+                <div class="rbh-wiki-dd-panel">
+                  <div style="display:flex;align-items:center;gap:5px;">
+                    <input type="search" class="rbh-wiki-inp" data-wk-model-filter placeholder="搜索模型名称（共 ${poolModels.length} 个）..." value="${escHtml(wikiRuntime.aiModelFilter)}" style="padding:4.5px 8px;font-size:11px;">
+                    <button type="button" class="rbh-wiki-btn" data-wk-cfg-dd-close style="padding:4px 8px;font-size:10.5px;">收起</button>
+                  </div>
+                  <div class="rbh-wiki-model-list">
+                    ${visibleModels.length?visibleModels.slice(0,60).map((m)=>`
+                      <button type="button" class="rbh-wiki-model-opt ${editProf.model===m.id?'is-cur':''}" data-wk-pick-model="${escHtml(m.id)}" data-wk-pick-label="${escHtml(m.label||m.id)}">
+                        <span class="rbh-wiki-model-opt-main">${escHtml(m.label||m.id)}</span>
+                        ${m.label&&m.label.toLowerCase()!==m.id.toLowerCase()?`<span class="rbh-wiki-model-opt-sub">${escHtml(m.id)}</span>`:''}
+                      </button>
+                    `).join(''):`<div style="padding:8px;text-align:center;font-size:10.5px;color:#7B8DA4;">没有匹配的模型</div>`}
+                  </div>
+                </div>
+              `:''}
+            </div>
+            <div style="font-size:10px;color:#627C9C;line-height:1.48;">🔒 API Key 仅锁存在本机，绝不随云同步或本地备份导出。</div>
+            ${wikiRuntime.aiTestTip?`<div style="font-size:10.5px;color:#3E6B99;font-weight:700;line-height:1.45;">${escHtml(wikiRuntime.aiTestTip)}</div>`:''}
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-top:2px;">
+              <div style="display:inline-flex;gap:5px;">
+                <button type="button" class="rbh-wiki-btn" data-wk-cfg-test ${wikiRuntime.aiTesting?'disabled':''}>${wikiRuntime.aiTesting?'测试中...':'测试连通性'}</button>
+                ${editProf.id&&wikiRuntime.aiProfiles.some((x)=>x.id===editProf.id)?`<button type="button" class="rbh-wiki-btn danger" data-wk-cfg-del="${escHtml(editProf.id)}">删除</button>`:''}
+              </div>
+              <button type="button" class="rbh-wiki-btn primary" data-wk-cfg-save>保存并开始对话</button>
+            </div>
+          </div>
+        `;}else{const curModelName=getProfileModelDisplayLabel(prof);const chatModels=Array.isArray(prof.cachedModels)?prof.cachedModels:[];const cFilter=String(wikiRuntime.aiChatModelFilter||'').trim().toLowerCase();const visibleChatModels=cFilter?chatModels.filter((m)=>`${m.label||''} ${m.id}`.toLowerCase().includes(cFilter)):chatModels;const chatDropdownHtml=wikiRuntime.aiChatModelMenuOpen?`
+          <div class="rbh-wiki-dd-panel is-pop" data-wk-chat-dd>
+            ${wikiRuntime.aiProfiles.length>1?`
+              <div style="display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding-bottom:4px;border-bottom:1px dashed rgba(190,210,234,0.65);">
+                ${wikiRuntime.aiProfiles.map((p)=>`
+                  <button type="button" class="rbh-wiki-chip ${p.id===prof.id?'is-active':''}" data-wk-chat-pick-prof="${escHtml(p.id)}" style="padding:2px 8px;font-size:10px;">${escHtml(p.name)}</button>
+                `).join('')}
+              </div>
+            `:''}
+            <div style="display:flex;align-items:center;gap:5px;">
+              <input type="search" class="rbh-wiki-inp" data-wk-chat-mfilter placeholder="搜索切换模型..." value="${escHtml(wikiRuntime.aiChatModelFilter)}" style="padding:4px 8px;font-size:11px;">
+              <button type="button" class="rbh-wiki-btn" data-wk-chat-fetch-models ${wikiRuntime.aiFetchingModels?'disabled':''} style="padding:4px 8px;font-size:10px;">${wikiRuntime.aiFetchingModels?'拉取中':'刷新'}</button>
+            </div>
+            <div class="rbh-wiki-model-list">
+              ${visibleChatModels.length?visibleChatModels.slice(0,60).map((m)=>`
+                <button type="button" class="rbh-wiki-model-opt ${prof.model===m.id?'is-cur':''}" data-wk-chat-pick-model="${escHtml(m.id)}" data-wk-chat-pick-label="${escHtml(m.label||m.id)}">
+                  <span class="rbh-wiki-model-opt-main">${escHtml(m.label||m.id)}</span>
+                  ${m.label&&m.label.toLowerCase()!==m.id.toLowerCase()?`<span class="rbh-wiki-model-opt-sub">${escHtml(m.id)}</span>`:''}
+                </button>
+              `).join(''):`<div style="padding:10px 6px;text-align:center;font-size:10.5px;color:#7489A4;">${chatModels.length?'没有匹配的模型':'点右侧「刷新」拉取该接口下的全部可用模型'}</div>`}
+            </div>
+          </div>
+        `:'';const buildStarOrbitSvg=(spinning=false)=>`<svg class="rbh-wiki-orbit-ico${spinning?' is-spin':''}" viewBox="0 0 24 24" aria-hidden="true"><g class="rbh-wo-outer"><circle cx="12" cy="12" r="9.6" fill="none" stroke="#7EA5D5" stroke-width="1" stroke-dasharray="2.6 2.2" opacity="0.82"/><circle cx="12" cy="2.4" r="1.15" fill="#FFFFFF" stroke="#6E97CA" stroke-width="0.7"/><circle cx="21.6" cy="12" r="0.85" fill="#7EA5D5" opacity="0.85"/></g><g class="rbh-wo-inner"><circle cx="12" cy="12" r="6.2" fill="none" stroke="#9ABBE2" stroke-width="0.75" stroke-dasharray="1.4 2" opacity="0.65"/></g><path class="rbh-wo-core" d="M12 6.8 L13.15 10.85 L17.2 12 L13.15 13.15 L12 17.2 L10.85 13.15 L6.8 12 L10.85 10.85 Z" fill="#FFFFFF" stroke="#5B87BE" stroke-width="0.85" stroke-linejoin="round"/></svg>`;
+const orbitBgWatermark=`<svg class="rbh-wiki-think-live-bg" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="20" fill="none" stroke="currentColor" stroke-width="0.9" stroke-dasharray="2.5 2.5"/><ellipse cx="24" cy="24" rx="22" ry="9" transform="rotate(-26 24 24)" fill="none" stroke="currentColor" stroke-width="0.8"/><circle cx="24" cy="24" r="11" fill="none" stroke="currentColor" stroke-width="0.7" stroke-dasharray="1.5 2.5"/><circle cx="38" cy="14" r="1.4" fill="currentColor"/></svg>`;
+const wkIcoCopy=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;const wkIcoEdit=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>`;
+const wkIcoRegen=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>`;const wkIcoDel=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>`;
+const elapsedNow=wikiRuntime.aiSending&&wikiRuntime.aiSendStartedAt?Math.max(1,Math.floor((Date.now()-wikiRuntime.aiSendStartedAt)/1000)):0;const liveThinkCardHtml=`<div class="rbh-wiki-think-live-card">${orbitBgWatermark}${buildStarOrbitSvg(true)}<span class="rbh-wiki-think-stars"><i>✦</i><i>✦</i><i>✦</i></span><span class="rbh-wiki-think-sec" data-wk-think-sec>${elapsedNow?`${elapsedNow}s`:'1s'}</span></div>`;const msgs=wikiRuntime.aiMessages||[];
+const latestAiIdx=(msgs.length>0&&msgs[msgs.length-1].role==='assistant')?(msgs.length-1):-1;const isRegeningTail=Boolean(wikiRuntime.aiSending&&wikiRuntime.aiRegenTargetId);const msgsHtml=msgs.length?msgs.map((m,idx)=>{const isRegeningThis=Boolean(isRegeningTail&&m.id===wikiRuntime.aiRegenTargetId);if(isRegeningThis){return`
+                  <div class="rbh-wiki-msg is-ai" data-wk-msg-id="${escHtml(m.id)}">
+                    ${liveThinkCardHtml}
+                  </div>
+                `;}
+const isErr=Boolean(m.isErr||m.error);const isEditingThis=wikiRuntime.aiEditingMsgId===m.id;const isLatestAi=m.role==='assistant'&&idx===latestAiIdx;const branches=(m.role==='assistant'&&Array.isArray(m.branches)&&m.branches.length>1)?m.branches:null;const brIdx=branches?Math.max(0,Math.min(branches.length-1,Number(m.branchIdx)||0)):0;const canUserResend=m.role==='user'&&(idx===msgs.length-1||(idx===msgs.length-2&&msgs[msgs.length-1]?.role==='assistant'));
+const thinkBlock=(m.role==='assistant'&&m.thinking&&!isEditingThis)?`<details class="rbh-wiki-think"><summary>${buildStarOrbitSvg(false)}<span>思考过程${m.thinkSec?` · ${m.thinkSec}s`:''}</span><span class="rbh-wiki-think-tgl"><span class="is-closed-txt">展开 ▾</span><span class="is-open-txt">收起 ▴</span></span></summary><div class="rbh-wiki-think-body">${escHtml(m.thinking)}</div></details>`:'';const rawErrHtml=(isErr&&m.rawDetail&&!isEditingThis)?`<div class="rbh-wiki-err-raw">${escHtml(m.rawDetail)}</div>`:'';
+const bubbleInnerHtml=isEditingThis?`<div class="rbh-wiki-edit-box">
+                     <textarea class="rbh-wiki-edit-ta" data-wk-edit-ta="${escHtml(m.id)}">${escHtml(wikiRuntime.aiEditingDraft)}</textarea>
+                     <div class="rbh-wiki-edit-acts">
+                       <button type="button" class="rbh-wiki-btn" data-wk-edit-cancel style="padding:3px 9px;font-size:10.5px;">取消</button>
+                       <button type="button" class="rbh-wiki-btn ${canUserResend?'':'primary'}" data-wk-edit-save="${escHtml(m.id)}" style="padding:3px 10px;font-size:10.5px;">${canUserResend?'仅保存':'保存'}</button>
+                       ${canUserResend?`<button type="button" class="rbh-wiki-btn primary" data-wk-edit-resend="${escHtml(m.id)}" style="padding:3px 10px;font-size:10.5px;">保存并重发</button>`:''}
+                     </div>
+                   </div>`:`${thinkBlock}${(m.role==='assistant'&&!isErr)?`<div class="rbh-wiki-md">${renderWikiMarkdownHtml(m.text)}</div>`:escHtml(m.text)}${rawErrHtml}`;const isOrphanUser=m.role==='user'&&(!msgs[idx+1]||msgs[idx+1].role!=='assistant');const branchNavHtml=branches?`<div class="rbh-wiki-branch-nav">
+                     <button type="button" class="rbh-wiki-br-btn" data-wk-br-prev="${escHtml(m.id)}" ${brIdx<=0||wikiRuntime.aiSending?'disabled':''} title="上一条分支">‹</button>
+                     <span class="rbh-wiki-br-num">${brIdx+1} / ${branches.length}</span>
+                     <button type="button" class="rbh-wiki-br-btn" data-wk-br-next="${escHtml(m.id)}" ${brIdx>=branches.length-1||wikiRuntime.aiSending?'disabled':''} title="下一条分支">›</button>
+                   </div>`:'';return`
+                <div class="rbh-wiki-msg ${m.role==='user'?'is-user':'is-ai'} ${isErr?'is-err':''} ${branches?'has-branches':''} ${isEditingThis?'is-editing':''}" data-wk-msg-id="${escHtml(m.id)}">
+                  <div class="rbh-wiki-bubble">${bubbleInnerHtml}</div>
+                  ${isEditingThis?'':(m.role==='assistant'?`
+                    <div class="rbh-wiki-msg-acts">
+                      <div class="rbh-wiki-acts-l">
+                        ${!isErr?`<button type="button" class="rbh-wiki-mini-act" data-wk-save-ai="${escHtml(m.id)}" title="有划选文字时存选中片段，否则存整条回答">⭐ 存为书签</button>`:''}
+                        ${!isErr?`<button type="button" class="rbh-wiki-ico-act" data-wk-copy-ai="${escHtml(m.id)}" title="复制回答" aria-label="复制">${wkIcoCopy}</button>`:''}
+                        ${!isErr?`<button type="button" class="rbh-wiki-ico-act" data-wk-edit-open="${escHtml(m.id)}" ${wikiRuntime.aiSending?'disabled':''} title="编辑回答" aria-label="编辑">${wkIcoEdit}</button>`:''}
+                        ${isLatestAi?`<button type="button" class="rbh-wiki-ico-act" data-wk-regen-ai="${escHtml(m.id)}" ${wikiRuntime.aiSending?'disabled':''} title="重说（保留旧回答为分支，可用当前模型重答）" aria-label="重说">${wkIcoRegen}</button>`:''}
+                        <button type="button" class="rbh-wiki-ico-act is-del" data-wk-del-pair="${escHtml(m.id)}" ${wikiRuntime.aiSending?'disabled':''} title="删除这一组对话" aria-label="删除">${wkIcoDel}</button>
+                      </div>
+                      ${branchNavHtml}
+                    </div>
+                  `:`
+                    <div class="rbh-wiki-msg-acts rbh-wiki-user-acts">
+                      <button type="button" class="rbh-wiki-ico-act" data-wk-copy-user="${escHtml(m.id)}" title="复制提问" aria-label="复制">${wkIcoCopy}</button>
+                      <button type="button" class="rbh-wiki-ico-act" data-wk-edit-open="${escHtml(m.id)}" ${wikiRuntime.aiSending?'disabled':''} title="编辑提问" aria-label="编辑">${wkIcoEdit}</button>
+                      ${isOrphanUser&&!wikiRuntime.aiSending?`<button type="button" class="rbh-wiki-ico-act is-del" data-wk-del-pair="${escHtml(m.id)}" title="删除提问" aria-label="删除">${wkIcoDel}</button>`:''}
+                    </div>
+                  `)}
+                </div>
+              `;}).join(''):`
+            <div style="margin:auto 0;padding:18px 10px;text-align:center;font-size:11.5px;color:#7387A0;line-height:1.7;">
+              当前模型：<b>${escHtml(curModelName)}</b><br>
+              可直接输入问题开始对话（自动保存最近 ${WIKI_AI_MSGS_MAX} 条并支持云同步）
+            </div>
+          `;html=`
+          <div class="rbh-wiki-ai-topbar">
+            <button type="button" class="rbh-wiki-model-pick-btn ${wikiRuntime.aiChatModelMenuOpen?'is-open':''}" data-wk-chat-model-tgl title="点击快速切换模型（当前：${escHtml(curModelName)} / ${escHtml(prof.model)}）">
+              <span class="rbh-wiki-model-pick-name">${escHtml(curModelName)}</span>
+              <span style="font-size:10px;opacity:.75;flex:0 0 auto;">${wikiRuntime.aiChatModelMenuOpen?'▴':'▾'}</span>
+            </button>
+            <div style="display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;">
+              ${prof.provider==='gemini'?`<button type="button" class="rbh-wiki-btn ${wikiRuntime.geminiSearchEnabled?'is-on':''}" data-wk-gsearch-tgl style="padding:3.5px 7px;font-size:10.5px;" title="开启 Gemini 原生联网搜索">${wikiRuntime.geminiSearchEnabled?'✓ 联网':'联网'}</button>`:''}
+              <button type="button" class="rbh-wiki-btn" data-wk-ai-cfg-tgl style="padding:3.5px 7px;font-size:10.5px;">配置 API</button>
+              <button type="button" class="rbh-wiki-btn" data-wk-ai-preset-open style="padding:3.5px 7px;font-size:10.5px;" title="查看或编辑系统提示词与最大输出 Tokens">预设</button>
+              ${msgs.length?`<button type="button" class="rbh-wiki-btn" data-wk-ai-clear style="padding:3.5px 7px;font-size:10.5px;">清空</button>`:''}
+            </div>
+            ${chatDropdownHtml}
+          </div>
+          <div class="rbh-wiki-ai-msgs" data-wk-ai-scroll>
+            ${msgsHtml}
+            ${(wikiRuntime.aiSending&&!isRegeningTail)?`
+              <div class="rbh-wiki-msg is-ai">
+                ${liveThinkCardHtml}
+              </div>
+            `:''}
+          </div>
+          <div class="rbh-wiki-ai-composer">
+            <div class="rbh-wiki-composer-shell">
+              <textarea class="rbh-wiki-composer-ta" data-wk-ai-inp rows="1" placeholder="输入想问的问题...">${escHtml(wikiRuntime.aiInputDraft)}</textarea>
+              ${wikiRuntime.aiSending?`<button type="button" class="rbh-wiki-send-btn is-stop" data-wk-ai-stop>停止</button>`:`<button type="button" class="rbh-wiki-send-btn" data-wk-ai-send>发送</button>`}
+            </div>
+          </div>
+        `;}}else{const userCats=getWikiBookmarkCategories();if(wikiRuntime.bmCatFilter!=='全部'&&!userCats.includes(wikiRuntime.bmCatFilter)){wikiRuntime.bmCatFilter='全部';}
+const q=String(wikiRuntime.bmSearch||'').trim().toLowerCase();const list=(state.wikiBookmarks||[]).filter((bm)=>{if(wikiRuntime.bmCatFilter!=='全部'&&bm.category!==wikiRuntime.bmCatFilter)return false;if(!q)return true;return`${bm.title} ${bm.category} ${bm.content}`.toLowerCase().includes(q);}).sort((a,b)=>(b.pinned?1:0)-(a.pinned?1:0)||(Number(b.updatedAt)||0)-(Number(a.updatedAt)||0));const bmListHtml=list.length?list.map((bm)=>{const isOpen=wikiRuntime.bmExpandedIds.has(bm.id);
+const preview=bm.content.replace(/\s+/g,' ').slice(0,58);return`
+              <div class="rbh-wiki-bm-item ${bm.pinned?'is-pinned':''}">
+                <div class="rbh-wiki-bm-head" data-wk-bm-tgl="${escHtml(bm.id)}">
+                  <span style="font-size:11px;color:#6E92BF;">${isOpen?'▾':'▸'}</span>
+                  ${bm.pinned?'<span style="font-size:10px;color:#D68A28;" title="已置顶">📌</span>':''}
+                  <span class="rbh-wiki-bm-title" title="${escHtml(bm.title)}">${escHtml(bm.title)}</span>
+                  ${bm.category?`<span class="rbh-wiki-bm-cat">${escHtml(bm.category)}</span>`:''}
+                </div>
+                ${!isOpen?`<div style="font-size:11px;color:#74869B;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;cursor:pointer;" data-wk-bm-tgl="${escHtml(bm.id)}">${escHtml(preview)}</div>`:`
+                  <div class="rbh-wiki-extract" style="font-size:11.5px;padding-top:3px;border-top:1px dashed rgba(192,212,236,0.65);">${escHtml(bm.content)}</div>
+                  <div style="display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap;padding-top:3px;">
+                    <div style="display:inline-flex;gap:5px;flex-wrap:wrap;">
+                      <button type="button" class="rbh-wiki-mini-act" data-wk-bm-pin="${escHtml(bm.id)}">${bm.pinned?'取消置顶':'置顶'}</button>
+                      <button type="button" class="rbh-wiki-mini-act" data-wk-bm-edit="${escHtml(bm.id)}">编辑</button>
+                      <button type="button" class="rbh-wiki-mini-act" data-wk-bm-copy="${escHtml(bm.id)}">复制</button>
+                      ${bm.sourceUrl?`<a class="rbh-wiki-mini-act" href="${escHtml(bm.sourceUrl)}" target="_blank" rel="noopener" style="text-decoration:none;">原链接 ↗</a>`:''}
+                    </div>
+                    <button type="button" class="rbh-wiki-mini-act is-del" data-wk-bm-del="${escHtml(bm.id)}">删除</button>
+                  </div>
+                `}
+              </div>
+            `;}).join(''):`<div class="rbh-wiki-card" style="text-align:center;padding:24px 10px;font-size:11.5px;color:#7488A1;">${(state.wikiBookmarks||[]).length?'没有匹配的书签':'暂无书签，查百科或问 AI 后点「⭐ 存为书签」或划选文字存书签'}</div>`;html=`
+        <div class="rbh-wiki-search-row">
+          <input type="search" class="rbh-wiki-inp" data-wk-bm-search placeholder="搜索书签标题、分组或正文..." value="${escHtml(wikiRuntime.bmSearch)}">
+          <button type="button" class="rbh-wiki-btn primary" data-wk-bm-new="1">+ 新建</button>
+        </div>
+        ${userCats.length?`
+          <div class="rbh-wiki-chips">
+            ${['全部',...userCats].map((cat)=>`<button type="button" class="rbh-wiki-chip ${wikiRuntime.bmCatFilter===cat?'is-active':''}" data-wk-bm-cat="${escHtml(cat)}">${escHtml(cat)}</button>`).join('')}
+          </div>
+        `:''}
+        <div style="display:flex;flex-direction:column;gap:7px;">${bmListHtml}</div>
+      `;}
+const prevAiScrollEl=bodyEl.querySelector('[data-wk-ai-scroll]');const savedAiScrollTop=prevAiScrollEl?prevAiScrollEl.scrollTop:null;bodyEl.innerHTML=html;if(wikiRuntime.activeTab==='wiki'){const wInp=bodyEl.querySelector('[data-wk-wiki-inp]');const syncOuterLinks=(val)=>{const t=String(val||'').trim();const enc=encodeURIComponent(t);const aBd=bodyEl.querySelector('[data-wk-ext="baidu"]');const aWp=bodyEl.querySelector('[data-wk-ext="wiki"]');
+const aZd=bodyEl.querySelector('[data-wk-ext="zdic"]');if(aBd)aBd.href=enc?`https://baike.baidu.com/item/${enc}`:'https://baike.baidu.com/';if(aWp)aWp.href=enc?`https://zh.wikipedia.org/zh-cn/${enc}`:'https://zh.wikipedia.org/';if(aZd)aZd.href=enc?`https://www.zdic.net/hans/${enc}`:'https://www.zdic.net/';};wInp?.addEventListener('input',()=>{wikiRuntime.wikiQuery=wInp.value||'';syncOuterLinks(wikiRuntime.wikiQuery);
+});wInp?.addEventListener('keydown',(e)=>{if(e.key==='Enter'){e.preventDefault();void searchWikipediaZh(wInp.value);}});bodyEl.querySelector('[data-wk-wiki-go]')?.addEventListener('click',()=>void searchWikipediaZh(wInp?.value||wikiRuntime.wikiQuery));bodyEl.querySelectorAll('[data-wk-cand]').forEach((b)=>{b.onclick=()=>void selectWikiCandidate(b.dataset.wkCand);});let pendingWikiSel='';const saveWikiBtn=bodyEl.querySelector('[data-wk-save-wiki]');
+saveWikiBtn?.addEventListener('pointerdown',()=>{const sel=readWikiWindowSelection();pendingWikiSel=(sel&&sel.source==='wikipedia'&&sel.text)?sel.text:'';});saveWikiBtn?.addEventListener('click',()=>{const art=wikiRuntime.wikiArticleCache.get(wikiRuntime.wikiActiveKey);if(!art)return;const chosen=pendingWikiSel||(wikiRuntime.selDraft?.source==='wikipedia'?wikiRuntime.selDraft.text:'');pendingWikiSel='';openWikiBookmarkSheet({mode:'create',
+title:art.title,category:'',content:chosen||art.extract,source:'wikipedia',sourceUrl:art.fullurl,});});bodyEl.querySelector('[data-wk-copy-wiki]')?.addEventListener('click',async()=>{const art=wikiRuntime.wikiArticleCache.get(wikiRuntime.wikiActiveKey);if(!art)return;const ok=await copyToClipboard(`${art.title}\n${art.extract}`);showPortalToast(ok?'已复制百科内容':'复制失败',1600,false);});bodyEl.querySelector('[data-wk-ask-ai-wiki]')?.addEventListener('click',
+()=>{const art=wikiRuntime.wikiArticleCache.get(wikiRuntime.wikiActiveKey);if(!art)return;const prompt=`请用简明通俗的语言帮我解释「${art.title}」的含义和常见用法。\n（参考百科内容：${art.extract.slice(0,320)}）`;wikiRuntime.activeTab='ai';wikiRuntime.aiInputDraft=prompt;renderWikiWindowAll();if(isWikiAiProfileReady(getActiveWikiAiProfile())){void sendWikiAiQuestion(prompt);}});bodyEl.querySelector('[data-wk-ask-ai-term]')?.addEventListener('click',
+()=>{const q=String(wikiRuntime.wikiQuery||'').trim();const prompt=q?`请用简明通俗的语言帮我解释一下「${q}」是什么意思？`:'';wikiRuntime.activeTab='ai';wikiRuntime.aiInputDraft=prompt;renderWikiWindowAll();if(prompt&&isWikiAiProfileReady(getActiveWikiAiProfile())){void sendWikiAiQuestion(prompt);}});}else if(wikiRuntime.activeTab==='ai'){const scrollBox=bodyEl.querySelector('[data-wk-ai-scroll]');if(scrollBox){if(wikiRuntime.aiScrollToBottomOnce||savedAiScrollTop==null){scrollBox.scrollTop=scrollBox.scrollHeight;
+wikiRuntime.aiScrollToBottomOnce=false;}else{scrollBox.scrollTop=savedAiScrollTop;}}
+bodyEl.querySelector('[data-wk-gsearch-tgl]')?.addEventListener('click',()=>{wikiRuntime.geminiSearchEnabled=!wikiRuntime.geminiSearchEnabled;saveWikiPrefsLocal();renderWikiWindowBody();});bodyEl.querySelector('[data-wk-ai-cfg-tgl]')?.addEventListener('click',()=>{wikiRuntime.aiConfigOpen=!wikiRuntime.aiConfigOpen;wikiRuntime.aiChatModelMenuOpen=false;wikiRuntime.aiModelDropdownOpen=false;wikiRuntime.aiTestTip='';wikiRuntime.aiModelFilter='';
+renderWikiWindowBody();});bodyEl.querySelector('[data-wk-ai-preset-open]')?.addEventListener('click',()=>{openWikiAiPresetSheet();});bodyEl.querySelector('[data-wk-cfg-cancel]')?.addEventListener('click',()=>{wikiRuntime.aiConfigOpen=false;wikiRuntime.aiEditingId='';wikiRuntime.aiModelDropdownOpen=false;wikiRuntime.aiTestTip='';renderWikiWindowBody();});bodyEl.querySelector('[data-wk-ai-clear]')?.addEventListener('click',
+async()=>{if(wikiRuntime.aiSending)return;if(wikiRuntime.aiMessages.length>2&&!W.confirm('确认清空当前全部 AI 对话记录吗？（清空也会同步到云端）'))return;wikiRuntime.aiMessages=[];await saveWikiAiMessagesNow();showPortalToast('已清空对话记录',1500,false);renderWikiWindowBody();});bodyEl.querySelector('[data-wk-chat-model-tgl]')?.addEventListener('click',async(e)=>{e.stopPropagation();wikiRuntime.aiChatModelMenuOpen=!wikiRuntime.aiChatModelMenuOpen;
+wikiRuntime.aiChatModelFilter='';renderWikiWindowBody();const curP=getActiveWikiAiProfile();if(wikiRuntime.aiChatModelMenuOpen&&curP&&(!curP.cachedModels||!curP.cachedModels.length)&&!wikiRuntime.aiFetchingModels){wikiRuntime.aiFetchingModels=true;renderWikiWindowBody();try{const models=await fetchWikiAiModels(curP);curP.cachedModels=models;await saveWikiAiProfilesLocal();}catch(err){showPortalToast(`拉取模型失败：${humanizeWikiAiError(err,
+err?.status||0)}`,2200,false);}finally{wikiRuntime.aiFetchingModels=false;if(wikiRuntime.open&&wikiRuntime.activeTab==='ai')renderWikiWindowBody();}}});bodyEl.querySelector('[data-wk-chat-fetch-models]')?.addEventListener('click',async(e)=>{e.stopPropagation();const curP=getActiveWikiAiProfile();if(!curP||wikiRuntime.aiFetchingModels)return;wikiRuntime.aiFetchingModels=true;renderWikiWindowBody();try{const models=await fetchWikiAiModels(curP);
+curP.cachedModels=models;await saveWikiAiProfilesLocal();showPortalToast(`已刷新 ${models.length} 个可用模型`,1600,false);}catch(err){showPortalToast(`拉取失败：${humanizeWikiAiError(err,err?.status||0)}`,2200,false);}finally{wikiRuntime.aiFetchingModels=false;renderWikiWindowBody();}});const chatMFilter=bodyEl.querySelector('[data-wk-chat-mfilter]');if(chatMFilter){chatMFilter.addEventListener('input',()=>{const pos=chatMFilter.selectionStart;
+wikiRuntime.aiChatModelFilter=chatMFilter.value||'';renderWikiWindowBody();const nxt=wikiRuntime.winEl?.querySelector('[data-wk-chat-mfilter]');if(nxt){nxt.focus();try{nxt.setSelectionRange(pos,pos);}catch(_){}}});}
+bodyEl.querySelectorAll('[data-wk-chat-pick-prof]').forEach((b)=>{b.onclick=async()=>{const pid=b.dataset.wkChatPickProf;if(!pid)return;wikiRuntime.aiActiveProfileId=pid;wikiRuntime.aiChatModelFilter='';await saveWikiAiProfilesLocal();renderWikiWindowBody();};});bodyEl.querySelectorAll('[data-wk-chat-pick-model]').forEach((b)=>{b.onclick=async()=>{const curP=getActiveWikiAiProfile();if(!curP)return;curP.model=b.dataset.wkChatPickModel||curP.model;
+curP.modelLabel=b.dataset.wkChatPickLabel||formatWikiModelDisplayName(curP.model);wikiRuntime.aiChatModelMenuOpen=false;wikiRuntime.aiChatModelFilter='';await saveWikiAiProfilesLocal();showPortalToast(`已切换模型：${curP.modelLabel}`,1500,false);renderWikiWindowBody();};});if(wikiRuntime.aiChatModelMenuOpen){scrollBox?.addEventListener('click',()=>{if(wikiRuntime.aiChatModelMenuOpen){wikiRuntime.aiChatModelMenuOpen=false;renderWikiWindowBody();
+}},{once:true});}
+bodyEl.querySelectorAll('[data-wk-ai-pick]').forEach((b)=>{b.onclick=()=>{wikiRuntime.aiEditingId=b.dataset.wkAiPick;wikiRuntime.aiActiveProfileId=b.dataset.wkAiPick;wikiRuntime.aiTestTip='';wikiRuntime.aiFetchedModels=[];wikiRuntime.aiModelDropdownOpen=false;wikiRuntime.aiModelFilter='';void saveWikiAiProfilesLocal();renderWikiWindowBody();};});bodyEl.querySelector('[data-wk-ai-new]')?.addEventListener('click',()=>{const np=normalizeWikiAiProfile({id:makeWikiUid('wai'),
+name:'新接口配置',provider:'gemini',baseUrl:'https://generativelanguage.googleapis.com/v1beta',apiKey:'',model:''});wikiRuntime.aiProfiles.push(np);wikiRuntime.aiEditingId=np.id;wikiRuntime.aiActiveProfileId=np.id;wikiRuntime.aiTestTip='';wikiRuntime.aiFetchedModels=[];wikiRuntime.aiModelDropdownOpen=false;renderWikiWindowBody();});bodyEl.querySelectorAll('[data-wk-ai-preset]').forEach((b)=>{b.onclick=()=>{const pr=WIKI_AI_PRESETS.find((x)=>x.id===b.dataset.wkAiPreset);
+if(!pr)return;const nEl=bodyEl.querySelector('[data-wk-cfg-name]');const pEl=bodyEl.querySelector('[data-wk-cfg-prov]');const uEl=bodyEl.querySelector('[data-wk-cfg-url]');const mEl=bodyEl.querySelector('[data-wk-cfg-model]');if(nEl)nEl.value=pr.label;if(pEl)pEl.value=pr.provider;if(uEl)uEl.value=pr.baseUrl;if(mEl)mEl.value='';wikiRuntime.aiFetchedModels=[];wikiRuntime.aiModelDropdownOpen=false;wikiRuntime.aiModelFilter='';
+showPortalToast(pr.hint,2200,false);};});bodyEl.querySelector('[data-wk-cfg-eye]')?.addEventListener('click',()=>{const kEl=bodyEl.querySelector('[data-wk-cfg-key]');wikiRuntime.aiShowKey=!wikiRuntime.aiShowKey;if(kEl)kEl.type=wikiRuntime.aiShowKey?'text':'password';const btn=bodyEl.querySelector('[data-wk-cfg-eye]');if(btn)btn.textContent=wikiRuntime.aiShowKey?'隐藏':'显示';});const readCfgForm=()=>{const prevObj=(wikiRuntime.aiEditingId&&wikiRuntime.aiProfiles.find((p)=>p.id===wikiRuntime.aiEditingId))||getActiveWikiAiProfile();
+const modelId=String(bodyEl.querySelector('[data-wk-cfg-model]')?.value||'').trim();const cached=wikiRuntime.aiFetchedModels.length?wikiRuntime.aiFetchedModels:(prevObj?.cachedModels||[]);const hit=cached.find((m)=>m.id===modelId);return{id:wikiRuntime.aiEditingId||prevObj?.id||makeWikiUid('wai'),name:String(bodyEl.querySelector('[data-wk-cfg-name]')?.value||'').trim()||'自定义接口',provider:String(bodyEl.querySelector('[data-wk-cfg-prov]')?.value||'openai'),
+baseUrl:String(bodyEl.querySelector('[data-wk-cfg-url]')?.value||'').trim(),model:modelId,modelLabel:hit?.label||(modelId?formatWikiModelDisplayName(modelId):''),apiKey:String(bodyEl.querySelector('[data-wk-cfg-key]')?.value||'').trim(),cachedModels:cached,};};const stashDraftProfileInMemory=(form)=>{const norm=normalizeWikiAiProfile(form);const idx=wikiRuntime.aiProfiles.findIndex((x)=>x.id===norm.id);if(idx>=0)wikiRuntime.aiProfiles[idx]=norm;
+else wikiRuntime.aiProfiles.push(norm);wikiRuntime.aiEditingId=norm.id;wikiRuntime.aiActiveProfileId=norm.id;return norm;};bodyEl.querySelector('[data-wk-cfg-dd-tgl]')?.addEventListener('click',()=>{stashDraftProfileInMemory(readCfgForm());wikiRuntime.aiModelDropdownOpen=!wikiRuntime.aiModelDropdownOpen;renderWikiWindowBody();});bodyEl.querySelector('[data-wk-cfg-dd-close]')?.addEventListener('click',()=>{stashDraftProfileInMemory(readCfgForm());
+wikiRuntime.aiModelDropdownOpen=false;renderWikiWindowBody();});bodyEl.querySelector('[data-wk-cfg-fetch-models]')?.addEventListener('click',async()=>{if(wikiRuntime.aiFetchingModels)return;const form=readCfgForm();if(!form.apiKey){showPortalToast('请先粘贴 API Key 再拉取模型',2000,false);return;}
+if(form.provider==='openai'&&!form.baseUrl){showPortalToast('请先填写接口地址（Base URL）',2000,false);return;}
+stashDraftProfileInMemory(form);wikiRuntime.aiFetchingModels=true;wikiRuntime.aiTestTip='正在拉取可用模型列表...';renderWikiWindowBody();try{const models=await fetchWikiAiModels(form);wikiRuntime.aiFetchedModels=models;const curP=wikiRuntime.aiProfiles.find((x)=>x.id===wikiRuntime.aiEditingId);if(curP)curP.cachedModels=models;wikiRuntime.aiModelFilter='';wikiRuntime.aiModelDropdownOpen=true;wikiRuntime.aiTestTip=`✓ 已拉取 ${models.length} 个模型，点选一个后会自动收起`;
+}catch(err){wikiRuntime.aiFetchedModels=[];wikiRuntime.aiModelDropdownOpen=false;wikiRuntime.aiTestTip=`✕ 拉取失败：${humanizeWikiAiError(err,err?.status||0)}`;}finally{wikiRuntime.aiFetchingModels=false;renderWikiWindowBody();}});const mFilterInp=bodyEl.querySelector('[data-wk-model-filter]');if(mFilterInp){mFilterInp.addEventListener('input',()=>{const pos=mFilterInp.selectionStart;stashDraftProfileInMemory(readCfgForm());
+wikiRuntime.aiModelFilter=mFilterInp.value||'';renderWikiWindowBody();const nxt=wikiRuntime.winEl?.querySelector('[data-wk-model-filter]');if(nxt){nxt.focus();try{nxt.setSelectionRange(pos,pos);}catch(_){}}});}
+bodyEl.querySelectorAll('[data-wk-pick-model]').forEach((b)=>{b.onclick=()=>{const mid=b.dataset.wkPickModel||'';const mlbl=b.dataset.wkPickLabel||formatWikiModelDisplayName(mid);const form=readCfgForm();form.model=mid;form.modelLabel=mlbl;stashDraftProfileInMemory(form);wikiRuntime.aiModelDropdownOpen=false;wikiRuntime.aiModelFilter='';showPortalToast(`已选中：${mlbl}`,1500,false);renderWikiWindowBody();};});bodyEl.querySelector('[data-wk-cfg-save]')?.addEventListener('click',
+async()=>{const form=normalizeWikiAiProfile(readCfgForm());if(!form.apiKey){showPortalToast('请先填写 API Key',1800,false);return;}
+if(form.provider==='openai'&&!form.baseUrl){showPortalToast('请填写接口地址（Base URL）',1800,false);return;}
+if(!form.model){showPortalToast('请点「拉取模型」选择一个模型（或手动输入）',2000,false);return;}
+stashDraftProfileInMemory(form);wikiRuntime.aiConfigOpen=false;wikiRuntime.aiModelDropdownOpen=false;wikiRuntime.aiTestTip='';await saveWikiAiProfilesLocal();showPortalToast(`已保存并切换至「${form.modelLabel||form.model}」`,1800,false);renderWikiWindowBody();});bodyEl.querySelector('[data-wk-cfg-test]')?.addEventListener('click',async()=>{if(wikiRuntime.aiTesting)return;const form=normalizeWikiAiProfile(readCfgForm());if(!form.apiKey){showPortalToast('请先填写 API Key',
+1800,false);return;}
+if(!form.model){showPortalToast('请先点「拉取模型」选中一个模型再测试',2000,false);return;}
+stashDraftProfileInMemory(form);wikiRuntime.aiModelDropdownOpen=false;wikiRuntime.aiTesting=true;wikiRuntime.aiTestTip='正在发送测试消息...';renderWikiWindowBody();try{const{promise}=callWikiAiApi(form,[{role:'user',text:'请只回复两个字：正常'}],'',{maxTokens:64});const reply=await promise;wikiRuntime.aiTestTip=`✓ 连通成功！模型回复：${reply.text.slice(0,32)}`;}catch(err){wikiRuntime.aiTestTip=`✕ 测试失败：${humanizeWikiAiError(err,err?.status||0)}`;
+}finally{wikiRuntime.aiTesting=false;renderWikiWindowBody();}});bodyEl.querySelector('[data-wk-cfg-del]')?.addEventListener('click',async(e)=>{const delId=e.currentTarget.dataset.wkCfgDel;if(!delId||!W.confirm('确认删除这套 API 配置吗？'))return;wikiRuntime.aiProfiles=wikiRuntime.aiProfiles.filter((x)=>x.id!==delId);wikiRuntime.aiActiveProfileId=wikiRuntime.aiProfiles[0]?.id||'';wikiRuntime.aiEditingId=wikiRuntime.aiActiveProfileId;
+wikiRuntime.aiFetchedModels=[];wikiRuntime.aiModelDropdownOpen=false;await saveWikiAiProfilesLocal();showPortalToast('已删除配置',1500,false);renderWikiWindowBody();});bodyEl.querySelectorAll('[data-wk-save-ai]').forEach((b)=>{let capturedSel='';b.addEventListener('pointerdown',()=>{const sel=readWikiWindowSelection();capturedSel=(sel&&sel.msgId===b.dataset.wkSaveAi&&sel.text)?sel.text:'';});b.onclick=()=>{const msgObj=wikiRuntime.aiMessages.find((m)=>m.id===b.dataset.wkSaveAi);
+if(!msgObj)return;const excerpt=capturedSel||(wikiRuntime.selDraft?.msgId===msgObj.id?wikiRuntime.selDraft.text:'');capturedSel='';openWikiBookmarkSheet({mode:'create',title:msgObj.promptTitle||(excerpt||msgObj.text).slice(0,24),category:'',content:excerpt||msgObj.text,source:'ai',});};});bodyEl.querySelectorAll('[data-wk-copy-ai]').forEach((b)=>{b.onclick=async()=>{const msgObj=wikiRuntime.aiMessages.find((m)=>m.id===b.dataset.wkCopyAi);
+if(!msgObj)return;const ok=await copyToClipboard(msgObj.text);showPortalToast(ok?'已复制回答':'复制失败',1500,false);};});bodyEl.querySelectorAll('[data-wk-regen-ai]').forEach((b)=>{b.onclick=()=>void regenerateWikiAiMessage(b.dataset.wkRegenAi);});bodyEl.querySelectorAll('[data-wk-del-pair]').forEach((b)=>{b.onclick=()=>void deleteWikiAiMessagePair(b.dataset.wkDelPair);});bodyEl.querySelectorAll('[data-wk-copy-user]').forEach((b)=>{b.onclick=async()=>{const msgObj=wikiRuntime.aiMessages.find((m)=>m.id===b.dataset.wkCopyUser);
+if(!msgObj)return;const ok=await copyToClipboard(msgObj.text);showPortalToast(ok?'已复制提问内容':'复制失败',1500,false);};});bodyEl.querySelectorAll('[data-wk-br-prev]').forEach((b)=>{b.onclick=()=>switchWikiAiBranch(b.dataset.wkBrPrev,-1);});bodyEl.querySelectorAll('[data-wk-br-next]').forEach((b)=>{b.onclick=()=>switchWikiAiBranch(b.dataset.wkBrNext,1);});bodyEl.querySelectorAll('[data-wk-edit-open]').forEach((b)=>{b.onclick=()=>{if(wikiRuntime.aiSending)return;
+const msgObj=wikiRuntime.aiMessages.find((m)=>m.id===b.dataset.wkEditOpen);if(!msgObj)return;wikiRuntime.aiEditingMsgId=msgObj.id;wikiRuntime.aiEditingDraft=msgObj.text;renderWikiWindowBody();const ta=wikiRuntime.winEl?.querySelector(`[data-wk-edit-ta="${msgObj.id}"]`);if(ta){ta.focus();try{ta.setSelectionRange(ta.value.length,ta.value.length);}catch(_){}}};});bodyEl.querySelectorAll('[data-wk-edit-ta]').forEach((ta)=>{ta.addEventListener('input',
+()=>{wikiRuntime.aiEditingDraft=ta.value;});});bodyEl.querySelector('[data-wk-edit-cancel]')?.addEventListener('click',()=>{wikiRuntime.aiEditingMsgId='';wikiRuntime.aiEditingDraft='';renderWikiWindowBody();});bodyEl.querySelector('[data-wk-edit-save]')?.addEventListener('click',(e)=>{const mid=e.currentTarget.dataset.wkEditSave;const ta=bodyEl.querySelector(`[data-wk-edit-ta="${mid}"]`);void saveWikiAiEditedMessage(mid,
+ta?ta.value:wikiRuntime.aiEditingDraft,false);});bodyEl.querySelector('[data-wk-edit-resend]')?.addEventListener('click',(e)=>{const mid=e.currentTarget.dataset.wkEditResend;const ta=bodyEl.querySelector(`[data-wk-edit-ta="${mid}"]`);void saveWikiAiEditedMessage(mid,ta?ta.value:wikiRuntime.aiEditingDraft,true);});const aiInp=bodyEl.querySelector('[data-wk-ai-inp]');if(aiInp){const autoResizeTa=()=>{aiInp.style.height='auto';
+aiInp.style.height=`${Math.min(88,Math.max(22,aiInp.scrollHeight))}px`;};autoResizeTa();aiInp.addEventListener('input',()=>{wikiRuntime.aiInputDraft=aiInp.value||'';autoResizeTa();});aiInp.addEventListener('keydown',(e)=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing&&(W.innerWidth||900)>640){e.preventDefault();void sendWikiAiQuestion();}});}
+bodyEl.querySelector('[data-wk-ai-send]')?.addEventListener('click',()=>void sendWikiAiQuestion());bodyEl.querySelector('[data-wk-ai-stop]')?.addEventListener('click',()=>{if(typeof wikiRuntime.aiAbortFn==='function')wikiRuntime.aiAbortFn();});}else{const bmInp=bodyEl.querySelector('[data-wk-bm-search]');if(bmInp){let comp=false;bmInp.addEventListener('compositionstart',()=>{comp=true;});bmInp.addEventListener('compositionend',
+()=>{comp=false;wikiRuntime.bmSearch=bmInp.value||'';renderWikiWindowBody();});bmInp.addEventListener('input',()=>{if(comp)return;const pos=bmInp.selectionStart;wikiRuntime.bmSearch=bmInp.value||'';renderWikiWindowBody();const nxt=wikiRuntime.winEl?.querySelector('[data-wk-bm-search]');if(nxt){nxt.focus();try{nxt.setSelectionRange(pos,pos);}catch(_){}}});}
+bodyEl.querySelector('[data-wk-bm-new]')?.addEventListener('click',()=>{openWikiBookmarkSheet({mode:'create',title:'',category:wikiRuntime.bmCatFilter!=='全部'?wikiRuntime.bmCatFilter:'',content:'',source:'manual',});});bodyEl.querySelectorAll('[data-wk-bm-cat]').forEach((b)=>{b.onclick=()=>{wikiRuntime.bmCatFilter=b.dataset.wkBmCat||'全部';renderWikiWindowBody();};});bodyEl.querySelectorAll('[data-wk-bm-tgl]').forEach((el)=>{el.onclick=()=>{const id=el.dataset.wkBmTgl;
+if(wikiRuntime.bmExpandedIds.has(id))wikiRuntime.bmExpandedIds.delete(id);else wikiRuntime.bmExpandedIds.add(id);renderWikiWindowBody();};});bodyEl.querySelectorAll('[data-wk-bm-pin]').forEach((b)=>{b.onclick=async()=>{const bm=(state.wikiBookmarks||[]).find((x)=>x.id===b.dataset.wkBmPin);if(!bm)return;bm.pinned=!bm.pinned;bm.updatedAt=Date.now();await saveWikiBookmarksNow();renderWikiWindowBody();};});bodyEl.querySelectorAll('[data-wk-bm-edit]').forEach((b)=>{b.onclick=()=>{const bm=(state.wikiBookmarks||[]).find((x)=>x.id===b.dataset.wkBmEdit);
+if(!bm)return;openWikiBookmarkSheet({mode:'edit',...bm});};});bodyEl.querySelectorAll('[data-wk-bm-copy]').forEach((b)=>{b.onclick=async()=>{const bm=(state.wikiBookmarks||[]).find((x)=>x.id===b.dataset.wkBmCopy);if(!bm)return;const ok=await copyToClipboard(`${bm.title}\n${bm.content}`);showPortalToast(ok?'已复制书签内容':'复制失败',1500,false);};});bodyEl.querySelectorAll('[data-wk-bm-del]').forEach((b)=>{b.onclick=async()=>{const bm=(state.wikiBookmarks||[]).find((x)=>x.id===b.dataset.wkBmDel);
+if(!bm||!W.confirm(`确认删除书签「${bm.title}」吗？`))return;state.wikiBookmarks=(state.wikiBookmarks||[]).filter((x)=>x.id!==bm.id);wikiRuntime.bmExpandedIds.delete(bm.id);await saveWikiBookmarksNow();showPortalToast('已删除书签',1500,false);renderWikiWindowAll();};});}}
 function hideMemCountdownBubble(){const wasVisible=Boolean(memRuntime.countdownVisible);cancelAnimationFrame(memRuntime.countdownRaf);memRuntime.countdownRaf=0;memRuntime.countdownVisible=false;memRuntime.countdownHoverPaused=false;const popEl=memRuntime.portalShadow&&memRuntime.portalShadow.querySelector('#rbh-mem-pop');if(popEl){popEl.hidden=true;popEl.classList.remove('is-paused');}
 if(wasVisible&&memRuntime.pendingRound1AskMid){const pendMid=memRuntime.pendingRound1AskMid;clearTimeout(memRuntime.round1AskTimer);memRuntime.round1AskTimer=setTimeout(()=>{memRuntime.round1AskTimer=0;const cNow=getActiveChatContext();if(!cNow||cNow.momentId!==pendMid||!memZoneCfg.enabled||getEffectiveMemMode(pendMid)!=='memory')return;if(memRuntime.panelOpen||memRuntime.countdownVisible||memRuntime.isStreaming)return;
 if(memZoneCfg.cardMemTypeByMoment[pendMid]!=='unsure'){memRuntime.pendingRound1AskMid='';return;}
@@ -13987,6 +15255,20 @@ const boostOpen=Boolean(!nonVip&&qtState.boostExpanded);const activeSlotCount=(g
 
       ${renderQuickToolExtrasHubSectionHtml()}
 
+      <button type="button" class="rbh-qt-wiki-bar" data-qt-open-wiki="1" title="打开独立悬浮「百科×搜索」窗口（中文维基 + AI 问答 + 书签库，支持最小化为小月亮上方云朵）">
+        <span style="display:inline-flex;align-items:center;gap:7px;min-width:0;">
+          <span style="width:24px;height:24px;border-radius:8px;background:linear-gradient(135deg,#92B5DF,#749DCF);color:#fff;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;box-shadow:0 2px 6px rgba(116,157,207,0.34);">${ico('book')}</span>
+          <span style="display:flex;flex-direction:column;gap:1px;min-width:0;">
+            <span style="font-size:11.5px;font-weight:800;color:#2E4B72;">百科×搜索</span>
+            <span style="font-size:9.5px;color:#6E84A0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">AI 问答 · 中文维基 · 随身书签（可悬浮缩成小云朵）</span>
+          </span>
+        </span>
+        <span style="display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;">
+          <span style="font-size:10px;font-weight:750;color:#4B72A3;background:rgba(255,255,255,0.88);border:1px solid rgba(182,206,234,0.82);border-radius:999px;padding:1.5px 7px;">${(state.wikiBookmarks||[]).length} 书签</span>
+          <span style="font-size:13px;color:#7EA5D5;font-weight:700;">›</span>
+        </span>
+      </button>
+
       <div class="rbh-qt-foot-grid">
         <div class="rbh-qt-foot-row" title="在月亮下方渐显当前模型（断线红灯常亮）">
           <div class="rbh-qt-fold-meta">
@@ -14046,8 +15328,9 @@ renderMemPortalFabAndPanel();state.extrasTab=k;openPanelAnimated();navigateTo('e
 };});panelEl.querySelectorAll('[data-qt-ex-prev]').forEach((b)=>{b.onclick=()=>{const id=b.dataset.qtExPrev||'';qtState.extrasPreviewId=qtState.extrasPreviewId===id?'':id;rerenderKeepQtScroll();};});panelEl.querySelectorAll('[data-qt-ex-copy]').forEach((b)=>{b.onclick=async(e)=>{e.stopPropagation();const list=getExtrasListByKind(b.dataset.qtExKind);const it=list.find((x)=>x.id===b.dataset.qtExCopy);if(!it)return;const ok=await copyToClipboard(it.content||'');
 showMemPortalToast(ok?'已复制正文':'复制失败',ok?'ok':'warn');};});panelEl.querySelectorAll('[data-qt-cmd-once]').forEach((chk)=>{chk.onchange=(e)=>{e.stopPropagation();const id=chk.dataset.qtCmdOnce||'';if(!id||extrasRuntime.longIds.has(id))return;if(chk.checked)extrasRuntime.onceIds.add(id);else extrasRuntime.onceIds.delete(id);pushQuickCmdBridgeConfig();syncMoonCmdNebulaUI();rerenderKeepQtScroll();};});panelEl.querySelectorAll('[data-qt-cmd-long]').forEach((b)=>{b.onclick=(e)=>{e.stopPropagation();
 const id=b.dataset.qtCmdLong||'';if(!id)return;if(extrasRuntime.longIds.has(id)){extrasRuntime.longIds.delete(id);}else{extrasRuntime.longIds.add(id);extrasRuntime.onceIds.delete(id);}
-pushQuickCmdBridgeConfig();syncMoonCmdNebulaUI();rerenderKeepQtScroll();};});panelEl.querySelectorAll('[data-qt-story-fill]').forEach((b)=>{b.onclick=(e)=>{e.stopPropagation();const it=state.extraStories.find((x)=>x.id===b.dataset.qtStoryFill);if(it)void fillExtraStoryIntoChatInput(it,true);};});panelEl.querySelector('#qt-cap-sw')?.addEventListener('click',()=>{setQtCapsulePref(!qtState.showCapsule);renderMemPortalFabAndPanel();
-});panelEl.querySelector('#qt-at-sw')?.addEventListener('click',()=>{mmCfg.ancientTimeEnabled=!(mmCfg.ancientTimeEnabled!==false);saveModelMonitorCfg();if(typeof syncAncientTimeRuntime==='function')syncAncientTimeRuntime();renderMemPortalFabAndPanel();});}
+pushQuickCmdBridgeConfig();syncMoonCmdNebulaUI();rerenderKeepQtScroll();};});panelEl.querySelectorAll('[data-qt-story-fill]').forEach((b)=>{b.onclick=(e)=>{e.stopPropagation();const it=state.extraStories.find((x)=>x.id===b.dataset.qtStoryFill);if(it)void fillExtraStoryIntoChatInput(it,true);};});panelEl.querySelector('[data-qt-open-wiki]')?.addEventListener('click',()=>{memRuntime.panelOpen=false;memRuntime.panelManualPos=null;
+renderMemPortalFabAndPanel();if(typeof openWikiSearchWindow==='function')openWikiSearchWindow();});panelEl.querySelector('#qt-cap-sw')?.addEventListener('click',()=>{setQtCapsulePref(!qtState.showCapsule);renderMemPortalFabAndPanel();});panelEl.querySelector('#qt-at-sw')?.addEventListener('click',()=>{mmCfg.ancientTimeEnabled=!(mmCfg.ancientTimeEnabled!==false);saveModelMonitorCfg();if(typeof syncAncientTimeRuntime==='function')syncAncientTimeRuntime();
+renderMemPortalFabAndPanel();});}
 function renderMemPortalFabAndPanel(){const sh=ensureMemPortal();const panelEl=sh.querySelector('#rbh-mem-panel');updateMemFabPendingDot();updateQuickToolCapsuleUI();if(!panelEl)return;if(!memRuntime.panelOpen||!memZoneCfg.enabled||!getActiveChatContext()){memRuntime.panelManualPos=null;qtState.boostExpanded=false;qtState.instExpanded=false;qtState.unlockExpanded=false;qtState.extrasDrawer='';closeQuickToolUnlockPop();
 panelEl.hidden=true;syncMoonCmdNebulaUI();return;}
 const ctx=getActiveChatContext();const mid=ctx.momentId;const mode=getEffectiveMemMode(mid);const activeView=memRuntime.activePortalView==='quick'?'quick':mode;const snap=snapshotMemDraft();const pInfo=memRuntime.personaRuleByMoment.get(mid);const N=Math.max(3,Number(memZoneCfg.shortThreshold)||10);const M=Math.max(3,Number(memZoneCfg.longThreshold)||10);const showPm=Boolean(memZoneCfg.enablePermanent||snap.pm.length>0);
@@ -14755,9 +16038,9 @@ item.replace);}
 loadModelMonitorCfg();void openPersistIdb().then(()=>loadAccountVault()).then(()=>loadCachedDataForAccount()).then(async()=>{updateGuideWarnDot();renderAll();installChatRouteWatcher();mmRestartPollTimer();if(mmShouldPollBeActive()&&!state.modelsLoaded&&!state.modelsLoading){void loadModelsList(false,{silentRender:true,fromPoll:true});}
 void requestBrowserStoragePersist();void refreshBrowserStorageEstimate(true);await Promise.race([syncCurrentUserSnapshot(true).catch(()=>null),sleep(4500)]);psBoot();void checkPlazaMetaLazy(false);});}
 const PS_CONFIG='rbh_ps_config_1';const PS_FILE='rubii-private/v1.json';const PS_PARTS_DIR='rubii-private/parts/';const PS_BASE='rbh_ps_baseline_1';const PS_RECOVERY='rbh_ps_recovery_1';const PS_UNREAD_KEY='rbh_ps_unread_v1';const psHasOwn=(obj,k)=>Object.prototype.hasOwnProperty.call(obj,k);const psGlobal=[SHARED_AUTHOR_CACHE_KEY,SHARED_AUTHOR_SHORT_IDS_KEY,SHARED_ORIG_NAMES_KEY,SHARED_PINNED_AUTHORS_KEY,SHARED_PERSONA_TEMPLATES_KEY,
-SHARED_GLOBAL_PROMPTS_KEY,SHARED_CUSTOM_SEPS_KEY,SHARED_END_TAGS_KEY,SHARED_DEFAULT_SEP_KEY,SHARED_DEFAULT_MEM_RULE_KEY,SHARED_MEM_END_MARKERS_KEY,SHARED_QUICK_CMDS_KEY,SHARED_EXTRA_STORIES_KEY,SHARED_EXTRAS_GROUPS_KEY,MM_CFG_STORAGE_KEY,];const psScopedBase=['items_v1','chat_meta_v1','remarks_v1','pv_hidden_v1','personas_v1','mem_zone_v1'];const psScopedVirtual=['items_v1#authors','items_v1#chars','items_v1#moments',
-'items_v1#collections','items_v1#col_items','items_v1#prefs','chat_meta_v1#sessions','remarks_v1#authors','remarks_v1#moments','pv_hidden_v1','personas_v1#list','personas_v1#bindings','mem_zone_v1',];let psUnreadIds=new Set();function loadPsUnreadIds(){try{const raw=W.localStorage.getItem(PS_UNREAD_KEY);const arr=raw?JSON.parse(raw):[];psUnreadIds=new Set(Array.isArray(arr)?arr.filter(Boolean).map(String):[]);}catch(_){psUnreadIds=new Set();
-}}
+SHARED_GLOBAL_PROMPTS_KEY,SHARED_CUSTOM_SEPS_KEY,SHARED_END_TAGS_KEY,SHARED_DEFAULT_SEP_KEY,SHARED_DEFAULT_MEM_RULE_KEY,SHARED_MEM_END_MARKERS_KEY,SHARED_QUICK_CMDS_KEY,SHARED_EXTRA_STORIES_KEY,SHARED_EXTRAS_GROUPS_KEY,MM_CFG_STORAGE_KEY,WIKI_BOOKMARKS_KEY,WIKI_AI_MSGS_KEY,WIKI_AI_PRESET_KEY,];const psScopedBase=['items_v1','chat_meta_v1','remarks_v1','pv_hidden_v1','personas_v1','mem_zone_v1'];const psScopedVirtual=['items_v1#authors',
+'items_v1#chars','items_v1#moments','items_v1#collections','items_v1#col_items','items_v1#prefs','chat_meta_v1#sessions','remarks_v1#authors','remarks_v1#moments','pv_hidden_v1','personas_v1#list','personas_v1#bindings','mem_zone_v1',];let psUnreadIds=new Set();function loadPsUnreadIds(){try{const raw=W.localStorage.getItem(PS_UNREAD_KEY);const arr=raw?JSON.parse(raw):[];psUnreadIds=new Set(Array.isArray(arr)?arr.filter(Boolean).map(String):[]);
+}catch(_){psUnreadIds=new Set();}}
 function savePsUnreadIds(){try{W.localStorage.setItem(PS_UNREAD_KEY,JSON.stringify([...psUnreadIds].slice(-300)));}catch(_){}}
 function markPsUnreadPersonaIds(ids){let changed=false;for(const id of(ids||[])){const s=String(id||'').trim();if(s&&!psUnreadIds.has(s)){psUnreadIds.add(s);changed=true;}}
 if(changed)savePsUnreadIds();}
@@ -14841,9 +16124,11 @@ const label='上传分块 '+(i+1)+'/'+n+' · 本块 '+psSize(piece.length);let i
 if(!/^[a-f0-9]{40}$/.test(id))throw Error('云端文件缺少分块编号');psCache(c,id,piece);pending.ids.push(id);pending.offset+=piece.length;partBytes+=piece.length;}
 updated={base:index.base,parts:[...index.parts,{ids:pending.ids,hash}],tail:[]};text=await seal(updated);}
 const psSummarizeOps=(opList)=>{const cats=new Set();for(const op of opList||[]){const p=op[0]||[];if(p[0]==='accounts')cats.add('账号资料');else if(p[0]==='conflicts')cats.add('冲突清理');else if(p[0]==='stores'){const k=String(p[1]||'');if(k.endsWith('_personas_v1#list')||k.endsWith('_personas_v1#bindings'))cats.add('人设库');else if(k===SHARED_PERSONA_TEMPLATES_KEY)cats.add('人设储存库');else if(k===SHARED_GLOBAL_PROMPTS_KEY)cats.add('通用指令');
-else if(k===SHARED_QUICK_CMDS_KEY||k===SHARED_EXTRA_STORIES_KEY||k===SHARED_EXTRAS_GROUPS_KEY)cats.add('番外与指令库');else if(k.endsWith('_mem_zone_v1'))cats.add('记忆区');else if(k.includes('_remarks_v1'))cats.add('备注');else if(k.includes('_items_v1')||k.includes('_chat_meta_v1')||k.endsWith('_pv_hidden_v1'))cats.add('角色与存档');else cats.add('偏好设置');}}
+else if(k===SHARED_QUICK_CMDS_KEY||k===SHARED_EXTRA_STORIES_KEY||k===SHARED_EXTRAS_GROUPS_KEY)cats.add('番外与指令库');else if(k===WIKI_BOOKMARKS_KEY)cats.add('百科书签');else if(k===WIKI_AI_MSGS_KEY||k===WIKI_AI_PRESET_KEY)cats.add('AI问答记录');else if(k.endsWith('_mem_zone_v1'))cats.add('记忆区');else if(k.includes('_remarks_v1'))cats.add('备注');else if(k.includes('_items_v1')||k.includes('_chat_meta_v1')||k.endsWith('_pv_hidden_v1'))cats.add('角色与存档');
+else cats.add('偏好设置');}}
 const arr=[...cats];return arr.length?('同步：'+arr.slice(0,4).join('、')+(arr.length>4?' 等':'')):'Encrypted sync';};check();await psPut(c,PS_FILE,text,r.sha,'上传索引 · '+psSize(text.length),false,psSummarizeOps(ops));psPending=null;return' · 本次上传 '+psSize(partBytes+text.length);}
-function psIsListKey(k=''){const s=String(k||'');return s===SHARED_GLOBAL_PROMPTS_KEY||s===SHARED_PERSONA_TEMPLATES_KEY||s===SHARED_CUSTOM_SEPS_KEY||s===SHARED_QUICK_CMDS_KEY||s===SHARED_EXTRA_STORIES_KEY||s.endsWith('_personas_v1#list')||s.endsWith('_items_v1#authors')||s.endsWith('_items_v1#chars')||s.endsWith('_items_v1#moments')||s.endsWith('_items_v1#collections')||s.endsWith('_chat_meta_v1#sessions');}
+function psIsListKey(k=''){const s=String(k||'');return s===SHARED_GLOBAL_PROMPTS_KEY||s===SHARED_PERSONA_TEMPLATES_KEY||s===SHARED_CUSTOM_SEPS_KEY||s===SHARED_QUICK_CMDS_KEY||s===SHARED_EXTRA_STORIES_KEY||s===WIKI_BOOKMARKS_KEY||s===WIKI_AI_MSGS_KEY||s.endsWith('_personas_v1#list')||s.endsWith('_items_v1#authors')||s.endsWith('_items_v1#chars')||s.endsWith('_items_v1#moments')||s.endsWith('_items_v1#collections')||s.endsWith('_chat_meta_v1#sessions');
+}
 function psPack(v,k=''){if(Array.isArray(v)){const idField=k.endsWith('#collections')?'_id':(k.endsWith('#sessions')?'sessionId':'id');const hasIds=v.length>0&&v.every((x)=>x&&typeof x==='object'&&x[idField]!=null);if(hasIds||(v.length===0&&psIsListKey(k))){return{type:'list',items:Object.fromEntries(v.map((x)=>[String(x[idField]),x]))};}
 return{type:'single',items:{value:v}};}
 if(v&&typeof v==='object'&&!Array.isArray(v))return{type:'map',items:v};return{type:'single',items:{value:v}};}
@@ -14933,7 +16218,7 @@ const pListKey=`${prefix}personas_v1#list`;const pBindKey=`${prefix}personas_v1#
 const memKey=`${prefix}mem_zone_v1`;if(!psEq(before.stores[memKey],after.stores[memKey])&&after.stores[memKey]){const prevMem=(await readLocalJson(memKey))||{};const nextMem={...psUnpack(after.stores[memKey])};if(prevMem&&prevMem.sessionsPool&&typeof prevMem.sessionsPool==='object'){nextMem.sessionsPool=prevMem.sessionsPool;}
 if(!await storeSet(memKey,nextMem))throw Error('本地写入失败');if(isCur)refreshMem=true;}}
 if(refreshAccount){await loadCachedDataForAccount();}else if(refreshMem){await loadMemZoneConfigForAccount();}
-if(uiReady){updateGuideWarnDot();if(['home','accounts','personas','extras','memory','roles','archives','collections'].includes(state.view))renderAll();if(memRuntime.panelOpen&&typeof renderMemPortalFabAndPanel==='function')renderMemPortalFabAndPanel();}
+if(uiReady){updateGuideWarnDot();if(['home','accounts','personas','extras','memory','roles','archives','collections'].includes(state.view))renderAll();if(memRuntime.panelOpen&&typeof renderMemPortalFabAndPanel==='function')renderMemPortalFabAndPanel();if(typeof wikiRuntime==='object'&&wikiRuntime&&wikiRuntime.open&&typeof renderWikiWindowAll==='function')renderWikiWindowAll();}
 if(psView&&typeof psView.refreshSummary==='function')psView.refreshSummary();return syncedUnreadIds.length;}
 async function psComputeLocalFingerprint(preCollected=null){const raw=preCollected?psClone(preCollected):await psCollect();const stripKeys=(obj,keys)=>{if(!obj||typeof obj!=='object'||Array.isArray(obj))return obj;const out={};for(const[k,v]of Object.entries(obj)){if(!keys.includes(k))out[k]=v;}
 return out;};const accounts={};for(const[k,v]of Object.entries(raw.accounts||{})){accounts[k]=stripKeys(v,['infoUpdatedAt','lastUsedAt']);}
@@ -15041,8 +16326,8 @@ for(let attempt=0;attempt<3;attempt++){if(attempt>0){psSay(`本地刚有更新�
 if(activeBusy()){psSchedule();psSay('本地操作结束后重试','warn');return false;}
 await flushPendingSaves();const baseRaw=JSON.parse(await gmVaultGet(PS_BASE,'null'));const base=baseRaw&&baseRaw.repo===conf.repo&&baseRaw.packet&&baseRaw.packet.salt===conf.salt?await psCrypt(conf,baseRaw.packet,true,'baseline'):psEmpty();const rev=psRev;const local=await psCollect();if(!psEq(base,psEmpty())&&Object.keys(base.accounts||{}).length&&!Object.keys(local.accounts).length){local.accounts=base.accounts;}
 if(!restoreRef&&!pick&&!manualUpload&&!psEq(base,psEmpty())){const psCountPack=(pk)=>{if(!pk||typeof pk!=='object')return 0;if(pk.type==='list'||pk.type==='map')return Object.keys(pk.items||{}).length;if(pk.type==='single'&&Array.isArray(pk.items&&pk.items.value))return pk.items.value.length;return 0;};const critLabelMap=[{test:(k)=>k.endsWith('_personas_v1#list'),name:'时刻人设库'},{test:(k)=>k===SHARED_PERSONA_TEMPLATES_KEY,
-name:'共享人设库'},{test:(k)=>k===SHARED_GLOBAL_PROMPTS_KEY,name:'通用指令库'},{test:(k)=>k===SHARED_QUICK_CMDS_KEY,name:'快捷指令库'},{test:(k)=>k===SHARED_EXTRA_STORIES_KEY,name:'番外库'},{test:(k)=>k.includes('_remarks_v1#'),name:'备注'},{test:(k)=>k.endsWith('_items_v1#authors')||k.endsWith('_items_v1#chars')||k.endsWith('_items_v1#moments'),name:'关注/收藏缓存'},];const wipedNames=[];let coreBaseTotal=0;let coreLocalTotal=0;for(const[sk,
-bPack]of Object.entries(base.stores||{})){const hit=critLabelMap.find((x)=>x.test(sk));if(!hit)continue;const bCnt=psCountPack(bPack);const lCnt=psCountPack(local.stores&&local.stores[sk]);const isCoreAsset=!sk.includes('_items_v1#');if(isCoreAsset){coreBaseTotal+=bCnt;coreLocalTotal+=lCnt;}
+name:'共享人设库'},{test:(k)=>k===SHARED_GLOBAL_PROMPTS_KEY,name:'通用指令库'},{test:(k)=>k===SHARED_QUICK_CMDS_KEY,name:'快捷指令库'},{test:(k)=>k===SHARED_EXTRA_STORIES_KEY,name:'番外库'},{test:(k)=>k===WIKI_BOOKMARKS_KEY,name:'百科书签库'},{test:(k)=>k===WIKI_AI_MSGS_KEY,name:'问AI对话记录'},{test:(k)=>k.includes('_remarks_v1#'),name:'备注'},{test:(k)=>k.endsWith('_items_v1#authors')||k.endsWith('_items_v1#chars')||k.endsWith('_items_v1#moments'),
+name:'关注/收藏缓存'},];const wipedNames=[];let coreBaseTotal=0;let coreLocalTotal=0;for(const[sk,bPack]of Object.entries(base.stores||{})){const hit=critLabelMap.find((x)=>x.test(sk));if(!hit)continue;const bCnt=psCountPack(bPack);const lCnt=psCountPack(local.stores&&local.stores[sk]);const isCoreAsset=!sk.includes('_items_v1#')&&sk!==WIKI_AI_MSGS_KEY;if(isCoreAsset){coreBaseTotal+=bCnt;coreLocalTotal+=lCnt;}
 if(bCnt>=3&&lCnt===0){const physKey=sk.split('#')[0];if(!userExplicitEmptyKeys.has(physKey)){if(!wipedNames.includes(hit.name))wipedNames.push(`${hit.name}(原${bCnt}条)`);}}}
 const massCoreDrop=coreBaseTotal>=6&&coreLocalTotal<=Math.floor(coreBaseTotal*0.2)&&(coreBaseTotal-coreLocalTotal)>=5;if(wipedNames.length||massCoreDrop){const reasonStr=wipedNames.length?wipedNames.join('、'):`核心资料从 ${coreBaseTotal} 条骤降至 ${coreLocalTotal} 条`;addDiagLog('warn','私人云同步安全熔断：已阻止异常空数据上传',reasonStr);psSay(`安全熔断：本机 ${reasonStr} 异常归零，已暂停同步防覆盖云端，请点「历史备份」恢复`,'warn');if(uiReady)showToast('云同步安全熔断：检测到本机资料异常归零，已拦截上传，请点「历史备份」恢复',
 'warn');return false;}}
@@ -15266,7 +16551,7 @@ const host=document.createElement('div');host.id='rbh-ps-portal-host';host.style
       .ps-scope-row { display: flex; align-items: baseline; gap: 6px; line-height: 1.48; }
       .ps-scope-tag {
         flex: 0 0 60px; font-size: 10.5px; font-weight: 800; color: #3B5B84;
-        background: rgba(226, 237, 250, 0.75); border-radius: 7px; padding: 1px 6px; text-align: center;
+        background: rgba(226, 237, 250, 0.75); border-radius: 7px; padding: 1px 6px; text-align: center; white-space: nowrap;
       }
       .ps-scope-val { flex: 1 1 auto; min-width: 0; color: #4A5A6D; }
       .ps-scope-foot { font-size: 10px; color: #8594A6; padding-top: 2px; }
@@ -15455,13 +16740,15 @@ const host=document.createElement('div');host.id='rbh-ps-portal-host';host.style
 q('ps-toggle-cfg').textContent=editing?'取消修改':'修改配置';q('ps-form-box').hidden=connected&&!editing;q('ps-save-row').hidden=connected&&!editing;q('ps-cancel').hidden=!connected;q('ps-save-lbl').textContent=connected?'验证并保存':'连接并合并';q('ps-pat').value='';q('ps-pass').value='';q('ps-pat').placeholder=connected?'新令牌（留空沿用当前令牌）':'粘贴仅限该仓库的 Fine-grained Token';q('ps-pass').placeholder=connected?'新口令（留空沿用当前口令）':'输入同步口令（兼容 10 位老口令）';
 q('ps-act-row').hidden=!connected||editing;q('ps-tools-row').hidden=!connected||editing;const scopeBox=q('ps-scope-box');if(scopeBox){scopeBox.hidden=!connected||editing;if(!scopeBox.hidden){const pCnt=(state.personas||[]).length;const tCnt=(state.personaTemplates||[]).length;const gCnt=(state.globalPrompts||[]).length;const bindCnt=Object.keys(state.personaBindings||{}).length;const charCnt=state.charsMap.size;const momCnt=state.momentsMap.size;
 const remCnt=state.authorRemarkMap.size+state.momentRemarkMap.size;const pinCnt=state.pinnedAuthorIds.size;const accCnt=(state.savedAccounts||[]).length;const sessCnt=(state.sessions||[]).length;const memOn=memZoneCfg&&memZoneCfg.enabled?'已开启':'未开启';const memMode=memZoneCfg&&memZoneCfg.defaultMode==='memory'?'记忆区':'归档工具';const nLim=(memZoneCfg&&Number(memZoneCfg.shortThreshold))||10;const mLim=(memZoneCfg&&Number(memZoneCfg.longThreshold))||10;
-const presetCnt=memZoneCfg&&Array.isArray(memZoneCfg.customPresets)?memZoneCfg.customPresets.length:0;const cmdCnt=(state.quickCmds||[]).length;const storyCnt=(state.extraStories||[]).length;const briefEl=q('ps-scope-brief');if(briefEl)briefEl.textContent=`人设 ${pCnt} · 番外指令 ${cmdCnt+storyCnt} · 记忆区 · 备注 ${remCnt} · 账号 ${accCnt}`;const bodyEl=q('ps-scope-body');if(bodyEl){bodyEl.innerHTML=`
+const presetCnt=memZoneCfg&&Array.isArray(memZoneCfg.customPresets)?memZoneCfg.customPresets.length:0;const cmdCnt=(state.quickCmds||[]).length;const storyCnt=(state.extraStories||[]).length;const wikiBmCnt=Array.isArray(state.wikiBookmarks)?state.wikiBookmarks.length:0;const wikiAiCnt=(typeof wikiRuntime==='object'&&wikiRuntime&&Array.isArray(wikiRuntime.aiMessages))?wikiRuntime.aiMessages.filter((m)=>m&&!m.isErr&&!m.error).length:0;
+const briefEl=q('ps-scope-brief');if(briefEl)briefEl.textContent=`人设 ${pCnt} · 番外指令 ${cmdCnt+storyCnt} · 百科书签 ${wikiBmCnt} · 记忆区 · 账号 ${accCnt}`;const bodyEl=q('ps-scope-body');if(bodyEl){bodyEl.innerHTML=`
               <div class="ps-scope-row"><span class="ps-scope-tag">人设指令</span><span class="ps-scope-val">时刻人设 ${pCnt} · 共享人设库 ${tCnt} · 通用指令 ${gCnt} · 绑定 ${bindCnt}</span></div>
               <div class="ps-scope-row"><span class="ps-scope-tag">番外指令</span><span class="ps-scope-val">指令库 ${cmdCnt} 条 · 番外库 ${storyCnt} 条（含自定义分组）</span></div>
+              <div class="ps-scope-row"><span class="ps-scope-tag">百科搜索</span><span class="ps-scope-val">书签 ${wikiBmCnt} 条 · 问 AI 对话 ${wikiAiCnt} 条与预设（不含 API Key）</span></div>
               <div class="ps-scope-row"><span class="ps-scope-tag">记忆区</span><span class="ps-scope-val">${memOn} · 默认${memMode} · 短期${nLim}条 / 长期${mLim}条${presetCnt?` · 自定义预设 ${presetCnt}`:''}</span></div>
               <div class="ps-scope-row"><span class="ps-scope-tag">角色备注</span><span class="ps-scope-val">角色 ${charCnt} · 时刻 ${momCnt} · 备注 ${remCnt} · 置顶作者 ${pinCnt}</span></div>
               <div class="ps-scope-row"><span class="ps-scope-tag">账号存档</span><span class="ps-scope-val">账号列表 ${accCnt}（不含密码） · 历史对话目录 ${sessCnt} 条</span></div>
-              <div class="ps-scope-foot">注：账号密码、登录令牌、聊天正文与本地会话记忆草稿不会上传。</div>
+              <div class="ps-scope-foot">注：账号密码、登录令牌、API Key、聊天正文与本地会话记忆草稿不会上传。</div>
             `;}}}
 q('ps-drawer').hidden=true;};let pushCheckSeq=0;const refreshBusy=(busy)=>{const b=Boolean(busy);const nowBtn=q('ps-now');const pushBtn=q('ps-push');const offBtn=q('ps-off');if(nowBtn)nowBtn.disabled=b;if(offBtn)offBtn.disabled=b;if(pushBtn&&b){pushBtn.disabled=true;pushBtn.classList.remove('is-synced');}};const refreshPushState=async()=>{const btn=q('ps-push');if(!btn||!current||!current.repo||editing)return;if(psBusy){btn.disabled=true;
 btn.classList.remove('is-synced');return;}
