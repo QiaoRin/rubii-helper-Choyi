@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Rubii小助手ᗜ×ᗜ
 // @namespace    local.choyi.rubii.helper
-// @version      7.0.7
+// @version      7.0.8
 // @author       Choyi
 // @description  Rubii 多账号管理与每日静默签到、角色总览与选模型一键SayHi、按作者与角色三层整理、网页当前页快藏、官方收藏夹管理与历史存档整理。作者 Choyi，禁止二传二改，仅限交流学习使用。
 // @updateURL    https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js
@@ -30,16 +30,16 @@
 // @noframes
 // ==/UserScript==
 // 作者：Choyi | 禁止二传二改，仅限交流学习使用
-(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV707';
-const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V707__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'7.0.7';
+(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV708';
+const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V708__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'7.0.8';
 const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';
 const UPDATE_CHECK_KEY='rbh_cloud_update_check_v1';const UPDATE_CHECK_INTERVAL_MS=30*60*1000;const DEFAULT_RUBII_MODELS=[{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-plus',baseModel:'rubii-plus',name:'布丁',baseName:'布丁',label:'',price:1.0,fixPrice:2.0,per1k:0.1,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},
 {series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-pro',baseModel:'rubii-pro',name:'马卡龙',baseName:'马卡龙',label:'',price:2.0,fixPrice:4.0,per1k:0.2,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},
 {series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultra',baseModel:'rubii-ultra',name:'芭菲',baseName:'芭菲',label:'',price:3.0,fixPrice:6.0,per1k:0.3,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},
 {series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultimate',baseModel:'rubii-ultimate',name:'舒芙蕾',baseName:'舒芙蕾',label:'',price:5.0,fixPrice:10.0,per1k:0.5,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},
-];const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v7.0.7',date:'2026-12-29',items:['新增三端共享云同步、管理三端云与回收站、以及加密连接文件一键迁移',
-],},{version:'v7.0.6',date:'2026-12-28',items:['指令广场升级：新增创作者申请审核、顶栏筛选与一键入库番外库',],},{version:'v7.0.5',date:'2026-12-27',items:['聊框草稿防丢提示，统一美化询问弹窗与网页面具防截断',],},{version:'v7.0.4',date:'2026-12-26',items:['对话整理新增「聊天存档」，修复阅读模式折叠栏间距',],},{version:'v7.0.3',
-date:'2026-12-25',items:['新增同步飘字与 NEW 提醒',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));
+];const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v7.0.8',date:'2026-12-29',items:['优化三端共享云平台来源显示与跨端防重复同步',
+],},{version:'v7.0.7',date:'2026-12-29',items:['新增三端共享云同步、管理三端云与回收站、以及加密连接文件一键迁移',],},{version:'v7.0.6',date:'2026-12-28',items:['指令广场升级：新增创作者申请审核、顶栏筛选与一键入库番外库',],},{version:'v7.0.5',date:'2026-12-27',items:['聊框草稿防丢提示，统一美化询问弹窗与网页面具防截断',],},{version:'v7.0.4',
+date:'2026-12-26',items:['对话整理新增「聊天存档」，修复阅读模式折叠栏间距',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));
 const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();}catch(_){}
 return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,(c)=>{const r=(Math.random()*16)|0;const v=c==='x'?r:((r&0x3)|0x8);return v.toString(16);});}
 const SVG_ICONS={back:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',close:'<svg class="rbh-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',resize:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
@@ -978,7 +978,7 @@ const rawPins=await storeGet(SHARED_PINNED_AUTHORS_KEY,null);const pinsArr=typeo
 }
 const rawTpl=await storeGet(SHARED_PERSONA_TEMPLATES_KEY,null);const tplArr=typeof rawTpl==='string'?JSON.parse(rawTpl):rawTpl;if(Array.isArray(tplArr)){state.personaTemplates=tplArr.filter((t)=>t&&t.id).map(normalizePersonaTemplate);}
 const rawGp=await storeGet(SHARED_GLOBAL_PROMPTS_KEY,null);const gpArr=typeof rawGp==='string'?JSON.parse(rawGp):rawGp;if(Array.isArray(gpArr)){state.globalPrompts=gpArr.filter((g)=>g&&g.id).map((g)=>({id:String(g.id),name:String(g.name||'未命名指令'),
-content:String(g.content||''),updatedAt:Number(g.updatedAt||Date.now()),}));}
+content:String(g.content||''),...(g.triPlatform?{triPlatform:String(g.triPlatform).trim()}:{}),updatedAt:Number(g.updatedAt||Date.now()),}));}
 const rawSeps=await storeGet(SHARED_CUSTOM_SEPS_KEY,null);const sepsArr=typeof rawSeps==='string'?JSON.parse(rawSeps):rawSeps;if(Array.isArray(sepsArr)){state.customSeparators=sepsArr.filter((s)=>s&&s.id&&s.text&&String(s.text).trim()!=='----'&&String(s.text).trim()!=='---').map((s)=>({id:String(s.id),
 name:String(s.name||s.text).slice(0,32),text:String(s.text),}));}
 const rawTags=await storeGet(SHARED_END_TAGS_KEY,null);const tagsArr=typeof rawTags==='string'?JSON.parse(rawTags):rawTags;if(Array.isArray(tagsArr)){state.customEndTags=[...new Set(tagsArr.map((x)=>String(x||'').trim()).filter(Boolean))];}
@@ -989,9 +989,9 @@ const rawMt=String(defMrObj.memSepText||'');state.defaultMemRuleCfg={memSepMode:
 const rawMemEnds=await storeGet(SHARED_MEM_END_MARKERS_KEY,null);const memEndsArr=typeof rawMemEnds==='string'?JSON.parse(rawMemEnds):rawMemEnds;if(Array.isArray(memEndsArr)){state.customMemEndMarkers=[...new Set(memEndsArr.map((x)=>String(x||'').trim()).filter(Boolean))];
 }
 const rawQc=await storeGet(SHARED_QUICK_CMDS_KEY,null);const qcArr=typeof rawQc==='string'?JSON.parse(rawQc):rawQc;if(Array.isArray(qcArr)){state.quickCmds=qcArr.filter((x)=>x&&x.id).map((x)=>({id:String(x.id),group:String(x.group||'').replace(/\s+/g,' ').trim().slice(0,24),
-remark:String(x.remark||'').trim().slice(0,48),content:String(x.content||''),updatedAt:Number(x.updatedAt||Date.now()),}));}
+remark:String(x.remark||'').trim().slice(0,48),content:String(x.content||''),...(x.triPlatform?{triPlatform:String(x.triPlatform).trim()}:{}),updatedAt:Number(x.updatedAt||Date.now()),}));}
 const rawEs=await storeGet(SHARED_EXTRA_STORIES_KEY,null);const esArr=typeof rawEs==='string'?JSON.parse(rawEs):rawEs;if(Array.isArray(esArr)){state.extraStories=esArr.filter((x)=>x&&x.id).map((x)=>({id:String(x.id),group:String(x.group||'').replace(/\s+/g,' ').trim().slice(0,24),
-remark:String(x.remark||'').trim().slice(0,48),content:String(x.content||''),updatedAt:Number(x.updatedAt||Date.now()),}));}
+remark:String(x.remark||'').trim().slice(0,48),content:String(x.content||''),...(x.triPlatform?{triPlatform:String(x.triPlatform).trim()}:{}),updatedAt:Number(x.updatedAt||Date.now()),}));}
 const rawEg=await storeGet(SHARED_EXTRAS_GROUPS_KEY,null);const egObj=typeof rawEg==='string'?JSON.parse(rawEg):rawEg;if(egObj&&typeof egObj==='object'){const cleanArr=(arr)=>[...new Set((Array.isArray(arr)?arr:[]).map((g)=>String(g||'').replace(/\s+/g,' ').trim().slice(0,24)).filter(Boolean))];
 const cmdG=cleanArr(egObj.cmd);const storyG=cleanArr(egObj.story);state.extrasGroups={cmd:cmdG.length?cmdG:[EXTRAS_DEFAULT_GROUP],story:storyG.length?storyG:[EXTRAS_DEFAULT_GROUP],cmdInit:Boolean(egObj.cmdInit||cmdG.length),storyInit:Boolean(egObj.storyInit||storyG.length),
 };}else{state.extrasGroups={cmd:[EXTRAS_DEFAULT_GROUP],story:[EXTRAS_DEFAULT_GROUP],cmdInit:true,storyInit:true};}}catch(_){}}
@@ -1203,10 +1203,10 @@ extraStories:Array.isArray(obj.extraStories)?obj.extraStories.filter((x)=>x&&x.c
 hasMemCfg:Boolean(obj.memZoneCfg&&typeof obj.memZoneCfg==='object'),hasMmCfg:Boolean(obj.modelMonitorCfg&&typeof obj.modelMonitorCfg==='object'),wikiBookmarks:Array.isArray(obj.wikiBookmarks)?obj.wikiBookmarks.filter((x)=>x&&(x.title||x.content)).length:0,
 wikiAiMessages:Array.isArray(obj.wikiAiMessages)?obj.wikiAiMessages.filter((x)=>x&&x.role&&x.text&&!x.isErr&&!x.error).length:0,};return{obj,summary};}
 async function applyLocalFullBackupObject(obj,mode='merge'){const isOverwrite=mode==='overwrite';let addP=0;let addG=0;let addT=0;let addEx=0;const normExItem=(raw,pfx)=>({id:String((raw&&raw.id)||`${pfx}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`),
-group:String((raw&&raw.group)||'').replace(/\s+/g,' ').trim().slice(0,24),remark:String((raw&&raw.remark)||'').trim().slice(0,48),content:String((raw&&raw.content)||''),updatedAt:Number((raw&&raw.updatedAt)||Date.now()),});if(isOverwrite){if(Array.isArray(obj.personaTemplates)){state.personaTemplates=obj.personaTemplates.filter((t)=>t&&t.id).map(normalizePersonaTemplate);
-addT=state.personaTemplates.length;}
-if(Array.isArray(obj.globalPrompts)){state.globalPrompts=obj.globalPrompts.filter((g)=>g&&g.id).map((g)=>({id:String(g.id),name:String(g.name||'未命名指令'),content:String(g.content||''),updatedAt:Number(g.updatedAt||Date.now()),}));addG=state.globalPrompts.length;
-}
+group:String((raw&&raw.group)||'').replace(/\s+/g,' ').trim().slice(0,24),remark:String((raw&&raw.remark)||'').trim().slice(0,48),content:String((raw&&raw.content)||''),...(raw&&raw.triPlatform?{triPlatform:String(raw.triPlatform).trim()}:{}),
+updatedAt:Number((raw&&raw.updatedAt)||Date.now()),});if(isOverwrite){if(Array.isArray(obj.personaTemplates)){state.personaTemplates=obj.personaTemplates.filter((t)=>t&&t.id).map(normalizePersonaTemplate);addT=state.personaTemplates.length;}
+if(Array.isArray(obj.globalPrompts)){state.globalPrompts=obj.globalPrompts.filter((g)=>g&&g.id).map((g)=>({id:String(g.id),name:String(g.name||'未命名指令'),content:String(g.content||''),...(g.triPlatform?{triPlatform:String(g.triPlatform).trim()}:{}),
+updatedAt:Number(g.updatedAt||Date.now()),}));addG=state.globalPrompts.length;}
 if(Array.isArray(obj.customSeparators)){state.customSeparators=obj.customSeparators.filter((s)=>s&&s.text).map((s)=>({id:String(s.id||`sep_${Date.now().toString(36)}_${Math.random().toString(36).slice(2,6)}`),name:String(s.name||s.text).slice(0,32),
 text:String(s.text),}));}
 if(Array.isArray(obj.customEndTags)){state.customEndTags=[...new Set(obj.customEndTags.map((x)=>String(x||'').trim()).filter(Boolean))];}
@@ -1224,10 +1224,10 @@ if(obj.extrasGroups&&typeof obj.extrasGroups==='object'){const cA=(a)=>[...new S
 if(h&&!existGByHash.has(h))existGByHash.set(h,x.id);});obj.globalPrompts.forEach((g)=>{if(!g||!g.id)return;const origId=String(g.id);const ch=normalizeCompactForCompare(g.content||'');if(ch&&existGByHash.has(ch)){gpIdMap.set(origId,existGByHash.get(ch));
 return;}
 const hitById=existGById.get(origId);if(hitById){if(normalizeCompactForCompare(hitById.content||'')===ch){gpIdMap.set(origId,origId);return;}
-const newId=makePersonaId('gp');const created={id:newId,name:String(g.name||'未命名指令'),content:String(g.content||''),updatedAt:Number(g.updatedAt||Date.now())};state.globalPrompts.push(created);existGById.set(newId,created);if(ch)existGByHash.set(ch,newId);
-gpIdMap.set(origId,newId);addG++;return;}
-const created={id:origId,name:String(g.name||'未命名指令'),content:String(g.content||''),updatedAt:Number(g.updatedAt||Date.now())};state.globalPrompts.push(created);existGById.set(origId,created);if(ch)existGByHash.set(ch,origId);gpIdMap.set(origId,origId);
-addG++;});}
+const newId=makePersonaId('gp');const created={id:newId,name:String(g.name||'未命名指令'),content:String(g.content||''),...(g.triPlatform?{triPlatform:String(g.triPlatform).trim()}:{}),updatedAt:Number(g.updatedAt||Date.now())};state.globalPrompts.push(created);
+existGById.set(newId,created);if(ch)existGByHash.set(ch,newId);gpIdMap.set(origId,newId);addG++;return;}
+const created={id:origId,name:String(g.name||'未命名指令'),content:String(g.content||''),...(g.triPlatform?{triPlatform:String(g.triPlatform).trim()}:{}),updatedAt:Number(g.updatedAt||Date.now())};state.globalPrompts.push(created);existGById.set(origId,created);
+if(ch)existGByHash.set(ch,origId);gpIdMap.set(origId,origId);addG++;});}
 if(Array.isArray(obj.quickCmds)){const existQById=new Map(state.quickCmds.map((x)=>[String(x.id),x]));const existQByHash=new Map();state.quickCmds.forEach((x)=>{const h=normalizeCompactForCompare(x.content||'');if(h&&!existQByHash.has(h))existQByHash.set(h,x.id);
 });obj.quickCmds.forEach((raw)=>{if(!raw||!raw.content)return;const it=normExItem(raw,'qc');const origId=it.id;const ch=normalizeCompactForCompare(it.content||'');if(ch&&existQByHash.has(ch)){qcIdMap.set(origId,existQByHash.get(ch));return;}
 if(existQById.has(origId)){if(normalizeCompactForCompare(existQById.get(origId).content||'')===ch){qcIdMap.set(origId,origId);return;}
@@ -2192,8 +2192,8 @@ fullText,memoryEndMarker:String(raw.memoryEndMarker||'').trim(),part1,memoryHead
 globalPromptId:primaryGpId,directiveIds:rawDirIds,part3ExtraText,sepMode,sepText,customSepId:String(raw.customSepId||''),attachMemoryRule:isGlobal?false:(raw.attachMemoryRule===undefined?true:Boolean(raw.attachMemoryRule)),useCustomMemRuleCfg:raw.useCustomMemRuleCfg!==undefined?Boolean(raw.useCustomMemRuleCfg):Boolean(String(raw.endTag||'').trim()||(memSepMode!=='blank')),
 memSepMode,memSepText,part4MemoryRule:isGlobal?'':String(raw.part4MemoryRule||''),memBlockNames:isGlobal?'':String(raw.memBlockNames||'').trim().slice(0,120),endTag:String(raw.endTag||'').trim(),characterId:isGlobal?'':String(raw.characterId||''),
 characterName:isGlobal?'':String(raw.characterName||''),momentId:isGlobal?'':String(raw.momentId||''),momentTitle:isGlobal?'':String(raw.momentTitle||''),platformBindings:isGlobal?{}:pb,triShare:isGlobal?false:Boolean(raw.triShare),sex:String(raw.sex||'').trim().slice(0,16),
-origin:raw.origin==='shared'?'shared':'role',sourceRole:String(raw.sourceRole||'').trim().slice(0,48),hiddenClues:normalizeHiddenCluesList(raw.hiddenClues),createdAt:Number(raw.createdAt||Date.now()),updatedAt:Number(raw.updatedAt||Date.now()),
-};}
+origin:raw.origin==='shared'?'shared':'role',sourceRole:String(raw.sourceRole||'').trim().slice(0,48),...(raw.triPlatform?{triPlatform:String(raw.triPlatform).trim()}:{}),hiddenClues:normalizeHiddenCluesList(raw.hiddenClues),createdAt:Number(raw.createdAt||Date.now()),
+updatedAt:Number(raw.updatedAt||Date.now()),};}
 function normalizePersonaTemplate(raw){if(!raw||typeof raw!=='object')return null;const sepMode=(raw.sepMode==='hr'||raw.sepMode==='custom'||raw.sepMode==='none')?raw.sepMode:'blank';let editMode=(raw.editMode==='full'||raw.editMode==='split')?raw.editMode:'';
 const rawDirIds=Array.isArray(raw.directiveIds)?[...new Set(raw.directiveIds.map((x)=>String(x||'').trim()).filter(Boolean))]:(String(raw.globalPromptId||'').trim()?[String(raw.globalPromptId).trim()]:[]);const primaryGpId=rawDirIds.find((x)=>!x.startsWith('ext:'))||'';
 const part3ExtraText=String(raw.part3ExtraText||'');if(!editMode){editMode=(rawDirIds.length||part3ExtraText.trim()||sepMode!=='blank'||String(raw.endTag||'').trim())?'split':'full';}
@@ -2202,8 +2202,8 @@ fullText,memoryEndMarker:String(raw.memoryEndMarker||'').trim(),part1,memoryHead
 directiveIds:rawDirIds,part3ExtraText,sepMode:(sepMode==='hr'||String(raw.sepText||'').trim()==='----')?'hr':sepMode,sepText:(sepMode==='hr'||String(raw.sepText||'').trim()==='----')?'---':(typeof raw.sepText==='string'?raw.sepText:''),customSepId:String(raw.customSepId||''),
 attachMemoryRule:raw.attachMemoryRule===undefined?true:Boolean(raw.attachMemoryRule),useCustomMemRuleCfg:raw.useCustomMemRuleCfg!==undefined?Boolean(raw.useCustomMemRuleCfg):Boolean(String(raw.endTag||'').trim()||(raw.memSepMode&&raw.memSepMode!=='blank')),
 memSepMode:(raw.memSepMode==='hr'||String(raw.memSepText||'').trim()==='----')?'hr':((raw.memSepMode==='custom'||raw.memSepMode==='none')?raw.memSepMode:'blank'),memSepText:(raw.memSepMode==='hr'||String(raw.memSepText||'').trim()==='----')?'---':(typeof raw.memSepText==='string'?raw.memSepText:''),
-endTag:String(raw.endTag||'').trim(),sex:String(raw.sex||'').trim().slice(0,16),origin:raw.origin==='role'?'role':'shared',sourceRole:String(raw.sourceRole||'').trim().slice(0,48),hiddenClues:normalizeHiddenCluesList(raw.hiddenClues),updatedAt:Number(raw.updatedAt||Date.now()),
-};}
+endTag:String(raw.endTag||'').trim(),sex:String(raw.sex||'').trim().slice(0,16),origin:raw.origin==='role'?'role':'shared',sourceRole:String(raw.sourceRole||'').trim().slice(0,48),...(raw.triPlatform?{triPlatform:String(raw.triPlatform).trim()}:{}),
+hiddenClues:normalizeHiddenCluesList(raw.hiddenClues),updatedAt:Number(raw.updatedAt||Date.now()),};}
 function getPersonaPrimaryTitle(p){if(!p)return'未命名人设';return String(p.label||'').trim()||String(p.nickname||'').trim()||'未命名人设';}
 function rememberCustomSeparator(rawText){const clean=String(rawText||'').trim();if(!clean||clean==='---'||clean==='----')return;if(!state.customSeparators.some((x)=>x.text===clean)){state.customSeparators.unshift({id:makePersonaId('sep'),name:clean.slice(0,28),text:clean});
 if(state.customSeparators.length>30)state.customSeparators=state.customSeparators.slice(0,30);}}
@@ -19494,17 +19494,20 @@ for(const q of(state.quickCmds||[])){if(q)add(triExtractFromLocal('short',q));}
 for(const s of(state.extraStories||[])){if(s)add(triExtractFromLocal('story',s));}
 return set;}
 function triApplyRemoteMaskToMomentPersona(p,cv){if(!p||!cv)return;p.nickname=String(cv.name||p.nickname||'未命名人设').trim();if(cv.note)p.label=String(cv.note).trim();if(cv.sex!==undefined)p.sex=String(cv.sex||'').trim().slice(0,16);if(cv.origin==='shared'||cv.origin==='role')p.origin=cv.origin;
-if(cv.sourceRole!==undefined)p.sourceRole=String(cv.sourceRole||'').trim().slice(0,60);if(p.editMode==='split'){p.part1=String(cv.body||'');}else{const curFull=String(p.fullText||'').replace(/\r\n/g,'\n');const loc=locateMemorySectionInFullText(curFull,p.memoryHeader||DEFAULT_MEMORY_HEADER,p.memoryEndMarker||'');
-if(loc.found){const memSlice=curFull.slice(loc.start).trimStart();p.fullText=cv.body?`${cv.body.trimEnd()}\n\n${memSlice}`:memSlice;}else{const fm=TRI_FALLBACK_MEM_HEADER_RE.exec(curFull);if(fm&&fm.index!=null){const memSlice=curFull.slice(fm.index).trimStart();
-p.fullText=cv.body?`${cv.body.trimEnd()}\n\n${memSlice}`:memSlice;}else{p.fullText=String(cv.body||'');}}}
+if(cv.sourceRole!==undefined)p.sourceRole=String(cv.sourceRole||'').trim().slice(0,60);const originPlat=triNormalizePlatform(cv.platform)||triNormalizePlatform(p.triPlatform);if(originPlat)p.triPlatform=originPlat;if(p.editMode==='split'){p.part1=String(cv.body||'');
+}else{const curFull=String(p.fullText||'').replace(/\r\n/g,'\n');const loc=locateMemorySectionInFullText(curFull,p.memoryHeader||DEFAULT_MEMORY_HEADER,p.memoryEndMarker||'');if(loc.found){const memSlice=curFull.slice(loc.start).trimStart();p.fullText=cv.body?`${cv.body.trimEnd()}\n\n${memSlice}`:memSlice;
+}else{const fm=TRI_FALLBACK_MEM_HEADER_RE.exec(curFull);if(fm&&fm.index!=null){const memSlice=curFull.slice(fm.index).trimStart();p.fullText=cv.body?`${cv.body.trimEnd()}\n\n${memSlice}`:memSlice;}else{p.fullText=String(cv.body||'');}}}
 p.updatedAt=Date.now();}
-function triCollectLocalRecords(){const records=[];for(const t of(state.personaTemplates||[])){if(!t||!t.id)continue;const item=triExtractFromLocal('tpl',t);if(item)records.push({field:'tpl',id:String(t.id),ref:triMakeLinkRef('tpl',t.id),obj:t,item});
+function triCollectLocalRecords(){const records=[];for(const t of(state.personaTemplates||[])){if(!t||!t.id)continue;const item=triExtractFromLocal('tpl',t);if(item)records.push({field:'tpl',id:String(t.id),ref:triMakeLinkRef('tpl',t.id),triPlatform:triNormalizePlatform(t.triPlatform)||'',obj:t,item});
 }
-for(const p of(state.personas||[])){if(!p||!p.id||p.isGlobal||p.isDraft||!p.momentId||!p.triShare)continue;const item=triExtractFromLocal('role',p);if(item)records.push({field:'role',id:String(p.id),ref:triMakeLinkRef('role',p.id),scope:accountScope,obj:p,item});
+for(const p of(state.personas||[])){if(!p||!p.id||p.isGlobal||p.isDraft||!p.momentId||!p.triShare)continue;const item=triExtractFromLocal('role',p);if(item)records.push({field:'role',id:String(p.id),ref:triMakeLinkRef('role',p.id),scope:accountScope,triPlatform:triNormalizePlatform(p.triPlatform)||'',obj:p,item});
 }
-for(const g of(state.globalPrompts||[])){if(!g||!g.id)continue;const item=triExtractFromLocal('prompt',g);if(item)records.push({field:'prompt',id:String(g.id),ref:triMakeLinkRef('prompt',g.id),obj:g,item});}
-for(const q of(state.quickCmds||[])){if(!q||!q.id)continue;const item=triExtractFromLocal('short',q);if(item)records.push({field:'short',id:String(q.id),ref:triMakeLinkRef('short',q.id),obj:q,item});}
-for(const s of(state.extraStories||[])){if(!s||!s.id)continue;const item=triExtractFromLocal('story',s);if(item)records.push({field:'story',id:String(s.id),ref:triMakeLinkRef('story',s.id),obj:s,item});}
+for(const g of(state.globalPrompts||[])){if(!g||!g.id)continue;const item=triExtractFromLocal('prompt',g);if(item)records.push({field:'prompt',id:String(g.id),ref:triMakeLinkRef('prompt',g.id),triPlatform:triNormalizePlatform(g.triPlatform)||'',obj:g,item});
+}
+for(const q of(state.quickCmds||[])){if(!q||!q.id)continue;const item=triExtractFromLocal('short',q);if(item)records.push({field:'short',id:String(q.id),ref:triMakeLinkRef('short',q.id),triPlatform:triNormalizePlatform(q.triPlatform)||'',obj:q,item});
+}
+for(const s of(state.extraStories||[])){if(!s||!s.id)continue;const item=triExtractFromLocal('story',s);if(item)records.push({field:'story',id:String(s.id),ref:triMakeLinkRef('story',s.id),triPlatform:triNormalizePlatform(s.triPlatform)||'',obj:s,item});
+}
 return records;}
 async function triRecordLocalDelete(field,localId,recObj=null){if(!triLinkMapKeyCache)await triHydrateLinkMapCache();const hit=triLookupLinkEntry(triLinkMapCache,field,localId);const embeddedM=/^tri_(?:mask|prompt|short|story)_([0-9a-f]{32})$/.exec(String(localId||''));
 const embedded=embeddedM?embeddedM[1]:'';const cid=(hit&&hit.entry&&hit.entry.id)||embedded;if(hit&&hit.ref&&triLinkMapCache[hit.ref]){delete triLinkMapCache[hit.ref];if(triLinkMapKeyCache)await gmVaultSet(triLinkMapKeyCache,JSON.stringify(triLinkMapCache));
@@ -19520,12 +19523,12 @@ triNeedPassSalt='';return{needPass:false,targetSalt,keyV2,cryptConf,remoteV2,tri
 function triSchedule(ms=16000,source='poll'){if(!psReady||!psConfiguredCached||!triCfgCache.enabled)return;const priority={poll:0,dirty:1,boot:2};triScheduledSource=(priority[source]??0)>=(priority[triScheduledSource]??0)?source:triScheduledSource;
 clearTimeout(triTimer);triTimer=setTimeout(()=>{triTimer=0;const runSrc=triScheduledSource;triScheduledSource='poll';void psConfig().then((c)=>{if(c&&c.repo&&triCfgCache.enabled)void triSyncRun(c,{source:runSrc});});},ms);}
 function triNotifyChanged(){if(!psReady||psApplying||triWriting)return;triRev++;if(psConfiguredCached&&triCfgCache.enabled)triSchedule(16000,'dirty');}
-function triInsertCloudItemIntoLocal(cid,cv,ensureGroupFn){const localId=`tri_${cv.kind}_${cid}`;let field='';let added=false;let isExtras=false;if(cv.kind==='mask'){field='tpl';if(!state.personaTemplates.some((x)=>x.id===localId)){const tpl=normalizePersonaTemplate({id:localId,
-editMode:'full',label:cv.note||'',nickname:cv.name||'未命名母本',fullText:cv.body||'',part1:cv.body||'',sex:cv.sex||'',origin:cv.origin==='role'?'role':'shared',sourceRole:cv.sourceRole||'',updatedAt:Date.now(),});state.personaTemplates.unshift(tpl);
-added=true;}}else if(cv.kind==='prompt'){field='prompt';if(!state.globalPrompts.some((x)=>x.id===localId)){state.globalPrompts.unshift({id:localId,name:cv.name||'跨端通用指令',content:cv.body,updatedAt:Date.now(),});added=true;}}else if(cv.kind==='short'){field='short';
-isExtras=true;if(!state.quickCmds.some((x)=>x.id===localId)){const g=normalizeExtrasGroupName(cv.group)||EXTRAS_DEFAULT_GROUP;ensureGroupFn('cmd',g);state.quickCmds.unshift({id:localId,group:g,remark:String(cv.name||'').slice(0,48),content:cv.body,
-updatedAt:Date.now(),});added=true;}}else if(cv.kind==='story'){field='story';isExtras=true;if(!state.extraStories.some((x)=>x.id===localId)){const g=normalizeExtrasGroupName(cv.group)||EXTRAS_DEFAULT_GROUP;ensureGroupFn('story',g);state.extraStories.unshift({id:localId,
-group:g,remark:String(cv.name||'').slice(0,48),content:cv.body,updatedAt:Date.now(),});added=true;}}
+function triInsertCloudItemIntoLocal(cid,cv,ensureGroupFn){const localId=`tri_${cv.kind}_${cid}`;const originPlat=triNormalizePlatform(cv&&cv.platform);const platPatch=originPlat?{triPlatform:originPlat}:{};let field='';let added=false;let isExtras=false;
+if(cv.kind==='mask'){field='tpl';if(!state.personaTemplates.some((x)=>x.id===localId)){const tpl=normalizePersonaTemplate({id:localId,editMode:'full',label:cv.note||'',nickname:cv.name||'未命名母本',fullText:cv.body||'',part1:cv.body||'',sex:cv.sex||'',
+origin:cv.origin==='role'?'role':'shared',sourceRole:cv.sourceRole||'',...platPatch,updatedAt:Date.now(),});state.personaTemplates.unshift(tpl);added=true;}}else if(cv.kind==='prompt'){field='prompt';if(!state.globalPrompts.some((x)=>x.id===localId)){state.globalPrompts.unshift({id:localId,
+name:cv.name||'跨端通用指令',content:cv.body,...platPatch,updatedAt:Date.now(),});added=true;}}else if(cv.kind==='short'){field='short';isExtras=true;if(!state.quickCmds.some((x)=>x.id===localId)){const g=normalizeExtrasGroupName(cv.group)||EXTRAS_DEFAULT_GROUP;
+ensureGroupFn('cmd',g);state.quickCmds.unshift({id:localId,group:g,remark:String(cv.name||'').slice(0,48),content:cv.body,...platPatch,updatedAt:Date.now(),});added=true;}}else if(cv.kind==='story'){field='story';isExtras=true;if(!state.extraStories.some((x)=>x.id===localId)){const g=normalizeExtrasGroupName(cv.group)||EXTRAS_DEFAULT_GROUP;
+ensureGroupFn('story',g);state.extraStories.unshift({id:localId,group:g,remark:String(cv.name||'').slice(0,48),content:cv.body,...platPatch,updatedAt:Date.now(),});added=true;}}
 return{field,localId,added,isExtras};}
 async function triSyncRun(baseConf,opts={}){const passOverride=String((opts&&opts.passOverride)||'');const force=Boolean(opts&&opts.force);const pushRef=String((opts&&opts.pushRef)||'');const insidePsRun=Boolean(opts&&opts.insidePsRun);const triSource=(opts&&opts.source)||(force||passOverride||pushRef?'manual':'poll');
 const prevAct=(opts&&opts.prevAct)||null;const showTriBusy=triSource==='boot'||triSource==='dirty'||triSource==='manual';const triCfg=await triGetConfig();if(!triCfg.enabled&&!force&&!pushRef){triSay('未开启','idle');return{ok:true,skipped:true};
@@ -19558,35 +19561,51 @@ const reservedCidByRef=new Map();const reservedCids=new Set(claimedCloudIds);for
 if(pid&&items[pid]&&!reservedCids.has(pid)){reservedCidByRef.set(rec.ref,pid);reservedCids.add(pid);}}
 for(const rec of localRecs){if(splitCollisionRefs.has(rec.ref)||reservedCidByRef.has(rec.ref))continue;const canK=triItemCanonical(rec.item);const matchCid=canK?lookup.get(canK):'';if(matchCid&&items[matchCid]&&!reservedCids.has(matchCid)){reservedCidByRef.set(rec.ref,matchCid);
 reservedCids.add(matchCid);}}
-const purgeMatchingTrashAndDeleted=(targetCid,targetBodyKey)=>{if(targetCid){if(deleted[targetCid])delete deleted[targetCid];if(trash[targetCid])delete trash[targetCid];}
-if(targetBodyKey){for(const[tCid,tr]of Object.entries(trash)){const tv=tr&&tr.item?triNormalizeItem(tr.item.kind,tr.item):null;if(tv&&triItemBodyKey(tv)===targetBodyKey){delete trash[tCid];if(deleted[tCid])delete deleted[tCid];}}}};for(const rec of localRecs){const ref=rec.ref;
-observedRefs.add(ref);const hitPrev=triLookupLinkEntry(linkMap,rec.field,rec.id);const isSplit=splitCollisionRefs.has(ref);const prev=(!isSplit&&hitPrev)?hitPrev.entry:null;if(hitPrev&&hitPrev.ref!==ref)observedRefs.add(hitPrev.ref);let v=psClone(rec.item);
-const bKey=triItemBodyKey(v);const canKey=triItemCanonical(v);const embeddedM=/^tri_(?:mask|prompt|short|story)_([0-9a-f]{32})$/.exec(String(rec.id));const embedded=embeddedM?embeddedM[1]:'';let matchedViaBody=false;let cid='';const reserved=reservedCidByRef.get(ref)||'';
+const purgeMatchingTrashAndDeleted=(targetCid,targetBodyKey)=>{let recoveredPlat='';if(targetCid){if(trash[targetCid]&&trash[targetCid].item){recoveredPlat=triNormalizePlatform(trash[targetCid].item.platform)||recoveredPlat;}
+if(deleted[targetCid])delete deleted[targetCid];if(trash[targetCid])delete trash[targetCid];}
+if(targetBodyKey){for(const[tCid,tr]of Object.entries(trash)){const tv=tr&&tr.item?triNormalizeItem(tr.item.kind,tr.item):null;if(tv&&triItemBodyKey(tv)===targetBodyKey){recoveredPlat=triNormalizePlatform(tv.platform)||recoveredPlat;delete trash[tCid];
+if(deleted[tCid])delete deleted[tCid];}}}
+return recoveredPlat;};const platformBackfills=[];for(const rec of localRecs){const ref=rec.ref;observedRefs.add(ref);const hitPrev=triLookupLinkEntry(linkMap,rec.field,rec.id);const isSplit=splitCollisionRefs.has(ref);const prev=(!isSplit&&hitPrev)?hitPrev.entry:null;
+if(hitPrev&&hitPrev.ref!==ref)observedRefs.add(hitPrev.ref);let v=psClone(rec.item);const bKey=triItemBodyKey(v);const canKey=triItemCanonical(v);const embeddedM=/^tri_(?:mask|prompt|short|story)_([0-9a-f]{32})$/.exec(String(rec.id));const embedded=embeddedM?embeddedM[1]:'';
+const recOriginPlat=triNormalizePlatform(rec.triPlatform)||triNormalizePlatform(prev&&prev.platform);const isDownloadedFromTri=Boolean(embedded||(recOriginPlat&&recOriginPlat!==TRI_CURRENT_PLATFORM));let matchedViaBody=false;let cid='';const reserved=reservedCidByRef.get(ref)||'';
 if(reserved&&!claimedCloudIds.has(reserved)){cid=reserved;if(!prev||prev.id!==reserved)matchedViaBody=true;}else if(prev&&prev.id&&!claimedCloudIds.has(prev.id)){cid=prev.id;}else if(!isSplit&&lookup.has(canKey)&&!claimedCloudIds.has(lookup.get(canKey))&&!reservedCids.has(lookup.get(canKey))){cid=lookup.get(canKey);
 matchedViaBody=true;}else if(!isSplit&&bKey&&bodyLookup.has(bKey)&&!claimedCloudIds.has(bodyLookup.get(bKey))&&!reservedCids.has(bodyLookup.get(bKey))){cid=bodyLookup.get(bKey);matchedViaBody=true;}else if(!isSplit&&embedded&&!claimedCloudIds.has(embedded)&&!reservedCids.has(embedded)){cid=embedded;
 }else{cid=triRandomHex32();}
 if(cid&&psHasOwn(dismissedMap,cid)){delete dismissedMap[cid];dismissedDirty=true;}
 if(bKey&&psHasOwn(dismissedMap,'sig:'+bKey)){delete dismissedMap['sig:'+bKey];dismissedDirty=true;}
-let target=items[cid]||null;const isManualPush=Boolean(pushRef&&pushRef===ref);if(!target&&!isManualPush){purgeMatchingTrashAndDeleted(cid,bKey);if(!isSplit&&lookup.has(canKey)&&!claimedCloudIds.has(lookup.get(canKey))&&!reservedCids.has(lookup.get(canKey))){cid=lookup.get(canKey);
-target=items[cid]||null;matchedViaBody=true;}else if(!isSplit&&bKey&&bodyLookup.has(bKey)&&!claimedCloudIds.has(bodyLookup.get(bKey))&&!reservedCids.has(bodyLookup.get(bKey))){cid=bodyLookup.get(bKey);target=items[cid]||null;matchedViaBody=true;
-}}
+let target=items[cid]||null;const isManualPush=Boolean(pushRef&&pushRef===ref);let recoveredTrashPlat='';if(!target&&!isManualPush){const exactExistingCid=canKey?(lookup.get(canKey)||''):'';if(exactExistingCid&&items[exactExistingCid]&&items[exactExistingCid].kind===v.kind){if(!claimedCloudIds.has(exactExistingCid)&&(!reservedCids.has(exactExistingCid)||reservedCidByRef.get(ref)===exactExistingCid)){cid=exactExistingCid;
+target=items[cid];matchedViaBody=true;}else{const existIt=items[exactExistingCid];const existPlat=triNormalizePlatform(existIt.platform)||recOriginPlat||'';if(existPlat&&rec.obj&&triNormalizePlatform(rec.obj.triPlatform)!==existPlat){platformBackfills.push({obj:rec.obj,platform:existPlat});
+}
+nextLinks[ref]={id:exactExistingCid,fp:await triItemFingerprint(v),sFp:triItemSyncHash(v),remote:await triItemFingerprint(existIt),remoteRev:Math.max(1,Number(existIt.rev)||1),kind:v.kind,platform:existPlat,scope:rec.scope||'',};seenCloudIds.add(exactExistingCid);
+continue;}}
+if(!target&&bKey){const bodyExistingCid=bodyLookup.get(bKey)||'';if(bodyExistingCid&&items[bodyExistingCid]&&items[bodyExistingCid].kind===v.kind){const existIt=items[bodyExistingCid];if(!claimedCloudIds.has(bodyExistingCid)&&(!reservedCids.has(bodyExistingCid)||reservedCidByRef.get(ref)===bodyExistingCid)){cid=bodyExistingCid;
+target=existIt;matchedViaBody=true;}else if(isDownloadedFromTri||String(existIt.name||'').trim()===String(v.name||'').trim()){const existPlat=triNormalizePlatform(existIt.platform)||recOriginPlat||'';if(existPlat&&rec.obj&&triNormalizePlatform(rec.obj.triPlatform)!==existPlat){platformBackfills.push({obj:rec.obj,platform:existPlat});
+}
+nextLinks[ref]={id:bodyExistingCid,fp:await triItemFingerprint(v),sFp:triItemSyncHash(v),remote:await triItemFingerprint(existIt),remoteRev:Math.max(1,Number(existIt.rev)||1),kind:v.kind,platform:existPlat,scope:rec.scope||'',};seenCloudIds.add(bodyExistingCid);
+continue;}}}
+if(!target){recoveredTrashPlat=purgeMatchingTrashAndDeleted(cid,bKey);}}
 if(v.kind==='mask'&&target){if(!v.sex&&target.sex)v.sex=target.sex;if(!v.sourceRole&&target.sourceRole){v.sourceRole=target.sourceRole;if(target.origin==='role')v.origin='role';}}
-const fp=await triItemFingerprint(v);const sFp=triItemSyncHash(v);if(isManualPush){const nextRev=target?(Math.max(1,Number(target.rev)||1)+1):1;const keepPlat=(target&&triNormalizePlatform(target.platform))||TRI_CURRENT_PLATFORM;const pushedObj=triNormalizeItem(v.kind,{...v,platform:keepPlat,rev:nextRev,updatedAt:Date.now()});
-items[cid]=pushedObj;purgeMatchingTrashAndDeleted(cid,bKey);const finalFp=await triItemFingerprint(pushedObj);const finalSFp=triItemSyncHash(pushedObj);nextLinks[ref]={id:cid,fp:finalFp,sFp:finalSFp,remote:finalFp,remoteRev:nextRev,kind:v.kind,scope:rec.scope||''};
-seenCloudIds.add(cid);claimedCloudIds.add(cid);pushedSingleOk=true;continue;}
-if(!target){const createdObj=triNormalizeItem(v.kind,{...v,platform:TRI_CURRENT_PLATFORM,rev:1,updatedAt:Date.now()});items[cid]=createdObj;purgeMatchingTrashAndDeleted(cid,bKey);if(canKey&&!lookup.has(canKey))lookup.set(canKey,cid);if(bKey&&!bodyLookup.has(bKey))bodyLookup.set(bKey,cid);
-const finalFp=await triItemFingerprint(createdObj);const finalSFp=triItemSyncHash(createdObj);nextLinks[ref]={id:cid,fp:finalFp,sFp:finalSFp,remote:finalFp,remoteRev:1,kind:v.kind,scope:rec.scope||''};seenCloudIds.add(cid);claimedCloudIds.add(cid);
-createdCount++;continue;}
-const targetFp=await triItemFingerprint(target);const targetSFp=triItemSyncHash(target);const targetRev=Math.max(1,Number(target.rev)||1);const prevRemoteRev=prev?Math.max(0,Number(prev.remoteRev)||0):0;if(!triNormalizePlatform(target.platform)){target.platform=TRI_CURRENT_PLATFORM;
+const fp=await triItemFingerprint(v);const sFp=triItemSyncHash(v);if(isManualPush){recoveredTrashPlat=purgeMatchingTrashAndDeleted(cid,bKey);const nextRev=target?(Math.max(1,Number(target.rev)||1)+1):1;const keepPlat=triNormalizePlatform(target&&target.platform)||recOriginPlat||recoveredTrashPlat||(isDownloadedFromTri?'':TRI_CURRENT_PLATFORM);
+const pushedObj=triNormalizeItem(v.kind,{...v,platform:keepPlat||'',rev:nextRev,updatedAt:Date.now()});items[cid]=pushedObj;if(keepPlat&&rec.obj&&triNormalizePlatform(rec.obj.triPlatform)!==keepPlat){platformBackfills.push({obj:rec.obj,platform:keepPlat});
 }
+const finalFp=await triItemFingerprint(pushedObj);const finalSFp=triItemSyncHash(pushedObj);nextLinks[ref]={id:cid,fp:finalFp,sFp:finalSFp,remote:finalFp,remoteRev:nextRev,kind:v.kind,platform:keepPlat||'',scope:rec.scope||'',};seenCloudIds.add(cid);
+claimedCloudIds.add(cid);pushedSingleOk=true;continue;}
+if(!target){const uploadPlat=recOriginPlat||recoveredTrashPlat||(isDownloadedFromTri?'':TRI_CURRENT_PLATFORM);const createdObj=triNormalizeItem(v.kind,{...v,platform:uploadPlat||'',rev:1,updatedAt:Date.now()});items[cid]=createdObj;if(uploadPlat&&rec.obj&&triNormalizePlatform(rec.obj.triPlatform)!==uploadPlat){platformBackfills.push({obj:rec.obj,platform:uploadPlat});
+}
+if(canKey&&!lookup.has(canKey))lookup.set(canKey,cid);if(bKey&&!bodyLookup.has(bKey))bodyLookup.set(bKey,cid);const finalFp=await triItemFingerprint(createdObj);const finalSFp=triItemSyncHash(createdObj);nextLinks[ref]={id:cid,fp:finalFp,sFp:finalSFp,
+remote:finalFp,remoteRev:1,kind:v.kind,platform:uploadPlat||'',scope:rec.scope||'',};seenCloudIds.add(cid);claimedCloudIds.add(cid);createdCount++;continue;}
+const targetFp=await triItemFingerprint(target);const targetSFp=triItemSyncHash(target);const targetRev=Math.max(1,Number(target.rev)||1);const prevRemoteRev=prev?Math.max(0,Number(prev.remoteRev)||0):0;let resolvedPlat=triNormalizePlatform(target.platform);
+if(!resolvedPlat&&prev&&prev.id===cid&&!isDownloadedFromTri){items[cid]={...target,platform:TRI_CURRENT_PLATFORM};target=items[cid];resolvedPlat=TRI_CURRENT_PLATFORM;}
+const finalPlat=resolvedPlat||recOriginPlat||'';if(finalPlat&&rec.obj&&triNormalizePlatform(rec.obj.triPlatform)!==finalPlat){platformBackfills.push({obj:rec.obj,platform:finalPlat});}
 const sameBodyFirstLink=Boolean((!prev||prev.cloudDetached)&&matchedViaBody);const localDirty=sameBodyFirstLink?false:Boolean(prev&&!prev.deleted&&prev.fp&&fp!==prev.fp);const remoteChanged=Boolean(prev&&!prev.deleted&&((prevRemoteRev>0&&targetRev>prevRemoteRev)||(prev.remote&&prev.remote!==targetFp&&(prevRemoteRev===0||targetRev>=prevRemoteRev))));
-if(remoteChanged&&!localDirty){remoteUpdates.push({rec,target,cid});nextLinks[ref]={id:cid,fp:targetFp,sFp:targetSFp,remote:targetFp,remoteRev:targetRev,kind:target.kind,scope:rec.scope||''};seenCloudIds.add(cid);claimedCloudIds.add(cid);continue;
-}
-if(remoteChanged&&localDirty){const forkCid=triRandomHex32();const forkedObj=triNormalizeItem(v.kind,{...v,platform:TRI_CURRENT_PLATFORM,rev:1,updatedAt:Date.now()});items[forkCid]=forkedObj;const forkFp=await triItemFingerprint(forkedObj);const forkSFp=triItemSyncHash(forkedObj);
-nextLinks[ref]={id:forkCid,fp:forkFp,sFp:forkSFp,remote:forkFp,remoteRev:1,kind:v.kind,scope:rec.scope||''};seenCloudIds.add(forkCid);claimedCloudIds.add(forkCid);copies++;continue;}
-if(localDirty){nextLinks[ref]={...prev,id:cid,fp:prev.fp,sFp:prev.sFp||targetSFp,remote:targetFp,remoteRev:targetRev,kind:target.kind,scope:rec.scope||'',};delete nextLinks[ref].cloudDetached;seenCloudIds.add(cid);claimedCloudIds.add(cid);continue;
-}
-nextLinks[ref]={id:cid,fp,sFp,remote:targetFp,remoteRev:targetRev,kind:target.kind,scope:rec.scope||'',};seenCloudIds.add(cid);claimedCloudIds.add(cid);}
+if(remoteChanged&&!localDirty){remoteUpdates.push({rec,target,cid});nextLinks[ref]={id:cid,fp:targetFp,sFp:targetSFp,remote:targetFp,remoteRev:targetRev,kind:target.kind,platform:finalPlat,scope:rec.scope||'',};seenCloudIds.add(cid);claimedCloudIds.add(cid);
+continue;}
+if(remoteChanged&&localDirty){const forkCid=triRandomHex32();const copyPlat=recOriginPlat||(isDownloadedFromTri?'':TRI_CURRENT_PLATFORM);const forkedObj=triNormalizeItem(v.kind,{...v,platform:copyPlat||'',rev:1,updatedAt:Date.now()});items[forkCid]=forkedObj;
+const forkFp=await triItemFingerprint(forkedObj);const forkSFp=triItemSyncHash(forkedObj);nextLinks[ref]={id:forkCid,fp:forkFp,sFp:forkSFp,remote:forkFp,remoteRev:1,kind:v.kind,platform:copyPlat||'',scope:rec.scope||'',};seenCloudIds.add(forkCid);
+claimedCloudIds.add(forkCid);copies++;continue;}
+if(localDirty){nextLinks[ref]={...prev,id:cid,fp:prev.fp,sFp:prev.sFp||targetSFp,remote:targetFp,remoteRev:targetRev,kind:target.kind,platform:finalPlat,scope:rec.scope||'',};delete nextLinks[ref].cloudDetached;seenCloudIds.add(cid);claimedCloudIds.add(cid);
+continue;}
+nextLinks[ref]={id:cid,fp,sFp,remote:targetFp,remoteRev:targetRev,kind:target.kind,platform:finalPlat,scope:rec.scope||'',};seenCloudIds.add(cid);claimedCloudIds.add(cid);}
 for(const[ref,p]of Object.entries(linkMap)){if(observedRefs.has(ref)||!p||!p.id)continue;const mRole=/^role@([^:]+):/.exec(ref);if(mRole&&mRole[1]!==accountScope)continue;seenCloudIds.add(p.id);const nowTs=Date.now();if(/^[a-f0-9]{32}$/.test(p.id)&&!psHasOwn(dismissedMap,p.id)){dismissedMap[p.id]=nowTs;
 dismissedDirty=true;}
 const cloudIt=items[p.id];const cBk=cloudIt?triItemBodyKey(cloudIt):'';if(cBk&&!psHasOwn(dismissedMap,'sig:'+cBk)){dismissedMap['sig:'+cBk]=nowTs;dismissedDirty=true;}}
@@ -19594,15 +19613,19 @@ const localBodyKeys=triCollectAllLocalBodyKeys();const pullItems=[];for(const[ci
 if(psHasOwn(dismissedMap,cid)||(bKey&&psHasOwn(dismissedMap,'sig:'+bKey)))continue;if(bKey&&localBodyKeys.has(bKey))continue;if(bKey)localBodyKeys.add(bKey);pullItems.push({cid,item:norm});}
 const checkClean=()=>{if(!pushRef&&triRev!==startRev){const e=Error('本地刚有新改动，稍后重试');e.retryable=true;throw e;}};const uploaded=await triUploadDocSnapshot(cryptConf,remoteV2,cloud,nextDoc,checkClean);let changedLocal=false;let pulledCount=0;const newUnreadIds=[];
 let extrasDirty=false;const ensureGroup=(kindKey,gName)=>{const cleanG=normalizeExtrasGroupName(gName);if(!cleanG)return;const cur=getExtrasAllGroups(kindKey);if(!cur.includes(cleanG)){state.extrasGroups={...state.extrasGroups,[kindKey]:[...cur,cleanG],[`${kindKey}Init`]:true};
-extrasDirty=true;}};triWriting=true;psApplying=true;try{for(const u of remoteUpdates){const{rec,target}=u;if(rec.field==='tpl'){rec.obj.nickname=target.name;rec.obj.label=target.note||'';if(target.sex!==undefined)rec.obj.sex=target.sex||'';rec.obj.origin=target.origin==='role'?'role':'shared';
-rec.obj.sourceRole=target.sourceRole||'';if(rec.obj.editMode==='split')rec.obj.part1=target.body;else{rec.obj.fullText=target.body;rec.obj.part1=target.body;}
+extrasDirty=true;}};triWriting=true;psApplying=true;let metaBackfilled=false;try{for(const bf of platformBackfills){if(bf&&bf.obj&&bf.platform&&triNormalizePlatform(bf.obj.triPlatform)!==bf.platform){bf.obj.triPlatform=bf.platform;metaBackfilled=true;
+}}
+for(const u of remoteUpdates){const{rec,target}=u;const upPlat=triNormalizePlatform(target.platform)||triNormalizePlatform(rec.obj&&rec.obj.triPlatform);if(rec.field==='tpl'){rec.obj.nickname=target.name;rec.obj.label=target.note||'';if(target.sex!==undefined)rec.obj.sex=target.sex||'';
+rec.obj.origin=target.origin==='role'?'role':'shared';rec.obj.sourceRole=target.sourceRole||'';if(upPlat)rec.obj.triPlatform=upPlat;if(rec.obj.editMode==='split')rec.obj.part1=target.body;else{rec.obj.fullText=target.body;rec.obj.part1=target.body;}
 rec.obj.updatedAt=Date.now();newUnreadIds.push(rec.obj.id);changedLocal=true;}else if(rec.field==='role'){triApplyRemoteMaskToMomentPersona(rec.obj,target);newUnreadIds.push(rec.obj.id);changedLocal=true;}else if(rec.field==='prompt'){rec.obj.name=target.name||rec.obj.name;
-rec.obj.content=target.body;rec.obj.updatedAt=Date.now();newUnreadIds.push(rec.obj.id);changedLocal=true;}else if(rec.field==='short'){rec.obj.remark=target.name||'';rec.obj.content=target.body;if(target.group){rec.obj.group=target.group;ensureGroup('cmd',target.group);}
-rec.obj.updatedAt=Date.now();extrasDirty=true;changedLocal=true;}else if(rec.field==='story'){rec.obj.remark=target.name||'';rec.obj.content=target.body;if(target.group){rec.obj.group=target.group;ensureGroup('story',target.group);}
+rec.obj.content=target.body;if(upPlat)rec.obj.triPlatform=upPlat;rec.obj.updatedAt=Date.now();newUnreadIds.push(rec.obj.id);changedLocal=true;}else if(rec.field==='short'){rec.obj.remark=target.name||'';rec.obj.content=target.body;if(upPlat)rec.obj.triPlatform=upPlat;
+if(target.group){rec.obj.group=target.group;ensureGroup('cmd',target.group);}
+rec.obj.updatedAt=Date.now();extrasDirty=true;changedLocal=true;}else if(rec.field==='story'){rec.obj.remark=target.name||'';rec.obj.content=target.body;if(upPlat)rec.obj.triPlatform=upPlat;if(target.group){rec.obj.group=target.group;ensureGroup('story',target.group);}
 rec.obj.updatedAt=Date.now();extrasDirty=true;changedLocal=true;}}
 for(const{cid,item:cv}of pullItems){const ins=triInsertCloudItemIntoLocal(cid,cv,ensureGroup);if(ins.added&&ins.field){const itemFp=await triItemFingerprint(cv);const itemSFp=triItemSyncHash(cv);nextLinks[triMakeLinkRef(ins.field,ins.localId)]={id:cid,
-fp:itemFp,sFp:itemSFp,remote:itemFp,remoteRev:Math.max(1,Number(cv.rev)||1),kind:cv.kind,scope:'',};if(ins.isExtras)extrasDirty=true;else newUnreadIds.push(ins.localId);pulledCount++;changedLocal=true;}}
-triLinkMapCache=nextLinks;await gmVaultSet(mapKey,JSON.stringify(nextLinks));if(dismissedDirty)await triWriteDismissedMap(dismissedMap);if(changedLocal){if(newUnreadIds.length)markPsUnreadPersonaIds(newUnreadIds);if(extrasDirty)markPsUnreadExtras();
+fp:itemFp,sFp:itemSFp,remote:itemFp,remoteRev:Math.max(1,Number(cv.rev)||1),kind:cv.kind,platform:triNormalizePlatform(cv.platform)||'',scope:'',};if(ins.isExtras)extrasDirty=true;else newUnreadIds.push(ins.localId);pulledCount++;changedLocal=true;
+}}
+triLinkMapCache=nextLinks;await gmVaultSet(mapKey,JSON.stringify(nextLinks));if(dismissedDirty)await triWriteDismissedMap(dismissedMap);if(changedLocal||metaBackfilled){if(newUnreadIds.length)markPsUnreadPersonaIds(newUnreadIds);if(extrasDirty)markPsUnreadExtras();
 await saveCacheNow();if(extrasDirty)refreshExtrasAllSurfaces();}
 if(uiReady&&(changedLocal||pushedSingleOk||state.view==='personas'||state.view==='extras')){renderAll();}}finally{psApplying=false;triWriting=false;}
 triLastSyncAt=Date.now();addDiagLog('info',`三端同步完成：本机 ${localRecs.length} 条 · 新增上云 ${createdCount} · 存入 ${pulledCount} · 更新 ${remoteUpdates.length}${pushedSingleOk?' · 单条推送成功':''}`);const tStr=new Date().toLocaleTimeString('zh-CN',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
@@ -19632,13 +19655,13 @@ const key=await psDerive(cleanPass,packet.salt);let value=null;for(const ctxName
 }
 if(!value||value.format!=='tri2'||!value.repo||!value.pat){throw Error('解密失败或迁移配置版本不兼容，请核对口令');}
 return{repo:String(value.repo).trim().toLowerCase(),pat:String(value.pat).trim(),pass:cleanPass};}
-function triRenderPlatformPillHtml(rawPlat,onLocal=false){const p=triNormalizePlatform(rawPlat)||(onLocal?TRI_CURRENT_PLATFORM:'');const pillBase='display:inline-flex;align-items:center;padding:1.5px 6.5px;border-radius:999px;font-size:9.5px;font-weight:700;line-height:1.3;flex:0 0 auto;white-space:nowrap;';
+function triRenderPlatformPillHtml(rawPlat){const p=triNormalizePlatform(rawPlat);const pillBase='display:inline-flex;align-items:center;padding:1.5px 6.5px;border-radius:999px;font-size:9.5px;font-weight:700;line-height:1.3;flex:0 0 auto;white-space:nowrap;';
 if(p==='Mufy')return`<span style="${pillBase}background:#EAE0FD;color:#5E35B1;border:1px solid rgba(168,132,232,0.92);">Mufy</span>`;if(p==='Rubii')return`<span style="${pillBase}background:#E6F2FD;color:#2862A8;border:1px solid rgba(136,184,236,0.90);">Rubii</span>`;
 if(p==='Lumeow')return`<span style="${pillBase}background:#F8F4FF;color:#957AC7;border:1px solid rgba(214,198,244,0.92);">Lumeow</span>`;return`<span style="${pillBase}font-weight:650;background:#F1F4F8;color:#6E7F94;border:1px solid rgba(196,208,224,0.88);">未知平台</span>`;
 }
 function openTriItemPreviewModal(item,opts={}){if(!item)return;const isTrash=Boolean(opts.isTrash);const onLocal=Boolean(opts.onLocal);const kindLabels={mask:'人设',prompt:'通用指令',short:'快捷指令',story:'番外'};const title=String(item.kind==='mask'?(item.note||item.name||'未命名人设'):(item.name||kindLabels[item.kind]||'未命名条目'));
 const bodyText=String(item.body||'');const tok=estimateRubiiTokens(bodyText);const pillBase='display:inline-flex;align-items:center;padding:1.5px 6.5px;border-radius:999px;font-size:9.5px;font-weight:700;line-height:1.3;flex:0 0 auto;white-space:nowrap;';
-const metaPills=[triRenderPlatformPillHtml(item.platform,onLocal),`<span style="${pillBase}background:#EEF5FE;color:#3A6294;border:1px solid rgba(168,198,232,0.88);">${escHtml(kindLabels[item.kind]||item.kind)}</span>`,item.kind==='mask'&&item.name?`<span style="${pillBase}background:#F5F7FA;color:#4E6075;border:1px solid #D8E2EE;">角色名:${escHtml(item.name.slice(0,14))}</span>`:'',
+const metaPills=[triRenderPlatformPillHtml(item.platform),`<span style="${pillBase}background:#EEF5FE;color:#3A6294;border:1px solid rgba(168,198,232,0.88);">${escHtml(kindLabels[item.kind]||item.kind)}</span>`,item.kind==='mask'&&item.name?`<span style="${pillBase}background:#F5F7FA;color:#4E6075;border:1px solid #D8E2EE;">角色名:${escHtml(item.name.slice(0,14))}</span>`:'',
 item.kind==='mask'&&item.origin==='role'&&item.sourceRole?`<span style="${pillBase}background:#F5F7FA;color:#4E6075;border:1px solid #D8E2EE;">来自:${escHtml(item.sourceRole.slice(0,14))}</span>`:'',item.kind!=='mask'&&item.group?`<span style="${pillBase}background:#F5F7FA;color:#4E6075;border:1px solid #D8E2EE;">${escHtml(item.group)}</span>`:'',
 `<span style="${pillBase}background:#F2F5FA;color:#5C6F86;border:1px solid #DCE4EE;">v${Math.max(1,Number(item.rev)||1)}</span>`,isTrash?`<span style="${pillBase}background:#FDF4E3;color:#8C6429;border:1px solid rgba(226,194,138,0.9);">回收站</span>`:'',
 ].filter(Boolean).join('');const portal=ensurePortal();portal.querySelectorAll('.rbh-mask.tri-pv-mask').forEach((m)=>m.remove());const mask=document.createElement('div');mask.className='rbh-mask tri-pv-mask';mask.style.zIndex='2147483647';mask.innerHTML=`
@@ -19674,10 +19697,10 @@ return false;}finally{mutating=false;if(mask.isConnected)renderModal();}};const 
 if(counts[v.kind]!=null)counts[v.kind]++;}
 counts.trash=Object.keys(docSnap.trash||{}).length;return counts;};const getVisibleEntries=(localKeys)=>{const kw=String(searchKw||'').trim().toLowerCase();const rows=[];if(activeTab==='trash'){for(const[cid,tr]of Object.entries(docSnap.trash||{})){if(!tr||!tr.item)continue;
 const v=triNormalizeItem(tr.item.kind,tr.item);if(!v)continue;const delAt=Number(tr.deletedAt)||Date.now();const daysLeft=Math.max(1,Math.ceil((TRI_TRASH_TTL_MS-(Date.now()-delAt))/86400000));const bKey=triItemBodyKey(v);const onLocal=Boolean(bKey&&localKeys.has(bKey));
-const plat=triNormalizePlatform(v.platform)||(onLocal?TRI_CURRENT_PLATFORM:'');if(kw){const hay=`${v.name} ${v.note||''} ${v.sourceRole||''} ${v.group||''} ${v.body} ${plat}`.toLowerCase();if(!hay.includes(kw))continue;}
+const plat=triNormalizePlatform(v.platform)||'未知平台';if(kw){const hay=`${v.name} ${v.note||''} ${v.sourceRole||''} ${v.group||''} ${v.body} ${plat}`.toLowerCase();if(!hay.includes(kw))continue;}
 rows.push({cid,item:v,deletedAt:delAt,daysLeft,onLocal,bKey});}
 rows.sort((a,b)=>b.deletedAt-a.deletedAt);}else{for(const[cid,raw]of Object.entries(docSnap.items||{})){if(!raw||(docSnap.deleted&&docSnap.deleted[cid]))continue;const v=triNormalizeItem(raw.kind,raw);if(!v||v.kind!==activeTab)continue;const bKey=triItemBodyKey(v);
-const onLocal=Boolean(bKey&&localKeys.has(bKey));const plat=triNormalizePlatform(v.platform)||(onLocal?TRI_CURRENT_PLATFORM:'');if(kw){const hay=`${v.name} ${v.note||''} ${v.sourceRole||''} ${v.group||''} ${v.body} ${plat}`.toLowerCase();if(!hay.includes(kw))continue;
+const onLocal=Boolean(bKey&&localKeys.has(bKey));const plat=triNormalizePlatform(v.platform)||'未知平台';if(kw){const hay=`${v.name} ${v.note||''} ${v.sourceRole||''} ${v.group||''} ${v.body} ${plat}`.toLowerCase();if(!hay.includes(kw))continue;
 }
 rows.push({cid,item:v,onLocal,bKey});}
 rows.sort((a,b)=>(b.item.updatedAt||0)-(a.item.updatedAt||0));}
@@ -19686,10 +19709,10 @@ const selCnt=[...selectedIds].filter((id)=>rows.some((r)=>r.cid===id)).length;co
 ].map(([k,lbl])=>`
         <button type="button" class="rbh-d-btn ${activeTab===k?'primary':''}" data-tm-tab="${k}" style="padding:3.5px 9px;font-size:11px;border-radius:999px;">${escHtml(lbl)}</button>
       `).join('');const listBodyHtml=loading?'<div style="text-align:center;padding:34px 12px;font-size:12px;color:#788BA2;">正在从云端拉取最新三端共享数据…</div>':(loadErr?`<div style="text-align:center;padding:28px 14px;font-size:12px;color:#B44458;line-height:1.6;">${escHtml(loadErr)}</div>`:(rows.length?rows.map((r)=>{const v=r.item;
-const dispTitle=v.kind==='mask'?(v.note||v.name||'未命名人设'):(v.name||cleanPlainSummary(v.body,22)||'未命名条目');const summary=String(v.body||'').replace(/\s+/g,' ').trim().slice(0,96);const rightPills=[triRenderPlatformPillHtml(v.platform,r.onLocal),
-v.kind==='mask'&&v.name?`<span style="${pillBase}background:#F4F7FB;color:#4D627A;border:1px solid #D7E2EE;">角色名:${escHtml(v.name.slice(0,12))}</span>`:'',v.kind==='mask'&&v.origin==='role'&&v.sourceRole?`<span style="${pillBase}background:#F4F7FB;color:#4D627A;border:1px solid #D7E2EE;">来自:${escHtml(v.sourceRole.slice(0,12))}</span>`:'',
-v.kind!=='mask'&&v.group?`<span style="${pillBase}background:#F4F7FB;color:#4D627A;border:1px solid #D7E2EE;">${escHtml(v.group)}</span>`:'',`<span style="${pillBase}background:#F2F5FA;color:#5C6F86;border:1px solid #DCE4EE;">v${Math.max(1,Number(v.rev)||1)}</span>`,
-isTrash?`<span style="${pillBase}background:#FDF4E3;color:#8C6429;border:1px solid rgba(226,194,138,0.9);">剩 ${r.daysLeft} 天</span>`:'',].filter(Boolean).join('');return`
+const dispTitle=v.kind==='mask'?(v.note||v.name||'未命名人设'):(v.name||cleanPlainSummary(v.body,22)||'未命名条目');const summary=String(v.body||'').replace(/\s+/g,' ').trim().slice(0,96);const rightPills=[triRenderPlatformPillHtml(v.platform),v.kind==='mask'&&v.name?`<span style="${pillBase}background:#F4F7FB;color:#4D627A;border:1px solid #D7E2EE;">角色名:${escHtml(v.name.slice(0,12))}</span>`:'',
+v.kind==='mask'&&v.origin==='role'&&v.sourceRole?`<span style="${pillBase}background:#F4F7FB;color:#4D627A;border:1px solid #D7E2EE;">来自:${escHtml(v.sourceRole.slice(0,12))}</span>`:'',v.kind!=='mask'&&v.group?`<span style="${pillBase}background:#F4F7FB;color:#4D627A;border:1px solid #D7E2EE;">${escHtml(v.group)}</span>`:'',
+`<span style="${pillBase}background:#F2F5FA;color:#5C6F86;border:1px solid #DCE4EE;">v${Math.max(1,Number(v.rev)||1)}</span>`,isTrash?`<span style="${pillBase}background:#FDF4E3;color:#8C6429;border:1px solid rgba(226,194,138,0.9);">剩 ${r.daysLeft} 天</span>`:'',
+].filter(Boolean).join('');return`
               <div style="border-radius:13px;background:#FFFFFF;border:1px solid rgba(190,210,234,0.92);padding:9px 10px;display:flex;flex-direction:column;gap:6px;">
                 <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:6px;">
                   <label style="display:inline-flex;align-items:center;gap:6px;min-width:0;flex:1;cursor:${isTrash?'default':'pointer'};">
@@ -19754,7 +19777,7 @@ if(hit)openTriItemPreviewModal(hit.item,{isTrash:false,onLocal:hit.onLocal});};}
 };});mask.querySelectorAll('[data-tm-pull]').forEach((b)=>{b.onclick=async()=>{const cid=b.dataset.tmPull;const hit=rows.find((r)=>r.cid===cid);if(!hit||mutating)return;const cv=hit.item;const bKey=hit.bKey;const ensureG=(kindKey,gName)=>{const cleanG=normalizeExtrasGroupName(gName);
 if(!cleanG)return;const cur=getExtrasAllGroups(kindKey);if(!cur.includes(cleanG)){state.extrasGroups={...state.extrasGroups,[kindKey]:[...cur,cleanG],[`${kindKey}Init`]:true};}};triWriting=true;psApplying=true;try{const ins=triInsertCloudItemIntoLocal(cid,cv,ensureG);
 if(!triLinkMapKeyCache)await triHydrateLinkMapCache(baseConf);if(ins.field){const itemFp=await triItemFingerprint(cv);const itemSFp=triItemSyncHash(cv);triLinkMapCache[triMakeLinkRef(ins.field,ins.localId)]={id:cid,fp:itemFp,sFp:itemSFp,remote:itemFp,
-remoteRev:Math.max(1,Number(cv.rev)||1),kind:cv.kind,scope:'',};if(triLinkMapKeyCache)await gmVaultSet(triLinkMapKeyCache,JSON.stringify(triLinkMapCache));}
+remoteRev:Math.max(1,Number(cv.rev)||1),kind:cv.kind,platform:triNormalizePlatform(cv.platform)||'',scope:'',};if(triLinkMapKeyCache)await gmVaultSet(triLinkMapKeyCache,JSON.stringify(triLinkMapCache));}
 const dis=await triReadDismissedMap();let dChg=false;if(psHasOwn(dis,cid)){delete dis[cid];dChg=true;}
 if(bKey&&psHasOwn(dis,'sig:'+bKey)){delete dis['sig:'+bKey];dChg=true;}
 if(dChg)await triWriteDismissedMap(dis);await saveCacheNow();if(ins.isExtras)refreshExtrasAllSurfaces();if(uiReady)renderAll();}finally{psApplying=false;triWriting=false;}
@@ -19770,7 +19793,7 @@ const dis=await triReadDismissedMap();let dChg=false;if(psHasOwn(dis,cid)){delet
 if(bKey&&psHasOwn(dis,'sig:'+bKey)){delete dis['sig:'+bKey];dChg=true;}
 if(dChg)await triWriteDismissedMap(dis);if(!bKey||!curLocalKeys.has(bKey)){const ensureG=(kindKey,gName)=>{const cleanG=normalizeExtrasGroupName(gName);if(!cleanG)return;const cur=getExtrasAllGroups(kindKey);if(!cur.includes(cleanG))state.extrasGroups={...state.extrasGroups,[kindKey]:[...cur,cleanG],[`${kindKey}Init`]:true};
 };triWriting=true;psApplying=true;try{const ins=triInsertCloudItemIntoLocal(cid,restoredItem,ensureG);if(!triLinkMapKeyCache)await triHydrateLinkMapCache(baseConf);if(ins.field){const itemFp=await triItemFingerprint(restoredItem);const itemSFp=triItemSyncHash(restoredItem);
-triLinkMapCache[triMakeLinkRef(ins.field,ins.localId)]={id:cid,fp:itemFp,sFp:itemSFp,remote:itemFp,remoteRev:restoredItem.rev,kind:restoredItem.kind,scope:'',};if(triLinkMapKeyCache)await gmVaultSet(triLinkMapKeyCache,JSON.stringify(triLinkMapCache));
+triLinkMapCache[triMakeLinkRef(ins.field,ins.localId)]={id:cid,fp:itemFp,sFp:itemSFp,remote:itemFp,remoteRev:restoredItem.rev,kind:restoredItem.kind,platform:triNormalizePlatform(restoredItem.platform)||'',scope:'',};if(triLinkMapKeyCache)await gmVaultSet(triLinkMapKeyCache,JSON.stringify(triLinkMapCache));
 }
 await saveCacheNow();if(ins.isExtras)refreshExtrasAllSurfaces();if(uiReady)renderAll();}finally{psApplying=false;triWriting=false;}}
 renderModal();}};});mask.querySelectorAll('[data-tm-purge]').forEach((b)=>{b.onclick=async()=>{const cid=b.dataset.tmPurge;const hit=rows.find((r)=>r.cid===cid);const nm=hit?(hit.item.kind==='mask'?(hit.item.note||hit.item.name):(hit.item.name||'该条目')):'该条目';
