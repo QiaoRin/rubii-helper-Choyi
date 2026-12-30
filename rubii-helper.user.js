@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Rubii小助手ᗜ×ᗜ
 // @namespace    local.choyi.rubii.helper
-// @version      7.0.8
+// @version      7.0.9
 // @author       Choyi
 // @description  Rubii 多账号管理与每日静默签到、角色总览与选模型一键SayHi、按作者与角色三层整理、网页当前页快藏、官方收藏夹管理与历史存档整理。作者 Choyi，禁止二传二改，仅限交流学习使用。
 // @updateURL    https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js
@@ -30,16 +30,16 @@
 // @noframes
 // ==/UserScript==
 // 作者：Choyi | 禁止二传二改，仅限交流学习使用
-(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV708';
-const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V708__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'7.0.8';
+(function(){'use strict';const W=typeof unsafeWindow!=='undefined'?unsafeWindow:window;const ORIGIN='https://rubii.ai';const EXPLORE_URL='https://rubii.ai/zh/explore';const CDN_ORIGIN='https://cdn.rubii.ai';const HOOK_FLAG='__rbhNetworkHookedV709';
+const BRIDGE_EVENT_TYPE='__RBH_PAGE_BRIDGE_V709__';const _RBH_SIG_CODES=[67,104,111,121,105,32,40,101,101,41];const _RBH_NS_CODES=[101,101,45,99,104,111,121,105,45,114,117,98,105,105];const RAW_VERSION=(typeof GM_info!=='undefined'&&GM_info&&GM_info.script&&GM_info.script.version)?String(GM_info.script.version):'7.0.9';
 const DISPLAY_VERSION=`v${RAW_VERSION.replace(/^v\.?/i,'')}`;const getOrigAuthorFingerprint=()=>String.fromCharCode(..._RBH_SIG_CODES);const getOrigBuildTag=()=>`${String.fromCharCode(..._RBH_NS_CODES)}-${RAW_VERSION}`;const CLOUD_UPDATE_URL='https://raw.githubusercontent.com/QiaoRin/rubii-helper-Choyi/main/rubii-helper.user.js';
 const UPDATE_CHECK_KEY='rbh_cloud_update_check_v1';const UPDATE_CHECK_INTERVAL_MS=30*60*1000;const DEFAULT_RUBII_MODELS=[{series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-plus',baseModel:'rubii-plus',name:'布丁',baseName:'布丁',label:'',price:1.0,fixPrice:2.0,per1k:0.1,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},
 {series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-pro',baseModel:'rubii-pro',name:'马卡龙',baseName:'马卡龙',label:'',price:2.0,fixPrice:4.0,per1k:0.2,thinking:false,isPlus:false,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},
 {series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultra',baseModel:'rubii-ultra',name:'芭菲',baseName:'芭菲',label:'',price:3.0,fixPrice:6.0,per1k:0.3,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},
 {series:'Rubii',seriesLow:2,seriesHigh:10,model:'rubii-ultimate',baseModel:'rubii-ultimate',name:'舒芙蕾',baseName:'舒芙蕾',label:'',price:5.0,fixPrice:10.0,per1k:0.5,thinking:false,isPlus:true,isFree:false,offer:'',requiresMemoryBoost:false,nonStreaming:false,uptime:0,isRubii:true},
-];const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v7.0.8',date:'2026-12-29',items:['优化三端共享云平台来源显示与跨端防重复同步',
-],},{version:'v7.0.7',date:'2026-12-29',items:['新增三端共享云同步、管理三端云与回收站、以及加密连接文件一键迁移',],},{version:'v7.0.6',date:'2026-12-28',items:['指令广场升级：新增创作者申请审核、顶栏筛选与一键入库番外库',],},{version:'v7.0.5',date:'2026-12-27',items:['聊框草稿防丢提示，统一美化询问弹窗与网页面具防截断',],},{version:'v7.0.4',
-date:'2026-12-26',items:['对话整理新增「聊天存档」，修复阅读模式折叠栏间距',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));
+];const MODEL_SERIES_PRIORITY=['高级双子座','快速双子座','超级小克','高级小克','Rubii'];const QT_BUDGET_TIERS=[10000,20000,40000,80000,150000,300000];const QT_CAPSULE_PREF_KEY='rbh_qt_capsule_v1';const SCRIPT_CHANGELOG=[{version:'v7.0.9',date:'2026-12-30',items:['优化指令广场创作者申请流程与页面体验',
+],},{version:'v7.0.8',date:'2026-12-29',items:['优化三端共享云平台来源显示与跨端防重复同步',],},{version:'v7.0.7',date:'2026-12-29',items:['新增三端共享云同步、管理三端云与回收站、以及加密连接文件一键迁移',],},{version:'v7.0.6',date:'2026-12-28',items:['指令广场升级：新增创作者申请审核、顶栏筛选与一键入库番外库',],},{version:'v7.0.5',
+date:'2026-12-27',items:['聊框草稿防丢提示，统一美化询问弹窗与网页面具防截断',],},];const sleep=(ms)=>new Promise((r)=>setTimeout(r,ms));const estimateSmoothPct=(n,base,span,scale=80)=>Math.min(base+span-1,Math.max(base,Math.round(base+span*(1-Math.exp(-Math.max(0,Number(n)||0)/scale)))));
 const jitterSleep=(minMs,maxMs)=>sleep(minMs+Math.floor(Math.random()*Math.max(1,maxMs-minMs+1)));function makeUuidV4(){try{if(W.crypto&&typeof W.crypto.randomUUID==='function')return W.crypto.randomUUID();}catch(_){}
 return'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,(c)=>{const r=(Math.random()*16)|0;const v=c==='x'?r:((r&0x3)|0x8);return v.toString(16);});}
 const SVG_ICONS={back:'<svg class="rbh-svg" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',close:'<svg class="rbh-svg" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',resize:'<svg class="rbh-svg" viewBox="0 0 24 24"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>',
@@ -873,17 +873,18 @@ colExpandedCharKey:'',loadingColIds:new Set(),colManageAutoLoaded:false,colManag
 orgAuthorTargetColId:'',orgAuthorFolderSearch:'',orgTagSearch:'',orgTagSelectedIds:new Set(),orgTagTargetColId:'',orgTagFolderSearch:'',orgTagPinnedMomentIds:[],orgTagQueryBusy:false,orphanMoments:[],orphanExcludedDeleted:0,orphanExcludedHidden:0,
 orphanScannedOnce:false,orphanScanning:false,orphanSearch:'',selectedOrgIds:new Set(),orphanTargetColId:'',orphanFolderSearch:'',personas:[],personaBindings:{},personaTemplates:[],globalPrompts:[],customSeparators:[],defaultSplitSep:{mode:'blank',text:''},
 defaultMemRuleCfg:{memSepMode:'blank',memSepText:'',endTag:''},customMemEndMarkers:[],customEndTags:[],personaTab:'personas',personaSearch:'',personaInstSearch:'',personaEmptyDefaultsOpen:false,personaExpandedAssetKey:'',personaExpandedCharKey:'',
-quickCmds:[],extraStories:[],wikiBookmarks:[],extrasGroups:{cmd:['未分类'],story:['未分类'],cmdInit:false,storyInit:false},plazaSubView:'list',plazaWorks:[],plazaCategories:[],plazaWorksCount:0,plazaLatestUpdatedAt:0,plazaLastSeenAt:0,plazaMetaLastCheckAt:0,
-plazaLoading:false,plazaError:'',plazaSearch:'',plazaTypeFilter:'all',plazaCatFilter:'',plazaTagFilter:'',plazaFilterOpen:false,plazaSavedGpMap:{},plazaSavedCmdMap:{},plazaSavedStoryMap:{},plazaPendingApp:null,plazaAuthTab:'verify',plazaPendingCount:0,
-plazaAdminApps:[],plazaAdminCreators:[],plazaAdminEnvCreators:[],plazaAdminLoading:false,plazaAdminCreatorsOpen:false,plazaCreatorToken:'',plazaCreatorAuthor:'',plazaCreatorIsAdmin:false,plazaCreatorVerified:false,plazaEditingWork:null,psUnreadExtras:false,
-extrasTab:'cmd',extrasSearch:'',extrasGroupFilter:'',extrasClosedGroups:new Set(),personaExpandedMomentKey:'',personaFlashNewIds:new Set(),promptFlashNewIds:new Set(),promptLibFlashNew:false,personaCurMomentUnimported:0,personaCurMomentProbedId:'',
-personaBusy:false,personaScanAllRunning:false,personaScanAllStop:false,officialInstructions:[],officialInstGlobalId:null,officialInstStoryId:null,officialInstLoadedMomentId:'',officialInstLoading:false,archiveMainTab:'history',sessions:[],archiveViewMode:'all',
-archiveSort:'recent',archiveSearch:'',archiveExpandedKey:'',archiveRefreshingKeys:new Set(),archiveBusy:false,saveChats:[],saveChatViewMode:'all',saveChatSort:'recent',saveChatSearch:'',saveChatExpandedKey:'',saveChatManageMode:false,saveChatSelectedIds:new Set(),
-saveChatBusy:false,roundRemindEnabled:true,exportBusy:false,updateChecking:false,updateAvailable:false,latestVersion:'',updateInstallUrl:'',statusText:'准备就绪',statusTone:'info',progressPct:0,savedAt:0,};function upsertAuthor(a,opts={}){if(!a||!a.id)return null;
-const id=String(a.id).trim();const prev=state.authorsMap.get(id);const fresh=Boolean(opts&&opts.freshProfile);const cleanName=(a.name&&a.name!=='未命名作者'&&a.name!=='未知作者')?String(a.name).trim():'';const hasSubNum=a.subscriberCount!=null&&Number.isFinite(Number(a.subscriberCount));
-const hasCharNum=a.characterCount!=null&&Number.isFinite(Number(a.characterCount));const hasMomNum=a.momentCount!=null&&Number.isFinite(Number(a.momentCount));const hasLvlNum=a.level!=null&&Number.isFinite(Number(a.level))&&Number(a.level)>0;
-const next=prev?{...prev,...a,id,uid:a.uid||prev.uid||'',name:cleanName||prev.name||a.name||'未知作者',avatarUrl:(fresh&&a.avatarUrl)?a.avatarUrl:(a.avatarUrl||prev.avatarUrl||''),sign:fresh?(typeof a.sign==='string'?a.sign:(prev.sign||'')):(a.sign||prev.sign||''),
-level:fresh&&hasLvlNum?Number(a.level):Math.max(Number(prev.level||0),Number(a.level||0)),subscriberCount:fresh&&hasSubNum?Number(a.subscriberCount):Math.max(Number(prev.subscriberCount||0),Number(a.subscriberCount||0)),characterCount:fresh&&hasCharNum?Number(a.characterCount):Math.max(Number(prev.characterCount||0),Number(a.characterCount||0)),
+quickCmds:[],extraStories:[],wikiBookmarks:[],extrasGroups:{cmd:['未分类'],story:['未分类'],cmdInit:false,storyInit:false},plazaSubView:'list',plazaWorks:[],plazaUiConfig:{applyNoteLabel:'群内 ID / 申请备注',applyNotePlaceholder:'必填，请填写群内 ID / 群昵称（仅限内部交流群成员，方便核对）...',
+noticeEnabled:false,noticeText:'',updatedAt:0,},plazaCategories:[],plazaWorksCount:0,plazaLatestUpdatedAt:0,plazaLastSeenAt:0,plazaMetaLastCheckAt:0,plazaLoading:false,plazaError:'',plazaSearch:'',plazaTypeFilter:'all',plazaCatFilter:'',plazaTagFilter:'',
+plazaFilterOpen:false,plazaSavedGpMap:{},plazaSavedCmdMap:{},plazaSavedStoryMap:{},plazaPendingApp:null,plazaAuthTab:'verify',plazaPendingCount:0,plazaAdminApps:[],plazaAdminCreators:[],plazaAdminEnvCreators:[],plazaAdminLoading:false,plazaAdminCreatorsOpen:false,
+plazaCreatorToken:'',plazaCreatorAuthor:'',plazaCreatorIsAdmin:false,plazaCreatorVerified:false,plazaEditingWork:null,psUnreadExtras:false,extrasTab:'cmd',extrasSearch:'',extrasGroupFilter:'',extrasClosedGroups:new Set(),personaExpandedMomentKey:'',
+personaFlashNewIds:new Set(),promptFlashNewIds:new Set(),promptLibFlashNew:false,personaCurMomentUnimported:0,personaCurMomentProbedId:'',personaBusy:false,personaScanAllRunning:false,personaScanAllStop:false,officialInstructions:[],officialInstGlobalId:null,
+officialInstStoryId:null,officialInstLoadedMomentId:'',officialInstLoading:false,archiveMainTab:'history',sessions:[],archiveViewMode:'all',archiveSort:'recent',archiveSearch:'',archiveExpandedKey:'',archiveRefreshingKeys:new Set(),archiveBusy:false,
+saveChats:[],saveChatViewMode:'all',saveChatSort:'recent',saveChatSearch:'',saveChatExpandedKey:'',saveChatManageMode:false,saveChatSelectedIds:new Set(),saveChatBusy:false,roundRemindEnabled:true,exportBusy:false,updateChecking:false,updateAvailable:false,
+latestVersion:'',updateInstallUrl:'',statusText:'准备就绪',statusTone:'info',progressPct:0,savedAt:0,};function upsertAuthor(a,opts={}){if(!a||!a.id)return null;const id=String(a.id).trim();const prev=state.authorsMap.get(id);const fresh=Boolean(opts&&opts.freshProfile);
+const cleanName=(a.name&&a.name!=='未命名作者'&&a.name!=='未知作者')?String(a.name).trim():'';const hasSubNum=a.subscriberCount!=null&&Number.isFinite(Number(a.subscriberCount));const hasCharNum=a.characterCount!=null&&Number.isFinite(Number(a.characterCount));
+const hasMomNum=a.momentCount!=null&&Number.isFinite(Number(a.momentCount));const hasLvlNum=a.level!=null&&Number.isFinite(Number(a.level))&&Number(a.level)>0;const next=prev?{...prev,...a,id,uid:a.uid||prev.uid||'',name:cleanName||prev.name||a.name||'未知作者',
+avatarUrl:(fresh&&a.avatarUrl)?a.avatarUrl:(a.avatarUrl||prev.avatarUrl||''),sign:fresh?(typeof a.sign==='string'?a.sign:(prev.sign||'')):(a.sign||prev.sign||''),level:fresh&&hasLvlNum?Number(a.level):Math.max(Number(prev.level||0),Number(a.level||0)),
+subscriberCount:fresh&&hasSubNum?Number(a.subscriberCount):Math.max(Number(prev.subscriberCount||0),Number(a.subscriberCount||0)),characterCount:fresh&&hasCharNum?Number(a.characterCount):Math.max(Number(prev.characterCount||0),Number(a.characterCount||0)),
 momentCount:fresh&&hasMomNum?Number(a.momentCount):Math.max(Number(prev.momentCount||0),Number(a.momentCount||0)),isSubscribed:typeof a.isSubscribed==='boolean'?a.isSubscribed:Boolean(prev.isSubscribed),}:{id,uid:String(a.uid||''),name:String(cleanName||a.name||'未知作者'),
 avatarUrl:String(a.avatarUrl||''),sign:String(a.sign||''),level:Number(a.level||0)||0,subscriberCount:Number(a.subscriberCount||0)||0,characterCount:Number(a.characterCount||0)||0,momentCount:Number(a.momentCount||0)||0,isSubscribed:Boolean(a.isSubscribed),
 syncedAt:Number(a.syncedAt||0),};state.authorsMap.set(id,next);if(next.uid&&/^\d{4,12}$/.test(String(next.uid).trim())){state.authorShortIdMap.set(id,String(next.uid).trim());}
@@ -4513,9 +4514,18 @@ if(newGroupsCnt>0){state.extrasGroups={...state.extrasGroups,[targetKind]:[...gr
 state.extrasTab=targetKind;await saveExtrasHubDataNow();mask.remove();refreshExtrasAllSurfaces();const tip=`已自动导入至「${targetLabel}」：新增 ${added} 条${skipped?`，重复跳过 ${skipped} 条`:''}${newGroupsCnt?`，新建 ${newGroupsCnt} 个分组`:''}`;showToast(tip,added>0?'ok':'warn');
 }catch(err){showPortalToast(`导入失败：${err&&err.message?err.message:err}`,'err');}};inp.click();};}
 const PLAZA_WORKER_URL='https://mufy-plaza.852015364.workers.dev';const PLAZA_LAST_SEEN_KEY='rbh_plaza_last_seen_v1';const PLAZA_SAVED_GP_MAP_KEY='rbh_plaza_saved_gp_v1';const PLAZA_SAVED_CMD_MAP_KEY='rbh_plaza_saved_cmd_v1';const PLAZA_SAVED_STORY_MAP_KEY='rbh_plaza_saved_story_v1';
-const PLAZA_PENDING_APP_KEY='rbh_plaza_pending_app_v1';const PLAZA_CREATOR_TOKEN_KEY='rbh_plaza_creator_token_v1';const PLAZA_WORKS_CACHE_KEY='rbh_plaza_works_cache_v1';const PLAZA_CATS_CACHE_KEY='rbh_plaza_cats_cache_v1';const PLAZA_COLLECT_GROUP='广场收录';
-const PLAZA_DEFAULT_CATEGORIES=['长指令','世界书'];const plazaMeta={bootLoaded:false,verifying:false,lastAuthCheckAt:0,prevViewBeforePlaza:'home',hiddenTopFilterKeys:new Set(),topFilterRO:null,openSaveMenuWorkId:'',};function cleanPlazaToken(raw){return String(raw==null?'':raw).replace(/[\u200B-\u200D\uFEFF\u00AD]/g,'').trim().replace(/^["'“”‘’]+|["'“”‘’]+$/g,'').trim();
+const PLAZA_PENDING_APP_KEY='rbh_plaza_pending_app_v1';const PLAZA_CREATOR_TOKEN_KEY='rbh_plaza_creator_token_v1';const PLAZA_WORKS_CACHE_KEY='rbh_plaza_works_cache_v1';const PLAZA_CATS_CACHE_KEY='rbh_plaza_cats_cache_v1';const PLAZA_UI_CONFIG_CACHE_KEY='rbh_plaza_ui_config_v1';
+const PLAZA_COLLECT_GROUP='广场收录';const PLAZA_DEFAULT_CATEGORIES=['长指令','世界书'];const PLAZA_DEFAULT_UI_CONFIG={applyNoteLabel:'群内 ID / 申请备注',applyNotePlaceholder:'必填，请填写群内 ID / 群昵称（仅限内部交流群成员，方便核对）...',noticeEnabled:false,noticeText:'',updatedAt:0,
+};const plazaMeta={bootLoaded:false,uiCfgLoaded:false,verifying:false,lastAuthCheckAt:0,prevViewBeforePlaza:'home',hiddenTopFilterKeys:new Set(),topFilterRO:null,openSaveMenuWorkId:'',};function normalizePlazaUiConfig(raw){const o=(raw&&typeof raw==='object')?raw:{};
+const noticeText=String(o.noticeText??'').replace(/\r\n/g,'\n').trim().slice(0,300);return{applyNoteLabel:String(o.applyNoteLabel??PLAZA_DEFAULT_UI_CONFIG.applyNoteLabel).trim().slice(0,32)||PLAZA_DEFAULT_UI_CONFIG.applyNoteLabel,applyNotePlaceholder:String(o.applyNotePlaceholder??PLAZA_DEFAULT_UI_CONFIG.applyNotePlaceholder).trim().slice(0,120)||PLAZA_DEFAULT_UI_CONFIG.applyNotePlaceholder,
+noticeEnabled:Boolean(o.noticeEnabled&&noticeText),noticeText,updatedAt:Number(o.updatedAt||0)||0,};}
+function ensurePlazaUiConfigLoadedSync(){if(plazaMeta.uiCfgLoaded)return;plazaMeta.uiCfgLoaded=true;const cachedUiCfg=plazaLoadLocalJson(PLAZA_UI_CONFIG_CACHE_KEY,null);if(cachedUiCfg&&typeof cachedUiCfg==='object'){state.plazaUiConfig=normalizePlazaUiConfig(cachedUiCfg);
+}else{state.plazaUiConfig=normalizePlazaUiConfig(PLAZA_DEFAULT_UI_CONFIG);}}
+function savePlazaUiConfigLocal(){plazaSaveLocalJson(PLAZA_UI_CONFIG_CACHE_KEY,normalizePlazaUiConfig(state.plazaUiConfig));}
+function getPlazaUiConfig(){ensurePlazaUiConfigLoadedSync();return normalizePlazaUiConfig(state.plazaUiConfig);}
+function adoptPlazaUiConfig(raw){if(!raw||typeof raw!=='object')return false;ensurePlazaUiConfigLoadedSync();const prev=JSON.stringify(state.plazaUiConfig||{});state.plazaUiConfig=normalizePlazaUiConfig(raw);return JSON.stringify(state.plazaUiConfig)!==prev;
 }
+function cleanPlazaToken(raw){return String(raw==null?'':raw).replace(/[\u200B-\u200D\uFEFF\u00AD]/g,'').trim().replace(/^["'“”‘’]+|["'“”‘’]+$/g,'').trim();}
 function plazaLoadLocalJson(key,fallback){try{const raw=W.localStorage.getItem(key);if(!raw)return fallback;const p=JSON.parse(raw);return p==null?fallback:p;}catch(_){return fallback;}}
 function plazaSaveLocalJson(key,val){try{W.localStorage.setItem(key,JSON.stringify(val));}catch(_){}}
 function savePlazaPendingAppLocal(appObj){state.plazaPendingApp=(appObj&&typeof appObj==='object'&&appObj.token)?appObj:null;try{if(state.plazaPendingApp)W.localStorage.setItem(PLAZA_PENDING_APP_KEY,JSON.stringify(state.plazaPendingApp));else W.localStorage.removeItem(PLAZA_PENDING_APP_KEY);
@@ -4526,7 +4536,7 @@ state.plazaPendingApp=(pend&&typeof pend==='object'&&pend.token)?pend:null;const
 }
 const cachedCats=plazaLoadLocalJson(PLAZA_CATS_CACHE_KEY,[]);if(Array.isArray(cachedCats)&&cachedCats.length){state.plazaCategories=mergePlazaCategoriesOrder(cachedCats,state.plazaWorks);}else{state.plazaCategories=mergePlazaCategoriesOrder([],state.plazaWorks);
 }
-const tok=await gmVaultGet(PLAZA_CREATOR_TOKEN_KEY,'')||String(W.localStorage.getItem(PLAZA_CREATOR_TOKEN_KEY)||'');state.plazaCreatorToken=cleanPlazaToken(tok);}catch(_){}}
+ensurePlazaUiConfigLoadedSync();const tok=await gmVaultGet(PLAZA_CREATOR_TOKEN_KEY,'')||String(W.localStorage.getItem(PLAZA_CREATOR_TOKEN_KEY)||'');state.plazaCreatorToken=cleanPlazaToken(tok);}catch(_){}}
 async function savePlazaCreatorToken(tok){const clean=cleanPlazaToken(tok);state.plazaCreatorToken=clean;if(clean){await gmVaultSet(PLAZA_CREATOR_TOKEN_KEY,clean);try{W.localStorage.setItem(PLAZA_CREATOR_TOKEN_KEY,clean);}catch(_){}}else{await gmVaultDelete(PLAZA_CREATOR_TOKEN_KEY);
 try{W.localStorage.removeItem(PLAZA_CREATOR_TOKEN_KEY);}catch(_){}}}
 function hasPlazaUnread(){return Boolean(state.plazaLatestUpdatedAt>0&&state.plazaLatestUpdatedAt>(Number(state.plazaLastSeenAt)||0));}
@@ -4590,13 +4600,17 @@ tokenBudget:10000,activeEntries:20,entries,notes,};}
 throw new Error('无法识别的 JSON 世界书结构');}
 function sanitizePlazaFilename(s){return String(s||'指令作品').replace(/[\\/:*?"<>|\r\n]+/g,'_').trim().slice(0,42)||'指令作品';}
 async function checkPlazaMetaLazy(force=false){await initPlazaLocalState();if(!force&&(Date.now()-state.plazaMetaLastCheckAt)<60000)return;state.plazaMetaLastCheckAt=Date.now();try{const meta=await plazaApiRequest('/api/meta','GET');if(meta&&meta.ok!==false){const cnt=Number(meta.count);
-if(Number.isFinite(cnt)&&cnt>=0)state.plazaWorksCount=cnt;const latest=Number(meta.latestUpdatedAt||meta.updatedAt||0);if(latest>0)state.plazaLatestUpdatedAt=latest;if(uiReady&&state.view==='home')renderHomeView();}}catch(_){}}
-async function refreshPlazaWorksAndCategories(markSeen=false){await initPlazaLocalState();if(state.plazaLoading)return false;state.plazaLoading=true;state.plazaError='';if(uiReady&&state.view==='plaza')renderPlazaListOnly();try{const wRes=await plazaApiRequest('/api/works','GET');
-const rawWorks=Array.isArray(wRes&&wRes.works)?wRes.works:[];state.plazaWorks=rawWorks.map(normalizePlazaWorkObj).filter(Boolean).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));state.plazaWorksCount=state.plazaWorks.length;const latest=Number(wRes&&(wRes.latestUpdatedAt||wRes.updatedAt))||state.plazaWorks.reduce((mx,w)=>Math.max(mx,w.updatedAt||0),0);
-state.plazaLatestUpdatedAt=latest;const catsFromWorks=Array.isArray(wRes&&wRes.categories)?wRes.categories:[];state.plazaCategories=mergePlazaCategoriesOrder(catsFromWorks,state.plazaWorks);plazaSaveLocalJson(PLAZA_WORKS_CACHE_KEY,state.plazaWorks);
-plazaSaveLocalJson(PLAZA_CATS_CACHE_KEY,state.plazaCategories);if(markSeen&&latest>0){state.plazaLastSeenAt=latest;plazaSaveLocalJson(PLAZA_LAST_SEEN_KEY,latest);}
+if(Number.isFinite(cnt)&&cnt>=0)state.plazaWorksCount=cnt;const latest=Number(meta.latestUpdatedAt||meta.updatedAt||0);if(latest>0)state.plazaLatestUpdatedAt=latest;const cfgChanged=meta.uiConfig?adoptPlazaUiConfig(meta.uiConfig):false;if(cfgChanged)savePlazaUiConfigLocal();
+if(uiReady&&state.view==='home'){renderHomeView();}else if(cfgChanged&&uiReady&&state.view==='plaza'&&state.plazaSubView!=='editor'){const noteEl=listEl&&listEl.querySelector('#pz-app-note');const noteLbl=listEl&&listEl.querySelector('[data-pz-note-lbl]');
+if(state.plazaSubView==='auth'&&noteEl){const curCfg=getPlazaUiConfig();if(noteLbl)noteLbl.textContent=curCfg.applyNoteLabel;noteEl.placeholder=curCfg.applyNotePlaceholder;}else if(state.plazaSubView==='list'){renderPlazaView();}}}}catch(_){}
+}
+async function refreshPlazaWorksAndCategories(markSeen=false){await initPlazaLocalState();if(state.plazaLoading)return false;state.plazaLoading=true;state.plazaError='';if(uiReady&&state.view==='plaza'&&state.plazaSubView==='list')renderPlazaListOnly();
+try{const wRes=await plazaApiRequest('/api/works','GET');const rawWorks=Array.isArray(wRes&&wRes.works)?wRes.works:[];state.plazaWorks=rawWorks.map(normalizePlazaWorkObj).filter(Boolean).sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0));state.plazaWorksCount=state.plazaWorks.length;
+const latest=Number(wRes&&(wRes.latestUpdatedAt||wRes.updatedAt))||state.plazaWorks.reduce((mx,w)=>Math.max(mx,w.updatedAt||0),0);state.plazaLatestUpdatedAt=latest;const catsFromWorks=Array.isArray(wRes&&wRes.categories)?wRes.categories:[];state.plazaCategories=mergePlazaCategoriesOrder(catsFromWorks,state.plazaWorks);
+if(wRes&&wRes.uiConfig){adoptPlazaUiConfig(wRes.uiConfig);savePlazaUiConfigLocal();}
+plazaSaveLocalJson(PLAZA_WORKS_CACHE_KEY,state.plazaWorks);plazaSaveLocalJson(PLAZA_CATS_CACHE_KEY,state.plazaCategories);if(markSeen&&latest>0){state.plazaLastSeenAt=latest;plazaSaveLocalJson(PLAZA_LAST_SEEN_KEY,latest);}
 return true;}catch(err){state.plazaError=String(err&&err.message?err.message:err);if(state.plazaWorks.length){showToast(`刷新失败，已显示本地缓存：${state.plazaError}`,'warn');}
-return false;}finally{state.plazaLoading=false;if(uiReady&&state.view==='plaza')renderPlazaView();if(uiReady&&state.view==='home')renderHomeView();}}
+return false;}finally{state.plazaLoading=false;if(uiReady&&state.view==='plaza'&&state.plazaSubView!=='editor')renderPlazaView();if(uiReady&&state.view==='home')renderHomeView();}}
 async function verifyPlazaCreatorToken(tokenInput,opts={}){const clean=cleanPlazaToken(tokenInput);if(!clean)return{ok:false,error:'请输入创作者口令'};plazaMeta.verifying=true;try{const res=await plazaApiRequest('/api/auth/verify','POST',{},clean);state.plazaCreatorAuthor=String(res.author||'创作者').trim();
 state.plazaCreatorIsAdmin=Boolean(res.isAdmin);state.plazaPendingCount=state.plazaCreatorIsAdmin?Math.max(0,Number(res.pendingCount||0)):0;state.plazaCreatorVerified=true;plazaMeta.lastAuthCheckAt=Date.now();await savePlazaCreatorToken(clean);
 if(state.plazaPendingApp&&cleanPlazaToken(state.plazaPendingApp.token)===clean){savePlazaPendingAppLocal(null);}
@@ -4758,7 +4772,55 @@ showPortalToast(`已重命名为「${next}」`,'ok');}catch(err){showPortalToast
 if(!(await openRbhConfirmModal(`确定删除广场分类「${name}」吗？\n（仅移除作品上的该分类标记，不会删除任何作品）`,{title:`删除分类 · ${name}`,confirmText:'确认删除',danger:true})))return;busy=true;renderBody();try{await plazaApiRequest('/api/categories','POST',{action:'delete',name},state.plazaCreatorToken);
 if(state.plazaCatFilter===name)state.plazaCatFilter='';await refreshPlazaWorksAndCategories(false);showPortalToast(`已删除分类「${name}」`,'ok');}catch(err){showPortalToast(`删除分类失败：${err&&err.message?err.message:err}`,'err');}finally{busy=false;if(mask.isConnected)renderBody();
 }};});};portal.appendChild(mask);mask.addEventListener('click',(e)=>{if(e.target===mask)showPortalToast('请点右上角 × 关闭分类管理','warn');});renderBody();}
-function openPlazaCreatorEntry(){state.plazaSubView='auth';resetListScrollTop();if(!state.plazaCreatorVerified&&state.plazaCreatorToken){void verifyPlazaCreatorToken(state.plazaCreatorToken,{clearOnFail:true}).then(()=>{if(state.view==='plaza')renderPlazaView();
+function openPlazaUiConfigModal(){if(!state.plazaCreatorVerified||!state.plazaCreatorIsAdmin)return;const portal=ensurePortal();portal.querySelectorAll('.rbh-mask.pz-uiconfig-mask').forEach((m)=>m.remove());const cur=getPlazaUiConfig();let draftNoticeOn=Boolean(cur.noticeEnabled);
+const mask=document.createElement('div');mask.className='rbh-mask pz-uiconfig-mask';mask.style.zIndex='2147483647';mask.innerHTML=`
+      <div class="rbh-dialog" style="width:min(460px,95vw);gap:10px;">
+        <div class="rbh-d-head">
+          <span>广场云端配置（热更新）</span>
+          <button type="button" class="rbh-d-close" data-pzuic-close aria-label="关闭">${ico('close')}</button>
+        </div>
+        <div style="font-size:11px;color:#607287;line-height:1.5;margin-top:-2px;">
+          保存后网页工作台与所有新版脚本下次同步自动生效，无需发版。
+        </div>
+        <div class="rbh-d-body" style="display:flex;flex-direction:column;gap:9px;">
+          <div>
+            <label class="rbh-pz-ed-label" for="pz-uic-lbl">申请备注栏标题</label>
+            <input type="text" class="rbh-d-input" id="pz-uic-lbl" maxlength="32" value="${escHtml(cur.applyNoteLabel)}" placeholder="如：群内 ID / 申请备注" autocomplete="off">
+          </div>
+          <div>
+            <label class="rbh-pz-ed-label" for="pz-uic-ph">申请备注栏提示语</label>
+            <input type="text" class="rbh-d-input" id="pz-uic-ph" maxlength="120" value="${escHtml(cur.applyNotePlaceholder)}" placeholder="如：必填，请填写群内 ID / 群昵称..." autocomplete="off">
+          </div>
+          <div style="border:1px solid rgba(186,208,234,0.82);border-radius:12px;background:#F6FAFF;padding:9px 10px;display:flex;flex-direction:column;gap:7px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+              <div>
+                <div style="font-size:12px;font-weight:800;color:#2A476B;">广场顶部公告条（预留）</div>
+                <div style="font-size:10.5px;color:#6E8299;">默认关闭；开启后将显示在广场顶部</div>
+              </div>
+              <button type="button" class="rbh-mini-switch ${draftNoticeOn?'is-on':''}" id="pz-uic-sw" role="switch" aria-checked="${draftNoticeOn?'true':'false'}">
+                <span class="rbh-mini-switch-knob"></span>
+              </button>
+            </div>
+            <div>
+              <label class="rbh-pz-ed-label" for="pz-uic-txt">公告内容</label>
+              <textarea id="pz-uic-txt" rows="3" maxlength="300" style="width:100%;box-sizing:border-box;border:1px solid rgba(186,208,234,0.9);border-radius:10px;background:#fff;color:#383331;padding:8px 34px 30px 10px;font-size:12px;line-height:1.58;font-family:inherit;resize:none;outline:none;white-space:normal;" placeholder="如：本脚本免费分享，若付费购买请立刻退款...">${escHtml(cur.noticeText||'')}</textarea>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;align-items:center;justify-content:flex-end;gap:6px;flex-shrink:0;">
+          <button type="button" class="rbh-d-btn" data-pzuic-close>取消</button>
+          <button type="button" class="rbh-d-btn primary" id="pz-uic-save">保存并推送</button>
+        </div>
+      </div>
+    `;portal.appendChild(mask);const lblInp=mask.querySelector('#pz-uic-lbl');const phInp=mask.querySelector('#pz-uic-ph');const swBtn=mask.querySelector('#pz-uic-sw');const txtTa=mask.querySelector('#pz-uic-txt');const saveBtn=mask.querySelector('#pz-uic-save');
+enhanceTextareaWithExpand(txtTa,{title:'放大编辑公告内容',maxLength:300,alwaysShow:true,onSave:(val)=>{if(txtTa)txtTa.value=String(val||'').slice(0,300);},});const getSnap=()=>JSON.stringify({l:String(lblInp&&lblInp.value||'').trim(),p:String(phInp&&phInp.value||'').trim(),
+on:draftNoticeOn,t:String(txtTa&&txtTa.value||'').trim(),});const origSnap=getSnap();swBtn.addEventListener('click',()=>{draftNoticeOn=!draftNoticeOn;swBtn.classList.toggle('is-on',draftNoticeOn);swBtn.setAttribute('aria-checked',draftNoticeOn?'true':'false');
+});const tryClose=async()=>{if(getSnap()!==origSnap){const ok=await openRbhConfirmModal('云端配置有未保存的修改，确认放弃吗？',{title:'放弃修改',confirmText:'放弃',danger:true,});if(!ok)return;}
+mask.remove();};mask.addEventListener('click',(e)=>{if(e.target===mask)showPortalToast('请点击「保存并推送」或「取消」','warn');});mask.querySelectorAll('[data-pzuic-close]').forEach((b)=>{b.onclick=()=>void tryClose();});saveBtn.addEventListener('click',async()=>{saveBtn.disabled=true;
+const prevTxt=saveBtn.textContent;saveBtn.textContent='推送中...';try{const res=await plazaApiRequest('/api/ui-config','POST',{applyNoteLabel:String(lblInp&&lblInp.value||'').trim(),applyNotePlaceholder:String(phInp&&phInp.value||'').trim(),noticeEnabled:draftNoticeOn,
+noticeText:String(txtTa&&txtTa.value||'').trim(),},state.plazaCreatorToken);if(res&&res.uiConfig)adoptPlazaUiConfig(res.uiConfig);savePlazaUiConfigLocal();mask.remove();if(uiReady&&state.view==='plaza'&&state.plazaSubView!=='editor')renderPlazaView();
+showPortalToast('云端配置已保存并生效','ok');}catch(err){showPortalToast(String(err&&err.message?err.message:'保存失败'),'err');saveBtn.disabled=false;saveBtn.textContent=prevTxt;}});}
+function openPlazaCreatorEntry(){state.plazaSubView='auth';resetListScrollTop();void checkPlazaMetaLazy(false);if(!state.plazaCreatorVerified&&state.plazaCreatorToken){void verifyPlazaCreatorToken(state.plazaCreatorToken,{clearOnFail:true}).then(()=>{if(state.view==='plaza')renderPlazaView();
 if(state.plazaCreatorVerified&&state.plazaCreatorIsAdmin)void refreshPlazaAdminCreatorsAndApps(false);});}else if(state.plazaCreatorVerified&&state.plazaCreatorIsAdmin){void refreshPlazaAdminCreatorsAndApps(false);}
 renderPlazaView();}
 function openPlazaEditorSubView(work=null){if(!state.plazaCreatorVerified){state.plazaSubView='auth';renderPlazaView();return;}
@@ -4784,7 +4846,9 @@ if(plazaMeta.topFilterRO){try{plazaMeta.topFilterRO.disconnect();}catch(_){}
 plazaMeta.topFilterRO=null;}
 renderHeader();listEl.classList.remove('is-home');if(state.plazaSubView==='auth'){renderPlazaAuthView();return;}
 if(state.plazaSubView==='editor'){renderPlazaEditorView();return;}
-const total=state.plazaWorks.length;const catCounts=getPlazaCatCountsMap();const isAllActive=state.plazaTypeFilter==='all'&&!state.plazaCatFilter&&!state.plazaTagFilter;controlsEl.innerHTML=`
+const total=state.plazaWorks.length;const catCounts=getPlazaCatCountsMap();const isAllActive=state.plazaTypeFilter==='all'&&!state.plazaCatFilter&&!state.plazaTagFilter;const plazaUiCfg=getPlazaUiConfig();const plazaNoticeHtml=(plazaUiCfg.noticeEnabled&&plazaUiCfg.noticeText)?`<div class="rbh-pz-notice-bar"><span class="rbh-pz-notice-tag">公告</span><div style="flex:1;min-width:0;">${escHtml(plazaUiCfg.noticeText)}</div></div>`:'';
+controlsEl.innerHTML=`
+      ${plazaNoticeHtml}
       <div class="rbh-pz-search-row">
         <input type="text" class="rbh-input" id="pz-search" placeholder="搜索标题、作者、分类、标签或正文..." value="${escHtml(state.plazaSearch)}">
         <button type="button" class="rbh-btn sm" id="pz-refresh" ${state.plazaLoading?'disabled':''} style="flex:0 0 auto;height:33px;border-radius:999px;padding:0 11px;">
@@ -4943,23 +5007,25 @@ return`
             <div style="display:flex;flex-direction:column;gap:8px;margin-top:2px;">
               <button type="button" class="rbh-pz-act-full is-primary" id="pz-in-new">+ 发布新作品</button>
               <button type="button" class="rbh-pz-act-full" id="pz-in-cats">管理官方分类</button>
+              ${isAdmin?'<button type="button" class="rbh-pz-act-full is-sky" id="pz-in-uiconfig">云端配置（提示语 / 公告条）</button>':''}
               <button type="button" class="rbh-pz-act-full is-sky" id="pz-in-web">打开独立网页工作台</button>
               <button type="button" class="rbh-pz-act-full is-danger" id="pz-in-logout">退出创作者身份</button>
             </div>
           </div>
           ${adminAppsHtml}
         </div>
-      `;listEl.querySelector('#pz-in-new').onclick=()=>openPlazaEditorSubView(null);listEl.querySelector('#pz-in-cats').onclick=()=>openPlazaCategoriesManagerModal();listEl.querySelector('#pz-in-web').onclick=()=>W.open(`${PLAZA_WORKER_URL}/studio`,'_blank','noopener');
-listEl.querySelector('#pz-in-logout').onclick=async()=>{state.plazaCreatorVerified=false;state.plazaCreatorAuthor='';state.plazaCreatorIsAdmin=false;state.plazaPendingCount=0;state.plazaAdminApps=[];state.plazaAdminCreators=[];state.plazaAdminEnvCreators=[];
-await savePlazaCreatorToken('');state.plazaSubView='list';renderPlazaView();showToast('已退出创作者身份','ok');};if(isAdmin){listEl.querySelector('#pz-adm-ref')?.addEventListener('click',()=>void refreshPlazaAdminCreatorsAndApps(false));listEl.querySelector('#pz-adm-ctgl')?.addEventListener('click',()=>{state.plazaAdminCreatorsOpen=!state.plazaAdminCreatorsOpen;
-renderPlazaAuthView();});listEl.querySelectorAll('[data-pza-peek]').forEach((b)=>{b.onclick=()=>{const app=apps.find((x)=>x.id===b.dataset.pzaPeek);if(!app)return;const card=b.closest('.rbh-pz-app-card');const codeEl=card?card.querySelector('[data-pza-toktxt]'):null;
-if(!codeEl)return;const showing=b.dataset.shown==='1';b.dataset.shown=showing?'0':'1';b.textContent=showing?'查看':'隐藏';const maskTok=app.token?`${String(app.token).slice(0,2)}••••••${String(app.token).slice(-2)}`:'••••••';codeEl.textContent=showing?maskTok:String(app.token||'');
-};});listEl.querySelectorAll('[data-pza-copy]').forEach((b)=>{b.onclick=async()=>{const app=apps.find((x)=>x.id===b.dataset.pzaCopy);if(!app||!app.token)return;const ok=await copyToClipboard(app.token);showToast(ok?`已复制「${app.author}」的自设口令`:'复制失败',ok?'ok':'warn');
-};});listEl.querySelectorAll('[data-pza-ok]').forEach((b)=>{b.onclick=async()=>{const app=apps.find((x)=>x.id===b.dataset.pzaOk);if(!app)return;b.disabled=true;b.textContent='处理中...';try{await plazaApiRequest('/api/creators','POST',{action:'approve_app',id:app.id},state.plazaCreatorToken);
-showToast(`已通过「${app.author}」的创作者申请`,'ok');await refreshPlazaAdminCreatorsAndApps(false);}catch(err){b.disabled=false;b.textContent='通过';showToast(`审核通过失败：${err&&err.message?err.message:err}`,'err');}};});listEl.querySelectorAll('[data-pza-rej]').forEach((b)=>{b.onclick=async()=>{const app=apps.find((x)=>x.id===b.dataset.pzaRej);
-if(!app)return;if(!(await openRbhConfirmModal(`确定拒绝「${app.author}」的创作者申请吗？\n拒绝后将移出待审队列，申请人可重新提交申请。`,{title:'拒绝创作者申请',confirmText:'确认拒绝',danger:true})))return;b.disabled=true;try{await plazaApiRequest('/api/creators','POST',{action:'reject_app',id:app.id},state.plazaCreatorToken);
-showToast(`已拒绝「${app.author}」的申请`,'ok');await refreshPlazaAdminCreatorsAndApps(false);}catch(err){b.disabled=false;showToast(`拒绝失败：${err&&err.message?err.message:err}`,'err');}};});listEl.querySelectorAll('[data-pzc-copytok]').forEach((b)=>{b.onclick=async()=>{const tok=b.dataset.pzcCopytok||'';
-if(!tok)return;const ok=await copyToClipboard(tok);showToast(ok?'已复制口令':'复制失败',ok?'ok':'warn');};});listEl.querySelectorAll('[data-pzc-tgl]').forEach((b)=>{b.onclick=async()=>{const id=b.dataset.pzcTgl;if(!id)return;b.disabled=true;try{await plazaApiRequest('/api/creators','POST',{action:'toggle',id},state.plazaCreatorToken);
+      `;listEl.querySelector('#pz-in-new').onclick=()=>openPlazaEditorSubView(null);listEl.querySelector('#pz-in-cats').onclick=()=>openPlazaCategoriesManagerModal();if(isAdmin)listEl.querySelector('#pz-in-uiconfig')?.addEventListener('click',()=>openPlazaUiConfigModal());
+listEl.querySelector('#pz-in-web').onclick=()=>W.open(`${PLAZA_WORKER_URL}/studio`,'_blank','noopener');listEl.querySelector('#pz-in-logout').onclick=async()=>{state.plazaCreatorVerified=false;state.plazaCreatorAuthor='';state.plazaCreatorIsAdmin=false;
+state.plazaPendingCount=0;state.plazaAdminApps=[];state.plazaAdminCreators=[];state.plazaAdminEnvCreators=[];await savePlazaCreatorToken('');state.plazaSubView='list';renderPlazaView();showToast('已退出创作者身份','ok');};if(isAdmin){listEl.querySelector('#pz-adm-ref')?.addEventListener('click',()=>void refreshPlazaAdminCreatorsAndApps(false));
+listEl.querySelector('#pz-adm-ctgl')?.addEventListener('click',()=>{state.plazaAdminCreatorsOpen=!state.plazaAdminCreatorsOpen;renderPlazaAuthView();});listEl.querySelectorAll('[data-pza-peek]').forEach((b)=>{b.onclick=()=>{const app=apps.find((x)=>x.id===b.dataset.pzaPeek);
+if(!app)return;const card=b.closest('.rbh-pz-app-card');const codeEl=card?card.querySelector('[data-pza-toktxt]'):null;if(!codeEl)return;const showing=b.dataset.shown==='1';b.dataset.shown=showing?'0':'1';b.textContent=showing?'查看':'隐藏';const maskTok=app.token?`${String(app.token).slice(0,2)}••••••${String(app.token).slice(-2)}`:'••••••';
+codeEl.textContent=showing?maskTok:String(app.token||'');};});listEl.querySelectorAll('[data-pza-copy]').forEach((b)=>{b.onclick=async()=>{const app=apps.find((x)=>x.id===b.dataset.pzaCopy);if(!app||!app.token)return;const ok=await copyToClipboard(app.token);
+showToast(ok?`已复制「${app.author}」的自设口令`:'复制失败',ok?'ok':'warn');};});listEl.querySelectorAll('[data-pza-ok]').forEach((b)=>{b.onclick=async()=>{const app=apps.find((x)=>x.id===b.dataset.pzaOk);if(!app)return;b.disabled=true;b.textContent='处理中...';
+try{await plazaApiRequest('/api/creators','POST',{action:'approve_app',id:app.id},state.plazaCreatorToken);showToast(`已通过「${app.author}」的创作者申请`,'ok');await refreshPlazaAdminCreatorsAndApps(false);}catch(err){b.disabled=false;b.textContent='通过';
+showToast(`审核通过失败：${err&&err.message?err.message:err}`,'err');}};});listEl.querySelectorAll('[data-pza-rej]').forEach((b)=>{b.onclick=async()=>{const app=apps.find((x)=>x.id===b.dataset.pzaRej);if(!app)return;if(!(await openRbhConfirmModal(`确定拒绝「${app.author}」的创作者申请吗？\n拒绝后将移出待审队列，申请人可重新提交申请。`,
+{title:'拒绝创作者申请',confirmText:'确认拒绝',danger:true})))return;b.disabled=true;try{await plazaApiRequest('/api/creators','POST',{action:'reject_app',id:app.id},state.plazaCreatorToken);showToast(`已拒绝「${app.author}」的申请`,'ok');await refreshPlazaAdminCreatorsAndApps(false);
+}catch(err){b.disabled=false;showToast(`拒绝失败：${err&&err.message?err.message:err}`,'err');}};});listEl.querySelectorAll('[data-pzc-copytok]').forEach((b)=>{b.onclick=async()=>{const tok=b.dataset.pzcCopytok||'';if(!tok)return;const ok=await copyToClipboard(tok);
+showToast(ok?'已复制口令':'复制失败',ok?'ok':'warn');};});listEl.querySelectorAll('[data-pzc-tgl]').forEach((b)=>{b.onclick=async()=>{const id=b.dataset.pzcTgl;if(!id)return;b.disabled=true;try{await plazaApiRequest('/api/creators','POST',{action:'toggle',id},state.plazaCreatorToken);
 showToast('已切换账号状态','ok');await refreshPlazaAdminCreatorsAndApps(false);}catch(err){b.disabled=false;showToast(`操作失败：${err&&err.message?err.message:err}`,'err');}};});listEl.querySelectorAll('[data-pzc-rm]').forEach((b)=>{b.onclick=async()=>{const id=b.dataset.pzcRm;
 const nm=b.dataset.pzcNm||'该账号';if(!id)return;if(!(await openRbhConfirmModal(`确认删除创作者账号「${nm}」吗？（不会删除其已发布的公开作品）`,{title:'删除创作者账号',confirmText:'确认删除',danger:true})))return;b.disabled=true;try{await plazaApiRequest('/api/creators','POST',{action:'delete',id},state.plazaCreatorToken);
 showToast(`已删除「${nm}」`,'ok');await refreshPlazaAdminCreatorsAndApps(false);}catch(err){b.disabled=false;showToast(`删除失败：${err&&err.message?err.message:err}`,'err');}};});}
@@ -4981,7 +5047,7 @@ const activeTab=state.plazaAuthTab==='apply'?'apply':'verify';const pend=state.p
         <span class="rbh-pz-wait-tag">待审核</span>
         <div style="font-size:12.5px;font-weight:850;color:#2C4669;">已提交创作者申请 · ${escHtml(pend.author||'')}</div>
         <div style="font-size:11px;color:#536A84;line-height:1.55;">
-          申请说明：${escHtml(pend.note||'')}<br>
+          ${escHtml(getPlazaUiConfig().applyNoteLabel)}：${escHtml(pend.note||'')}<br>
           提交时间：${escHtml(formatDateTimeShort(pend.createdAt))}
         </div>
         <div style="font-size:10.5px;color:#6E829A;line-height:1.5;">
@@ -5008,8 +5074,8 @@ const activeTab=state.plazaAuthTab==='apply'?'apply':'verify';const pend=state.p
           </div>
         </div>
         <div style="min-width:0;">
-          <label class="rbh-pz-ed-label" for="pz-app-note">申请说明 / 备注<span class="rbh-pz-req">*</span></label>
-          <textarea class="rbh-textarea" id="pz-app-note" maxlength="120" rows="3" placeholder="请简单说明打算分享的指令类型或来源（必填，至少 2 个字）..." style="width:100%;min-height:72px;resize:none;box-sizing:border-box;padding:8px 11px;font-size:11.5px;"></textarea>
+          <label class="rbh-pz-ed-label" for="pz-app-note"><span data-pz-note-lbl>${escHtml(getPlazaUiConfig().applyNoteLabel)}</span><span class="rbh-pz-req">*</span></label>
+          <textarea class="rbh-textarea" id="pz-app-note" maxlength="120" rows="3" placeholder="${escHtml(getPlazaUiConfig().applyNotePlaceholder)}" style="width:100%;min-height:72px;resize:none;white-space:normal;box-sizing:border-box;padding:8px 11px;font-size:11.5px;"></textarea>
         </div>
         <div id="pz-app-err" style="font-size:11px;color:#C24358;display:none;"></div>
         <div style="display:flex;justify-content:flex-end;">
@@ -5045,7 +5111,7 @@ renderPlazaAuthView();};}else{const aInp=listEl.querySelector('#pz-app-author');
 const subBtn=listEl.querySelector('#pz-app-submit');eyeBtn.onclick=()=>{const show=tInp.type==='password';tInp.type=show?'text':'password';eyeBtn.innerHTML=show?ico('eyeOff'):ico('eye');};subBtn.onclick=async()=>{const author=String(aInp.value||'').trim().slice(0,24);
 const token=cleanPlazaToken(tInp.value);const note=String(nInp.value||'').trim().slice(0,120);const showErr=(msg,focusEl)=>{errEl.textContent=msg;errEl.style.display='block';if(focusEl)focusEl.focus();};if(!author){showErr('请填写创作者昵称（如：ee）',aInp);return;}
 if(token.length<3||token.length>64){showErr('请设置 3~64 位登录口令',tInp);return;}
-if(note.length<2){showErr('申请说明为必填项，请至少输入 2 个字',nInp);return;}
+if(note.length<2){const curUiCfg=getPlazaUiConfig();const msg=`请填写${curUiCfg.applyNoteLabel||'群内 ID / 申请备注'}（必填，至少 2 个字）`;showErr(msg,nInp);showToast(msg,'warn');return;}
 errEl.style.display='none';subBtn.disabled=true;subBtn.textContent='提交中...';try{const res=await plazaApiRequest('/api/creators/apply','POST',{author,token,note});savePlazaPendingAppLocal({id:(res&&res.application&&res.application.id)||'',author,
 token,note,createdAt:Date.now(),});showToast('创作者申请已提交，等待管理员审核','ok');renderPlazaAuthView();}catch(err){showErr(String(err&&err.message?err.message:err),null);subBtn.disabled=false;subBtn.textContent='提交申请';}};}}
 function renderPlazaEditorView(){if(!state.plazaCreatorVerified||!state.plazaEditingWork){state.plazaSubView='list';renderPlazaView();return;}
@@ -6805,7 +6871,21 @@ const STYLE_CSS=`
       border: 1.5px solid #ffffff; box-shadow: 0 2px 6px rgba(208, 79, 102, 0.36); pointer-events: none;
     }
 
-    /* ── 指令广场视图样式（v9 完整版：顶栏统一冰蓝白零截断 + 单一主分类分色 + 集中收录菜单 + 申请审核卡） ── */
+    /* ── 指令广场视图样式（v10 完整版：预留公告条 + 顶栏统一冰蓝白零截断 + 单一主分类分色 + 集中收录菜单 + 申请审核卡） ── */
+    .rbh-pz-notice-bar {
+      box-sizing: border-box; width: 100%; max-width: 100%;
+      padding: 8px 10px; border-radius: 12px;
+      background: linear-gradient(155deg, rgba(255, 249, 236, 0.96), rgba(255, 253, 247, 0.98));
+      border: 1px solid rgba(226, 194, 138, 0.88);
+      color: #7D5822; font-size: 11px; line-height: 1.58;
+      display: flex; align-items: flex-start; gap: 6px;
+      white-space: pre-wrap; word-break: break-word;
+    }
+    .rbh-pz-notice-tag {
+      flex: 0 0 auto; padding: 1px 6px; border-radius: 999px;
+      background: rgba(235, 192, 114, 0.28); color: #8A5D1B;
+      font-size: 10px; font-weight: 800; margin-top: 1px;
+    }
     .rbh-pz-search-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
     .rbh-pz-search-row .rbh-input { flex: 1 1 auto; min-width: 0; border-radius: 999px; height: 33px; padding: 0 12px; }
     .rbh-pz-filter-row { display: flex; align-items: center; gap: 5px; min-width: 0; }
@@ -7814,6 +7894,20 @@ const st=document.createElement('style');st.textContent=`
       #rbh-pv-portal ::-webkit-scrollbar-thumb { background: rgba(132, 169, 214, 0.44); border-radius: 999px; }
       #rbh-pv-portal ::-webkit-scrollbar-thumb:hover { background: rgba(108, 150, 202, 0.72); }
       #rbh-pv-portal ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+      #rbh-pv-portal .rbh-pz-ed-label {
+        font-size: 11px; font-weight: 800; color: #3D5F8A; margin-bottom: 4px; display: block;
+      }
+      #rbh-pv-portal .rbh-mini-switch {
+        position: relative; width: 32px; height: 18px; border-radius: 999px; flex: 0 0 32px;
+        background: rgba(196, 208, 222, 0.78); border: 1px solid rgba(255,255,255,0.9);
+        cursor: pointer; padding: 0; transition: background .18s ease; touch-action: manipulation;
+      }
+      #rbh-pv-portal .rbh-mini-switch-knob {
+        position: absolute; top: 1.5px; left: 1.5px; width: 13px; height: 13px; border-radius: 50%;
+        background: #ffffff; box-shadow: 0 1px 3px rgba(62,52,49,0.22); transition: transform .18s ease; pointer-events: none;
+      }
+      #rbh-pv-portal .rbh-mini-switch.is-on { background: linear-gradient(135deg, #95B7DF, #7EA5D5); border-color: transparent; }
+      #rbh-pv-portal .rbh-mini-switch.is-on .rbh-mini-switch-knob { transform: translateX(14px); }
       #rbh-pv-portal .rbh-d-input {
         width: 100%; height: 34px; padding: 0 12px; border-radius: 999px;
         border: 1px solid #C5D5E8; background: #fff; color: #3E3431; font-size: 12px; outline: none;
